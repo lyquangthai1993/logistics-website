@@ -1062,3 +1062,9 @@
   * Playwright E2E: PASS 100% (`06-order-dispatch-workflow.spec.ts`)
   * TypeScript & Lint: 0 lỗi
 - **Tài liệu tham chiếu**: [`RESOLUTION.md`](../feedback_17_8/RESOLUTION.md) • [`TODO.md`](../feedback_17_8/TODO.md)
+# Order metric corrections across Hubs (2026-12-02)
+
+- Super Admin corrections update only submitted master metrics and append a signed DCH adjustment at the editor-selected Hub; previously completed warehouse invoices remain immutable.
+- Ledger views and Hub summaries apply adjustments per Hub and preserve same-waybill history. Transfer receipts no longer inflate the master order quantity and weight/volume totals.
+- Verification: backend focused Jest 22/22, frontend typecheck passed, local E2E 7/7, and the task E2E audit scored 50/50. No Railway deployment was performed.
+
