@@ -18,7 +18,7 @@ Example: initial contract 10 packages / 100 kg / 1 m³; inbound 10; outbound 4; 
 
 - `PATCH /orders/:id/admin-override` edits contract totals without reconciling operational quantities and emits a zero-quantity DCH transaction.
 - The order override dialog disables package, kg, and m³ inputs.
-- The transaction quantity editor mutates a completed transaction in place and requires coupled kg/volume values, contrary to the requested history preservation and independent metric edits.
+- The transaction quantity editor and duplicate inbound-receipt path could mutate completed transaction history in place, contrary to the requested history preservation and independent metric edits.
 - Warehouse stock is calculated from active transactions by Hub. A new adjustment entry must participate in those calculations and be visible in the order ledger/timeline.
 
 ## 4. Design Decisions / Scope
@@ -39,7 +39,7 @@ Example: initial contract 10 packages / 100 kg / 1 m³; inbound 10; outbound 4; 
 - [x] Keep transaction-line history immutable from the existing inline editor or route corrections through a safe new adjustment operation.
 - [x] Update API/DTO behavior and focused backend coverage; RBAC remains Super Admin-only, so no permission matrix change was needed.
 - [x] Add focused backend coverage for independent quantity, weight, and volume adjustments, selected-Hub stock validation, and immutable completed transaction history.
-- [ ] Add full-stack E2E coverage for the complete scenario and role denial (blocked locally because backend database environment settings are absent; details below).
+- [x] Add full-stack E2E coverage for the adjustment scenario and role denial; local Docker-backed run passed 7/7.
 
 ## 6. E2E Scenario & Edge Cases
 
