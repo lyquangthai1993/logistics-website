@@ -1,11 +1,11 @@
 ---
 name: e2e-test-runner
 description: >-
-  Orchestrates E2E Playwright test sessions for the Logistics TMS frontend.
-  Runs 4 core suites (Runtime Tracer, Console Health, Login Flow, RBAC) plus
-  an automated Viewport & Table UX suite (testing horizontal scrollability, column
-  pinning, and zero body overflow across common breakpoints and sidebar states).
-  Includes the Fast Pagination-Aware Trip/Order Lookup Protocol (findTripFast / readTablePagination).
+  Orchestrates impact-based E2E Playwright sessions for the Logistics TMS frontend.
+  Selects only the suites affected by the changed routes, APIs, roles, UI surfaces,
+  or deployment configuration; runs the core health suites when their risk signals
+  require them. Includes the Fast Pagination-Aware Trip/Order Lookup Protocol
+  (findTripFast / readTablePagination).
 ---
 
 # E2E Test Runner – Orchestration Skill
@@ -154,6 +154,34 @@ frontend/
 
 ---
 
+## 🚦 Impact-Based Test Selection
+
+The default gate is **scoped E2E**, not the entire repository suite. Start from the
+changed files and affected runtime surfaces, then run the smallest complete set that
+covers the risk. A test is complete only when every changed behaviour has a direct
+assertion or a documented reason for exclusion.
+
+| Change surface | Required local coverage |
+|---|---|
+| Warehouse order totals, snapshot refresh, inventory metrics, or hub scoping | `120-warehouse-orders-hub-metrics-parity.spec.ts`, plus the affected warehouse/report spec |
+| Regional dispatch report or report date/window logic | `119-regional-dispatch-report.spec.ts` and the affected admin report spec |
+| Admin report UI, chart, filters, or cronjob controls | `admin-operational-reports.spec.ts` |
+| Authentication, session, middleware, error sanitization, or RBAC | `02-login-flow.spec.ts`, `03-rbac-routing.spec.ts`, and the affected feature spec |
+| Shared API client, proxy, server config, or Next.js runtime | `00-runtime-log-tracer.spec.ts`, `01-console-health.spec.ts`, and affected feature specs |
+| Table layout, responsive behavior, sticky columns, or sidebar layout | The affected table/viewport spec, including the relevant viewport states |
+| Pure backend logic with no frontend contract change | Backend unit/integration tests and the narrowest API/E2E contract test; do not add unrelated UI suites |
+
+### Scoped gate rules
+
+1. Record the changed files and affected routes/API endpoints before selecting tests.
+2. Run the selected specs locally with `--workers=1` when shared test accounts or rate limits make parallel login unsafe.
+3. Retry a failed scoped test up to three times only after identifying whether the failure is product code, test code, environment, or account rate limiting.
+4. Treat a scoped gate as **PASS** when all selected tests pass and every excluded core suite has a written risk-based reason.
+5. Escalate to the full suite only for cross-cutting changes (auth middleware, global proxy/runtime, shared layout, database schema, or broad configuration), a user request, or an unexplained failure that could affect unrelated surfaces.
+6. Keep infrastructure failures separate from product failures: `429`, unavailable services, stale browsers, and missing local dependencies must be repaired or reported explicitly before judging feature parity.
+
+The scoped gate does not weaken assertions. It narrows execution to the impacted contract and preserves the existing non-empty data, real-backend, and visual-evidence requirements.
+
 ## 🚀 Step-by-Step Testing Workflow
 
 Every E2E test session MUST follow this 4-step sequence:
@@ -175,9 +203,9 @@ Step 4: Review Reports & Teardown (frontend/: npm run e2e:report)
 
 ### Step 1: Dev Servers & Environment Selection (2-Round Testing Architecture)
 
-Logistics TMS enforces a mandatory **2-Tier Quality Gate (2-Round Testing Protocol)**:
-- **Round 1 (Local Gate)**: Executed against local dev servers (`http://localhost:4000` & `http://localhost:4001`) before code is committed to GitHub.
-- **Round 2 (Cloud Dev Gate)**: Executed against live Railway Cloud Dev (`https://frontend-tms-core-dev.up.railway.app` & `https://backend-tms-core-dev.up.railway.app`) after PR is merged into `dev`.
+Logistics TMS uses a **2-Tier Quality Gate (2-Round Testing Protocol)**:
+- **Round 1 (Local Gate)**: Run the impact-selected specs against local dev servers (`http://localhost:4000` & `http://localhost:4001`) before code is committed to GitHub.
+- **Round 2 (Cloud Dev Gate)**: Run the same impact-selected specs against live Railway Cloud Dev (`https://frontend-tms-core-dev.up.railway.app` & `https://backend-tms-core-dev.up.railway.app`) after PR is merged into `dev`.
 
 #### Local Dev Servers at Root Folder (`npm run dev`)
 E2E tests in Round 1 require **BOTH** the NestJS Backend (`http://localhost:4001`) and the Next.js Frontend (`http://localhost:4000`) to be running.
@@ -224,10 +252,10 @@ npm run e2e:check
 $env:PLAYWRIGHT_BASE_URL="http://localhost:4000"
 $env:API_URL="http://localhost:4001/api/v1"
 
-# Run target spec for the task:
+# Run the impact-selected specs for the task:
 npx playwright test e2e/<task_spec>.spec.ts
 
-# Autonomous Self-Healing: If failed, fix code locally (up to 3 retries) until 100% PASS.
+# Autonomous Self-Healing: If a selected spec fails, classify the failure and fix/retry locally (up to 3 retries).
 # Hand off to /e2e-code-auditor for Round 1 static inspection:
 node ../scripts/e2e-auditor.mjs e2e/<task_spec>.spec.ts
 ```
@@ -323,14 +351,14 @@ Default password: `secret` (configured in `.env.local`).
    - Polling capped at max 5 attempts (15-20s backoff). NEVER loop indefinitely.
 6. **Collaboration Protocol with /todo-agent & /e2e-code-auditor**:
    - **Hand-off From `/todo-agent` (Round 1 - Local Gate)**:
-     - `/todo-agent` completes code changes -> calls `/e2e-test-runner` with local params.
+     - `/todo-agent` completes code changes -> calls `/e2e-test-runner` with local params and the changed-surface list.
      - Runs Playwright tests against `http://localhost:4000` & `http://localhost:4001/api/v1`.
-     - Autonomous Self-Healing loop runs up to 3 times if errors occur.
-     - Upon 100% PASS, notifies `/e2e-code-auditor` to audit test code (`node scripts/e2e-auditor.mjs`).
+     - Autonomous Self-Healing loop runs up to 3 times if selected tests fail.
+     - Upon scoped PASS, notifies `/e2e-code-auditor` to audit the selected test code (`node scripts/e2e-auditor.mjs`).
    - **Hand-off From `/todo-agent` (Round 2 - Cloud Dev Gate)**:
      - PR is auto-merged into `dev` and Railway deployment is ready (HTTP 200).
-     - `/todo-agent` calls `/e2e-test-runner` with Cloud Dev domains.
-     - Executes Playwright test suite against live Railway Cloud.
+     - `/todo-agent` calls `/e2e-test-runner` with Cloud Dev domains and the same impact scope.
+     - Executes the selected Playwright specs against live Railway Cloud.
      - Saves non-empty verified screenshot `screenshot_*_verified.png`.
      - Hands off to `/e2e-code-auditor` for final audit score & evidence validation before `/todo-agent` generates `RESOLUTION.md`.
 7. **Model Role Allocation in Test Execution & Autonomous Self-Healing**:
