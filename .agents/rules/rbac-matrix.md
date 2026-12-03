@@ -44,6 +44,7 @@
 | **Quản trị hệ thống** | Theo dõi TRIP theo ngày | `/dashboard/admin/reports/trips` | ✅ | ❌ | ❌ | ❌ |
 | **Quản trị hệ thống** | Quản trị Cronjob | `/dashboard/admin/cronjobs` | ✅ | ❌ | ❌ | ❌ |
 | **Quản trị hệ thống** | Chi Nhánh Kho (Hubs) | `/dashboard/admin/hubs` | ✅ | ❌ | ❌ | ❌ |
+| **Quản trị hệ thống** | Thời gian vận chuyển giữa các Hub | `/dashboard/admin/hub-transit-routes` | ✅ | ❌ | ❌ | ❌ |
 | **Quản trị hệ thống** | Người dùng | `/dashboard/users` | ✅ | ❌ | ❌ | ❌ |
 
 > `WAREHOUSE_MANAGER` chỉ thấy đúng 3 trang kho (hard filter trong `frontend/src/hooks/use-nav.ts`).
@@ -121,6 +122,16 @@
 | `/v1/warehouse/inbound/drafts/:tripCode` | DELETE | ✅ | ❌ | ❌ | ✅ *(Hủy nháp nhập — chỉ nháp của kho được gán)* |
 | `/v1/warehouse/inbound/receipt-data` | GET | ✅ | ❌ | ❌ | ✅ *(Lấy dữ liệu in ấn phiếu nhập kho A4)* |
 | `/v1/warehouse/trips/:tripCode/rollback` | POST | ✅ *(Hoàn tác trạng thái chuyến xe & hoàn tồn kho - Task #81)* | ❌ | ❌ | ❌ |
+
+### Hub Transit Route Configuration Controller
+> **File**: `backend/src/hub-transit-routes/hub-transit-routes.controller.ts`
+> Nghiệp vụ: Super Admin quản lý thời gian vận chuyển theo ngày lịch giữa các cặp Hub.
+
+| Endpoint | Method | SUPER_ADMIN | DISPATCHER | FLEET_MANAGER | WAREHOUSE_MANAGER | REPORT_VIEWER |
+|---|---|:---:|:---:|:---:|:---:|:---:|
+| `/v1/hub-transit-routes` | GET | ✅ | ❌ | ❌ | ❌ | ❌ |
+| `/v1/hub-transit-routes` | POST | ✅ | ❌ | ❌ | ❌ | ❌ |
+| `/v1/hub-transit-routes/:id` | PATCH | ✅ | ❌ | ❌ | ❌ | ❌ |
 
 ---
 
