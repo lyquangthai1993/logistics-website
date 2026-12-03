@@ -1,7 +1,7 @@
 # Task 132 — Hub Transit ETA Configuration
 
 > **Date:** 2026-12-03
-> **Status:** Implemented and locally verified; cloud release remains pending authorization.
+> **Status:** Implemented, locally verified, and pushed to feature branches; PR creation to `dev` is in progress. Merge and cloud release remain pending.
 > **Branches:** `feat/task-132-warehouse-hub-transit-eta` in root, backend, and frontend.
 
 ## Delivered
@@ -25,7 +25,7 @@
 
 ## Limitations and release state
 
-- This implementation has not been pushed, merged, deployed, or verified on Railway Dev/Production. Cloud quality gates and screenshots from Cloud Dev remain pending.
+- This implementation has been pushed to the three Task 132 feature branches but has not been merged or deployed. Cloud quality gates and screenshots from Cloud Dev remain pending.
 - The local E2E verifies pending ETA display and snapshot stability. It does not complete destination receiving, so the actual-receipt-date-after-completion path was not newly exercised in this task.
 - The existing unrelated pending cron migration was not applied to the local database.
 - Antigravity CLI delegation returned HTTP 429 quota exhaustion; implementation and verification were completed manually.
@@ -35,4 +35,4 @@
 - New configuration rows are retained and deactivated instead of deleted. A unique directed pair prevents duplicate route definitions.
 - Missing or inactive source-to-destination config produces no ETA for that stop; other configured stops on the same trip continue to receive their own ETAs.
 - The root sync manifest includes `hub_transit_route_config` after `hub` and its generated sequence.
-- No commit, push, PR, Telegram report, cloud deployment, or cloud database operation was performed.
+- PR creation was explicitly requested by the user and is in progress. No merge, Telegram report, cloud deployment, or cloud database operation was performed.
