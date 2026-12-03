@@ -1,7 +1,7 @@
 # Task 132 — Hub Transit ETA Configuration
 
 > **Date:** 2026-12-03
-> **Status:** Implemented, locally verified, and pushed to feature branches; PR creation to `dev` is in progress. Merge and cloud release remain pending.
+> **Status:** Implemented, locally verified, and pushed; [PR #125](https://github.com/lyquangthai1993/logistics-website/pull/125) is open and mergeable into `dev`. Merge and cloud release remain pending.
 > **Branches:** `feat/task-132-warehouse-hub-transit-eta` in root, backend, and frontend.
 
 ## Delivered
@@ -35,4 +35,4 @@
 - New configuration rows are retained and deactivated instead of deleted. A unique directed pair prevents duplicate route definitions.
 - Missing or inactive source-to-destination config produces no ETA for that stop; other configured stops on the same trip continue to receive their own ETAs.
 - The root sync manifest includes `hub_transit_route_config` after `hub` and its generated sequence.
-- PR creation was explicitly requested by the user and is in progress. No merge, Telegram report, cloud deployment, or cloud database operation was performed.
+- PR #125 was created at the user's request and is open with GitHub merge state `CLEAN`/`MERGEABLE`. It has not been merged. No Telegram report, cloud deployment, or cloud database operation was performed.

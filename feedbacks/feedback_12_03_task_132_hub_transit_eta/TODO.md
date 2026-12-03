@@ -1,6 +1,6 @@
 # Task 132 — Hub Transit ETA Configuration
 
-**Status:** implementation committed and pushed; PR creation in progress; no merge or cloud deployment
+**Status:** PR #125 is open and mergeable into `dev`; no merge or cloud deployment
 **Request source:** User-provided Vietnamese warehouse feedback screenshots and follow-up decisions
 **Branches:** `feat/task-132-warehouse-hub-transit-eta` in root, backend, and frontend
 **Schema approval:** User approved adding a route configuration table and a nullable per-stop ETA field on 2026-12-03.
@@ -25,7 +25,7 @@ Warehouse receiving screens currently derive a trip date from the pickup date or
 - Backend: route-configuration entity/module/API, Super Admin authorization and validation, migration, per-stop ETA snapshot calculation, warehouse inbound response fields.
 - Frontend: Super Admin route configuration page and navigation entry, create/edit/deactivate flow, display ETA on receiving trip rows/details while preserving actual receipt date.
 - Root: RBAC matrix, database sync table/sequence ordering, this task record.
-- No cloud deployment, Telegram report, or cloud database operation is authorized. The user explicitly requested a PR to `dev` on 2026-12-03; feature-branch commits and pushes are complete, PR creation is in progress, and merge/deployment remain outside the request.
+- No cloud deployment, Telegram report, or cloud database operation is authorized. The user explicitly requested a PR to `dev` on 2026-12-03; PR #125 is open and `MERGEABLE`/`CLEAN`. Merge and deployment remain outside the request.
 
 ## Proposed data model
 
