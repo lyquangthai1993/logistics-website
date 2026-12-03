@@ -14,6 +14,7 @@
 
 | Mốc Thời Gian | Thư Mục Feedback | Tiêu Đề / Tính Năng Trọng Tâm | Tác Vụ | Trạng Thái | Bằng Chứng Nghiệm Thu |
 |---|---|---|---|---|---|
+| 03/12/2026 | `feedbacks/feedback_12_03_task_132_hub_transit_eta` | Task 132 — Hub Transit ETA Configuration | 8/11 | 🟡 Implemented and locally verified; cloud release pending | [RESOLUTION.md](../feedbacks/feedback_12_03_task_132_hub_transit_eta/RESOLUTION.md) |
 | 28/11/2026 | `feedbacks/feedback_11_28_task_128_interhub_draft_visibility` | Task 128 — Hub nhận chỉ thấy trip sau khi Hub nguồn ... | 7/7 | ✅ DONE (100%) | [RESOLUTION.md](../feedbacks/feedback_11_28_task_128_interhub_draft_visibility/RESOLUTION.md) |
 | 25/11/2026 | `feedbacks/feedback_25_11_task_131_regional_chart_total_label` | Task 131 — Gộp nhãn tổng trên biểu đồ theo miền | 5/5 | ✅ DONE (100%) | [RESOLUTION.md](../feedbacks/feedback_25_11_task_131_regional_chart_total_label/RESOLUTION.md) |
 | 25/11/2026 | `feedbacks/feedback_25_11_task_130_warehouse_onhand_cbm` | Task 130 — Tổng hợp CBM còn lưu kho sau xuất | 7/7 | Backend build + Dev browser/API smoke PASS; parity E2E có lỗi lệch số kiện ngoài phạm vi | [RESOLUTION.md](../feedbacks/feedback_25_11_task_130_warehouse_onhand_cbm/RESOLUTION.md) |
@@ -100,6 +101,19 @@
 ---
 
 ## 🕒 BIÊN NIÊN SỬ CHI TIẾT THEO DÒNG THỜI GIAN (REVERSE CHRONOLOGICAL)
+
+### 🚀 [FEEDBACK_12_03_TASK_132_HUB_TRANSIT_ETA] — Task 132 — Hub Transit ETA Configuration (03/12/2026)
+- **Trạng thái**: Đã triển khai và xác minh local; chờ phát hành cloud (8/11 mục trong TODO).
+- **Năng lực & Tính năng mới**:
+  * **Cơ sở dữ liệu**: Bổ sung cấu hình số ngày vận chuyển theo cặp Hub và ETA snapshot theo từng `trip_stop`; migration đã áp dụng local, chưa chạy Railway Dev/Production.
+  * **Backend**: Super Admin quản lý cấu hình; ngày dự kiến tính liên tục từ ngày xuất nghiệp vụ và được giữ nguyên sau khi cấu hình tuyến thay đổi.
+  * **Frontend**: Trang quản lý tuyến cho Super Admin; màn nhập kho Hub nhận hiển thị ETA riêng với ngày nhận thực tế.
+- **Bằng chứng nghiệm thu**:
+  * Backend build, frontend typecheck, date arithmetic unit test và 2 Playwright E2E local đều PASS.
+  * E2E xác nhận cùng chuyến HCM ngày 02/12/2026 cho ETA Đà Nẵng 03/12 và Hưng Yên 04/12; sửa cấu hình sau xuất không đổi ETA đã chụp.
+  * E2E auditor: 43/50, PASS, không có auto-fail.
+  * Chưa chạy Cloud Dev E2E; không có ảnh nghiệm thu Cloud Dev.
+- **Tài liệu tham chiếu**: [`RESOLUTION.md`](../feedbacks/feedback_12_03_task_132_hub_transit_eta/RESOLUTION.md) • [`TODO.md`](../feedbacks/feedback_12_03_task_132_hub_transit_eta/TODO.md)
 
 ### 🚀 [FEEDBACK_11_28_TASK_128_INTERHUB_DRAFT_VISIBILITY] — Task 128 — Hub nhận chỉ thấy trip sau khi Hub nguồn xác nhận (28/11/2026)
 - **Trạng thái**: ✅ Hoàn thành 100% (7/7 việc)
