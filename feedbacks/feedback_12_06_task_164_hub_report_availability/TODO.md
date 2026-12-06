@@ -17,4 +17,10 @@ Add an `available_report` flag to Hub records, allow Super Admins to switch it o
 - [x] Root database sync configuration and skill documentation updated; migration remains additive and cloud DBs were not changed.
 - [x] Frontend production build.
 - [ ] Relevant local E2E (not run; the required local ports are serving a different checkout).
-- [ ] Draft PRs created against `dev` for backend, frontend, and root.
+- [x] Draft PRs created against `dev` for backend, frontend, and root.
+
+## Draft PRs
+
+- Backend: https://github.com/lyquangthai1993/logistics-website-backend/pull/101
+- Frontend: https://github.com/lyquangthai1993/logistics-website-frontend/pull/169
+- Root: https://github.com/lyquangthai1993/logistics-website/pull/127

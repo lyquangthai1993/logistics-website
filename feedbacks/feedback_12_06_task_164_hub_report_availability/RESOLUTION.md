@@ -21,4 +21,10 @@ Add a persistent `available_report` Hub flag. Super Admins can switch it in the 
 
 ## Review status
 
-Changes are being prepared on branches based on `dev`. Draft PRs are pending. This record does not claim task completion or deployment.
+Draft PRs are open against `dev`:
+
+- Backend: https://github.com/lyquangthai1993/logistics-website-backend/pull/101
+- Frontend: https://github.com/lyquangthai1993/logistics-website-frontend/pull/169
+- Root: https://github.com/lyquangthai1993/logistics-website/pull/127
+
+The PRs have not been merged. This record does not claim deployment.
