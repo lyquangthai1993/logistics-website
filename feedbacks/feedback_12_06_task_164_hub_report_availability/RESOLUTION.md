@@ -2,7 +2,7 @@
 
 ## Scope
 
-Add a persistent `available_report` Hub flag. Super Admins can switch it in the Hub table; operational report selectors include only level 1 Hubs with the flag enabled. The additive migration defaults all Hubs to unavailable and enables `HUB-HCM-01` and `HUB-HYN-02` when those records exist.
+Add a persistent `available_report` Hub flag. Super Admins can switch it in the Hub table; operational report selectors include only active level 1 Hubs with the flag enabled. The additive migration defaults all Hubs to unavailable and enables `HUB-HCM-01` and `HUB-HYN-02` when those records exist.
 
 ## Changes
 
@@ -17,7 +17,7 @@ Add a persistent `available_report` Hub flag. Super Admins can switch it in the 
 - Frontend TypeScript typecheck: passed.
 - Frontend production build: passed with `NEXT_PUBLIC_API_URL=https://backend-tms-core-dev.up.railway.app`.
 - Backend repository lint reports pre-existing errors across unrelated files; targeted ESLint for changed backend files passed.
-- `e2e/120-report-hub-availability.spec.ts`: 1/1 passed against the feature worktree on ports 4002/4003 and the local dev-copy database. The test confirmed that only API-returned available Hubs appear and the sole eligible Hub is selected by default.
+- `e2e/120-report-hub-availability.spec.ts`: 1/1 passed against the feature worktree on ports 4002/4003 and the local dev-copy database. The test confirmed the API request includes `isActive=true` and `availableReport=true`, only eligible Hubs appear, and the sole eligible Hub is selected by default.
 - A later typecheck attempt encountered a stale generated `.next/dev/types` error in the unrelated reports layout; the earlier feature typecheck passed before starting the local dev server. Cloud Dev verification has not been run. No cloud DB migration or deployment was performed.
 
 ## Review status

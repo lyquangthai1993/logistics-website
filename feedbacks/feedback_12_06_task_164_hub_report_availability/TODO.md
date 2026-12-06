@@ -16,7 +16,7 @@ Add an `available_report` flag to Hub records, allow Super Admins to switch it o
 - [x] Frontend typecheck.
 - [x] Root database sync configuration and skill documentation updated; migration remains additive and cloud DBs were not changed.
 - [x] Frontend production build.
-- [x] Relevant local E2E `e2e/120-report-hub-availability.spec.ts`: 1/1 passed against the feature worktree and local dev-copy database; verified one enabled Hub is selected by default.
+- [x] Relevant local E2E `e2e/120-report-hub-availability.spec.ts`: 1/1 passed against the feature worktree and local dev-copy database; verified the request filters `isActive=true` and `availableReport=true`, and the sole eligible Hub is selected by default.
 - [x] Draft PRs created against `dev` for backend, frontend, and root.
 
 ## Draft PRs

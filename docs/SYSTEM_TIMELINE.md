@@ -106,9 +106,9 @@
 ### ⏳ [FEEDBACK_12_06_TASK_164_HUB_REPORT_AVAILABILITY] — Task 164: Configure report Hub availability (06/12/2026)
 
 - **Trạng thái**: Ba draft PR đang mở vào `dev`; chưa merge/deploy.
-- **Phạm vi**: Hub `available_report`, bật/tắt tại bảng Hub và lọc Hub lựa chọn trong báo cáo vận hành.
+- **Phạm vi**: Hub `available_report`, bật/tắt tại bảng Hub và chỉ liệt kê Hub đang hoạt động có `available_report=true` trong các dropdown báo cáo.
 - **Backfill**: Bật cho `HUB-HCM-01` và `HUB-HYN-02` nếu bản ghi tồn tại; mặc định Hub khác là tắt.
-- **Kiểm chứng hiện tại**: Backend Jest 10/10, backend build, frontend typecheck/build pass; E2E Hub dropdown 1/1 pass trên local dev-copy. Chưa kiểm chứng Cloud Dev.
+- **Kiểm chứng hiện tại**: Backend Jest 10/10, backend build, frontend typecheck/build pass; E2E Hub dropdown 1/1 pass trên local dev-copy, xác nhận request `isActive=true&availableReport=true` và tự chọn Hub duy nhất. Chưa kiểm chứng Cloud Dev.
 - **MR**: [Backend #101](https://github.com/lyquangthai1993/logistics-website-backend/pull/101) • [Frontend #169](https://github.com/lyquangthai1993/logistics-website-frontend/pull/169) • [Root #127](https://github.com/lyquangthai1993/logistics-website/pull/127)
 - **Tài liệu**: [`TODO.md`](../feedbacks/feedback_12_06_task_164_hub_report_availability/TODO.md) • [`RESOLUTION.md`](../feedbacks/feedback_12_06_task_164_hub_report_availability/RESOLUTION.md)
 
