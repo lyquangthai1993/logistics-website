@@ -167,6 +167,7 @@ const ALL_TABLES = [
   "role",
   "status",
   "file",
+  // Hub sync includes the available_report flag added by migration 1796534497893.
   "hub",
   "hub_transit_route_config",
   "driver",

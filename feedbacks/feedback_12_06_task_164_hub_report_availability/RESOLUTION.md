@@ -1,0 +1,24 @@
+# Hub report availability
+
+## Scope
+
+Add a persistent `available_report` Hub flag. Super Admins can switch it in the Hub table; operational report selectors include only level 1 Hubs with the flag enabled. The additive migration defaults all Hubs to unavailable and enables `HUB-HCM-01` and `HUB-HYN-02` when those records exist.
+
+## Changes
+
+- Backend entity, create/query DTOs, query filter, unit coverage, and migration.
+- Frontend Hub table switch and report Hub filter.
+- Root DB sync documentation and timeline updated.
+
+## Verification
+
+- Backend `hubs.service.spec.ts`: 10/10 passed.
+- Backend Nest build: passed.
+- Frontend TypeScript typecheck: passed.
+- Frontend production build: passed with `NEXT_PUBLIC_API_URL=https://backend-tms-core-dev.up.railway.app`.
+- Backend repository lint reports pre-existing errors across unrelated files; targeted ESLint for changed backend files passed.
+- Local E2E has not been run because required local ports are serving a different checkout. Cloud Dev verification has not been run. No cloud DB migration or deployment was performed.
+
+## Review status
+
+Changes are being prepared on branches based on `dev`. Draft PRs are pending. This record does not claim task completion or deployment.
