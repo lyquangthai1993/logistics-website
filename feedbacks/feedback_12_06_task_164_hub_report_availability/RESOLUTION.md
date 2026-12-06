@@ -17,7 +17,8 @@ Add a persistent `available_report` Hub flag. Super Admins can switch it in the 
 - Frontend TypeScript typecheck: passed.
 - Frontend production build: passed with `NEXT_PUBLIC_API_URL=https://backend-tms-core-dev.up.railway.app`.
 - Backend repository lint reports pre-existing errors across unrelated files; targeted ESLint for changed backend files passed.
-- Local E2E has not been run because required local ports are serving a different checkout. Cloud Dev verification has not been run. No cloud DB migration or deployment was performed.
+- `e2e/120-report-hub-availability.spec.ts`: 1/1 passed against the feature worktree on ports 4002/4003 and the local dev-copy database. The test confirmed that only API-returned available Hubs appear and the sole eligible Hub is selected by default.
+- A later typecheck attempt encountered a stale generated `.next/dev/types` error in the unrelated reports layout; the earlier feature typecheck passed before starting the local dev server. Cloud Dev verification has not been run. No cloud DB migration or deployment was performed.
 
 ## Review status
 
