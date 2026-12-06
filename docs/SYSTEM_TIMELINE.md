@@ -14,6 +14,7 @@
 
 | Mốc Thời Gian | Thư Mục Feedback | Tiêu Đề / Tính Năng Trọng Tâm | Tác Vụ | Trạng Thái | Bằng Chứng Nghiệm Thu |
 |---|---|---|---|---|---|
+| 06/12/2026 | `feedbacks/feedback_12_06_task_164_hub_report_availability` | Task 164: Configure report Hub availability | In progress | ⏳ Local E2E 1/1 pass; three draft PRs open | [RESOLUTION.md](../feedbacks/feedback_12_06_task_164_hub_report_availability/RESOLUTION.md) |
 | 03/12/2026 | `feedbacks/feedback_12_03_task_132_hub_transit_eta` | Task 132 — Hub Transit ETA Configuration | 11/13 | 🟡 Original ETA feature is live in Cloud Dev; follow-up adds confirmed deletion and restricts ETA routes to Hub level 1; local E2E PASS | [RESOLUTION.md](../feedbacks/feedback_12_03_task_132_hub_transit_eta/RESOLUTION.md), [Cloud config screenshot](../feedbacks/feedback_12_03_task_132_hub_transit_eta/screenshot_hub_transit_config_cloud_verified.png), [Cloud ETA screenshot](../feedbacks/feedback_12_03_task_132_hub_transit_eta/screenshot_hub_transit_eta_cloud_verified.png) |
 | 28/11/2026 | `feedbacks/feedback_11_28_task_128_interhub_draft_visibility` | Task 128 — Hub nhận chỉ thấy trip sau khi Hub nguồn ... | 7/7 | ✅ DONE (100%) | [RESOLUTION.md](../feedbacks/feedback_11_28_task_128_interhub_draft_visibility/RESOLUTION.md) |
 | 25/11/2026 | `feedbacks/feedback_25_11_task_131_regional_chart_total_label` | Task 131 — Gộp nhãn tổng trên biểu đồ theo miền | 5/5 | ✅ DONE (100%) | [RESOLUTION.md](../feedbacks/feedback_25_11_task_131_regional_chart_total_label/RESOLUTION.md) |
@@ -101,6 +102,15 @@
 ---
 
 ## 🕒 BIÊN NIÊN SỬ CHI TIẾT THEO DÒNG THỜI GIAN (REVERSE CHRONOLOGICAL)
+
+### ⏳ [FEEDBACK_12_06_TASK_164_HUB_REPORT_AVAILABILITY] — Task 164: Configure report Hub availability (06/12/2026)
+
+- **Trạng thái**: Ba draft PR đang mở vào `dev`; chưa merge/deploy.
+- **Phạm vi**: Hub `available_report`, bật/tắt tại bảng Hub và lọc Hub lựa chọn trong báo cáo vận hành.
+- **Backfill**: Bật cho `HUB-HCM-01` và `HUB-HYN-02` nếu bản ghi tồn tại; mặc định Hub khác là tắt.
+- **Kiểm chứng hiện tại**: Backend Jest 10/10, backend build, frontend typecheck/build pass; E2E Hub dropdown 1/1 pass trên local dev-copy. Chưa kiểm chứng Cloud Dev.
+- **MR**: [Backend #101](https://github.com/lyquangthai1993/logistics-website-backend/pull/101) • [Frontend #169](https://github.com/lyquangthai1993/logistics-website-frontend/pull/169) • [Root #127](https://github.com/lyquangthai1993/logistics-website/pull/127)
+- **Tài liệu**: [`TODO.md`](../feedbacks/feedback_12_06_task_164_hub_report_availability/TODO.md) • [`RESOLUTION.md`](../feedbacks/feedback_12_06_task_164_hub_report_availability/RESOLUTION.md)
 
 ### 🚀 [FEEDBACK_12_03_TASK_132_HUB_TRANSIT_ETA] — Task 132 — Hub Transit ETA Configuration (03/12/2026)
 - **Trạng thái**: Đã triển khai và xác minh local; chờ phát hành cloud (8/11 mục trong TODO).

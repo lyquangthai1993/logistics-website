@@ -114,7 +114,7 @@ Before any target data is touched on Dev:
   1. `role`
   2. `status`
   3. `file`
-  4. `hub`
+  4. `hub` (including the `available_report` selector flag added by backend migration `1796534497893`)
   5. `hub_transit_route_config`
   6. `driver`
   7. `vehicle`
