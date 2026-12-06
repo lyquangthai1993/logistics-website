@@ -110,7 +110,7 @@
 - **Backfill**: Bật cho `HUB-HCM-01` và `HUB-HYN-02` nếu bản ghi tồn tại; mặc định Hub khác là tắt.
 - **Kiểm chứng hiện tại**: Backend Jest 10/10, backend build, frontend typecheck/build pass; E2E Hub dropdown 1/1 pass trên local dev-copy. Chưa kiểm chứng Cloud Dev.
 - **MR ban đầu (đã merge)**: [Backend #101](https://github.com/lyquangthai1993/logistics-website-backend/pull/101) • [Frontend #169](https://github.com/lyquangthai1993/logistics-website-frontend/pull/169) • [Root #127](https://github.com/lyquangthai1993/logistics-website/pull/127)
-- **MR follow-up**: [Frontend #170](https://github.com/lyquangthai1993/logistics-website-frontend/pull/170); root pointer MR đang chuẩn bị.
+- **MR follow-up**: [Frontend #170](https://github.com/lyquangthai1993/logistics-website-frontend/pull/170) • [Root pointer #128](https://github.com/lyquangthai1993/logistics-website/pull/128).
 - **Tài liệu**: [`TODO.md`](../feedbacks/feedback_12_06_task_164_hub_report_availability/TODO.md) • [`RESOLUTION.md`](../feedbacks/feedback_12_06_task_164_hub_report_availability/RESOLUTION.md)
 
 ### 🚀 [FEEDBACK_12_03_TASK_132_HUB_TRANSIT_ETA] — Task 132 — Hub Transit ETA Configuration (03/12/2026)

@@ -26,3 +26,4 @@ Add an `available_report` flag to Hub records, allow Super Admins to switch it o
 - Initial frontend (merged): https://github.com/lyquangthai1993/logistics-website-frontend/pull/169
 - Initial root (merged): https://github.com/lyquangthai1993/logistics-website/pull/127
 - Active Hub frontend follow-up (draft): https://github.com/lyquangthai1993/logistics-website-frontend/pull/170
+- Active Hub root pointer follow-up (draft): https://github.com/lyquangthai1993/logistics-website/pull/128

@@ -28,4 +28,4 @@ Initial PRs merged into `dev`:
 - Frontend: https://github.com/lyquangthai1993/logistics-website-frontend/pull/169
 - Root: https://github.com/lyquangthai1993/logistics-website/pull/127
 
-The active Hub restriction is a follow-up because the initial frontend PR was merged before this final requirement was confirmed. Frontend follow-up draft: https://github.com/lyquangthai1993/logistics-website-frontend/pull/170. Root pointer follow-up is being prepared. No Cloud deployment verification was performed.
+The active Hub restriction is a follow-up because the initial frontend PR was merged before this final requirement was confirmed. Frontend follow-up draft: https://github.com/lyquangthai1993/logistics-website-frontend/pull/170. Root pointer follow-up draft: https://github.com/lyquangthai1993/logistics-website/pull/128. No Cloud deployment verification was performed.
