@@ -13,4 +13,4 @@ The warehouse order aggregation used `effectiveHubStock` (physical on-hand quant
 - [x] Change warehouse order metrics to use physical ledger stock for on-hand weight and volume; keep reserved availability in `effectiveHubStock` and pending outbound fields.
 - [x] Verify list and detail metrics with the targeted local Playwright E2E.
 - [x] Merge the backend and frontend PRs to Dev, verify Railway cutover, and pass the Cloud Dev E2E.
-- [ ] Verify that the canonical Warehouse Orders snapshot recalculates after deployment and record its `calculatedAt`.
+- [x] Verify that the canonical Warehouse Orders snapshot recalculates after deployment and record its `calculatedAt`.

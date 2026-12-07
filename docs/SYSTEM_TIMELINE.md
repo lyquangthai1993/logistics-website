@@ -14,7 +14,7 @@
 
 | Mốc Thời Gian | Thư Mục Feedback | Tiêu Đề / Tính Năng Trọng Tâm | Tác Vụ | Trạng Thái | Bằng Chứng Nghiệm Thu |
 |---|---|---|---|---|---|
-| 07/12/2026 | `feedbacks/feedback_12_07_task_168_inbound_order_metrics` | Keep physical warehouse weight/volume visible when drafts reserve stock | 4/5 | 🟡 Cloud E2E passed; snapshot refresh verification pending | [RESOLUTION.md](../feedbacks/feedback_12_07_task_168_inbound_order_metrics/RESOLUTION.md) |
+| 07/12/2026 | `feedbacks/feedback_12_07_task_168_inbound_order_metrics` | Fix warehouse on-hand metrics when outbound drafts r... | 5/5 | ✅ DONE (100%) | [RESOLUTION.md](../feedbacks/feedback_12_07_task_168_inbound_order_metrics/RESOLUTION.md) |
 | 07/12/2026 | `feedbacks/feedback_12_07_task_168_warehouse_outbound_lookup` | Task 168 — Speed up warehouse outbound order lookup | 11/11 | ✅ DONE (100%) | [RESOLUTION.md](../feedbacks/feedback_12_07_task_168_warehouse_outbound_lookup/RESOLUTION.md) |
 | 07/12/2026 | `feedbacks/feedback_12_07_hide_xe_bo_route_stops` | Hide Level 2 Hubs from Trip Route Bars | 8/8 | ✅ DONE (100%) | [RESOLUTION.md](../feedbacks/feedback_12_07_hide_xe_bo_route_stops/RESOLUTION.md) |
 | 06/12/2026 | `feedbacks/feedback_12_06_task_164_hub_report_availability` | Task 164: Configure report Hub availability | In progress | ⏳ Local E2E 1/1 pass; three draft PRs open | [RESOLUTION.md](../feedbacks/feedback_12_06_task_164_hub_report_availability/RESOLUTION.md) |
@@ -106,12 +106,12 @@
 
 ## 🕒 BIÊN NIÊN SỬ CHI TIẾT THEO DÒNG THỜI GIAN (REVERSE CHRONOLOGICAL)
 
-### 🚧 [FEEDBACK_12_07_TASK_168_INBOUND_ORDER_METRICS] — Keep on-hand metrics visible when drafts reserve stock (07/12/2026)
-- **Trạng thái**: Backend/frontend Dev PRs merged and Cloud E2E passed; warehouse snapshot refresh verification remains pending (4/5 tasks).
+### 🚀 [FEEDBACK_12_07_TASK_168_INBOUND_ORDER_METRICS] — Keep on-hand metrics visible when drafts reserve stock (07/12/2026)
+- **Trạng thái**: ✅ Hoàn thành — Dev PRs merged, Cloud E2E passed, and warehouse snapshot recalculated (5/5 tasks).
 - **Phạm vi**: Warehouse Orders list aggregation and detail metrics.
 - **Nguyên nhân**: Pending outbound reservations were incorrectly used to gate physical on-hand weight and volume.
 - **Đã sửa**: On-hand metrics now use physical ledger stock; reserved availability remains separate.
-- **Bằng chứng**: Local and Cloud Dev Playwright E2E passed; screenshot evidence is stored in the task folder. The snapshot API still returned an older `calculatedAt` during verification.
+- **Bằng chứng**: Local and Cloud Dev Playwright E2E passed. Snapshot for Polaris Hub returned `quantity=9836`, `weightKg=1553`, `volumeCbm=7.98`, `orderCount=47`, `calculatedAt=2026-12-07T10:31:45.438Z` after the E2E receipt.
 - **Tài liệu tham chiếu**: [`RESOLUTION.md`](../feedbacks/feedback_12_07_task_168_inbound_order_metrics/RESOLUTION.md) • [`TODO.md`](../feedbacks/feedback_12_07_task_168_inbound_order_metrics/TODO.md)
 
 ### 🚀 [FEEDBACK_12_07_TASK_168_WAREHOUSE_OUTBOUND_LOOKUP] — Task 168 — Speed up warehouse outbound order lookup (07/12/2026)
