@@ -14,6 +14,7 @@
 
 | Mốc Thời Gian | Thư Mục Feedback | Tiêu Đề / Tính Năng Trọng Tâm | Tác Vụ | Trạng Thái | Bằng Chứng Nghiệm Thu |
 |---|---|---|---|---|---|
+| 07/12/2026 | `feedbacks/feedback_12_07_hide_xe_bo_route_stops` | Hide Level 2 Hubs from Trip Route Bars | 8/8 | ✅ DONE (100%) | [RESOLUTION.md](../feedbacks/feedback_12_07_hide_xe_bo_route_stops/RESOLUTION.md) |
 | 06/12/2026 | `feedbacks/feedback_12_06_task_164_hub_report_availability` | Task 164: Configure report Hub availability | In progress | ⏳ Local E2E 1/1 pass; three draft PRs open | [RESOLUTION.md](../feedbacks/feedback_12_06_task_164_hub_report_availability/RESOLUTION.md) |
 | 03/12/2026 | `feedbacks/feedback_12_03_task_132_hub_transit_eta` | Task 132 — Hub Transit ETA Configuration | 11/13 | 🟡 Original ETA feature is live in Cloud Dev; follow-up adds confirmed deletion and restricts ETA routes to Hub level 1; local E2E PASS | [RESOLUTION.md](../feedbacks/feedback_12_03_task_132_hub_transit_eta/RESOLUTION.md), [Cloud config screenshot](../feedbacks/feedback_12_03_task_132_hub_transit_eta/screenshot_hub_transit_config_cloud_verified.png), [Cloud ETA screenshot](../feedbacks/feedback_12_03_task_132_hub_transit_eta/screenshot_hub_transit_eta_cloud_verified.png) |
 | 28/11/2026 | `feedbacks/feedback_11_28_task_128_interhub_draft_visibility` | Task 128 — Hub nhận chỉ thấy trip sau khi Hub nguồn ... | 7/7 | ✅ DONE (100%) | [RESOLUTION.md](../feedbacks/feedback_11_28_task_128_interhub_draft_visibility/RESOLUTION.md) |
@@ -102,6 +103,17 @@
 ---
 
 ## 🕒 BIÊN NIÊN SỬ CHI TIẾT THEO DÒNG THỜI GIAN (REVERSE CHRONOLOGICAL)
+
+### 🚀 [FEEDBACK_12_07_HIDE_XE_BO_ROUTE_STOPS] — Hide Level 2 Hubs from Trip Route Bars (07/12/2026)
+- **Trạng thái**: ✅ Hoàn thành 100% (8/8 việc)
+- **Phạm vi**: Warehouse trip detail and inbound transfer route bars
+- **Năng lực & Tính năng mới**:
+  * **Backend**: Return each trip stop's hub level from the existing manifest API in `backend/src/orders/warehouse.service.ts` and `frontend/src/features/warehouse/api/trip-manifest.ts`.
+  * **Frontend**: Show only Level 1 hubs in the trip detail route bar in `frontend/src/features/warehouse/components/warehouse-trip-detail-modal.tsx`.; Apply the same route display rule in `frontend/src/features/warehouse/components/warehouse-inbound-transfer-flow.tsx`.
+- **Bằng chứng nghiệm thu**:
+  * Playwright E2E: PASS 100%
+  * Minh chứng hình ảnh: Có lưu trữ trong thư mục
+- **Tài liệu tham chiếu**: [`RESOLUTION.md`](../feedbacks/feedback_12_07_hide_xe_bo_route_stops/RESOLUTION.md) • [`TODO.md`](../feedbacks/feedback_12_07_hide_xe_bo_route_stops/TODO.md)
 
 ### ⏳ [FEEDBACK_12_06_TASK_164_HUB_REPORT_AVAILABILITY] — Task 164: Configure report Hub availability (06/12/2026)
 
