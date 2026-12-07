@@ -14,6 +14,7 @@
 
 | Mốc Thời Gian | Thư Mục Feedback | Tiêu Đề / Tính Năng Trọng Tâm | Tác Vụ | Trạng Thái | Bằng Chứng Nghiệm Thu |
 |---|---|---|---|---|---|
+| 07/12/2026 | `feedbacks/feedback_12_07_task_168_warehouse_outbound_lookup` | Task 168 — Speed up warehouse outbound order lookup | 11/11 | ✅ DONE (100%) | [RESOLUTION.md](../feedbacks/feedback_12_07_task_168_warehouse_outbound_lookup/RESOLUTION.md) |
 | 07/12/2026 | `feedbacks/feedback_12_07_hide_xe_bo_route_stops` | Hide Level 2 Hubs from Trip Route Bars | 8/8 | ✅ DONE (100%) | [RESOLUTION.md](../feedbacks/feedback_12_07_hide_xe_bo_route_stops/RESOLUTION.md) |
 | 06/12/2026 | `feedbacks/feedback_12_06_task_164_hub_report_availability` | Task 164: Configure report Hub availability | In progress | ⏳ Local E2E 1/1 pass; three draft PRs open | [RESOLUTION.md](../feedbacks/feedback_12_06_task_164_hub_report_availability/RESOLUTION.md) |
 | 03/12/2026 | `feedbacks/feedback_12_03_task_132_hub_transit_eta` | Task 132 — Hub Transit ETA Configuration | 11/13 | 🟡 Original ETA feature is live in Cloud Dev; follow-up adds confirmed deletion and restricts ETA routes to Hub level 1; local E2E PASS | [RESOLUTION.md](../feedbacks/feedback_12_03_task_132_hub_transit_eta/RESOLUTION.md), [Cloud config screenshot](../feedbacks/feedback_12_03_task_132_hub_transit_eta/screenshot_hub_transit_config_cloud_verified.png), [Cloud ETA screenshot](../feedbacks/feedback_12_03_task_132_hub_transit_eta/screenshot_hub_transit_eta_cloud_verified.png) |
@@ -103,6 +104,19 @@
 ---
 
 ## 🕒 BIÊN NIÊN SỬ CHI TIẾT THEO DÒNG THỜI GIAN (REVERSE CHRONOLOGICAL)
+
+### 🚀 [FEEDBACK_12_07_TASK_168_WAREHOUSE_OUTBOUND_LOOKUP] — Task 168 — Speed up warehouse outbound order lookup (07/12/2026)
+- **Trạng thái**: ✅ Hoàn thành 100% (11/11 việc)
+- **Báo cáo bởi**: Logistics Operations
+- **Phạm vi**: Backend API and outbound warehouse order entry
+- **Năng lực & Tính năng mới**:
+  * **Backend**: Add an exact multi-code path for `OUTBOUND_LOOKUP`; skip tab-counter queries and limit results to requested codes. (`backend/src/orders/warehouse.service.ts`, `backend/src/orders/warehouse.controller.ts`); Preserve hub scope, stock calculations, and eligibility rules in the exact lookup path.; Merge backend PR [#111](https://github.com/lyquangthai1993/logistics-website-backend/pull/111) into `dev`.
+  * **Frontend**: Batch pasted outbound order codes into one API request. (`frontend/src/features/warehouse/components/warehouse-editable-grid.tsx`); Add a Playwright API test for exact multi-code behavior and response timing. (`frontend/e2e/outbound-order-lookup-performance.spec.ts`); Merge frontend PR [#180](https://github.com/lyquangthai1993/logistics-website-frontend/pull/180) into `dev`.
+- **Bằng chứng nghiệm thu**:
+  * Playwright E2E: PASS 100%
+  * API latency measurements: local p50 25 ms; Railway Dev p50 84 ms for an eligible exact match
+  * No UI screenshot; this task changed API and request batching behavior only
+- **Tài liệu tham chiếu**: [`RESOLUTION.md`](../feedbacks/feedback_12_07_task_168_warehouse_outbound_lookup/RESOLUTION.md) • [`TODO.md`](../feedbacks/feedback_12_07_task_168_warehouse_outbound_lookup/TODO.md)
 
 ### 🚀 [FEEDBACK_12_07_HIDE_XE_BO_ROUTE_STOPS] — Hide Level 2 Hubs from Trip Route Bars (07/12/2026)
 - **Trạng thái**: ✅ Hoàn thành 100% (8/8 việc)
