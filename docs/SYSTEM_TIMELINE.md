@@ -14,6 +14,7 @@
 
 | Mốc Thời Gian | Thư Mục Feedback | Tiêu Đề / Tính Năng Trọng Tâm | Tác Vụ | Trạng Thái | Bằng Chứng Nghiệm Thu |
 |---|---|---|---|---|---|
+| 07/12/2026 | `feedbacks/feedback_12_07_task_168_inbound_order_metrics` | Warehouse stock metrics must survive outbound draft ... | 6/6 | ✅ DONE (100%) | [RESOLUTION.md](../feedbacks/feedback_12_07_task_168_inbound_order_metrics/RESOLUTION.md) |
 | 07/12/2026 | `feedbacks/feedback_12_07_task_168_warehouse_outbound_lookup` | Task 168 — Speed up warehouse outbound order lookup | 11/11 | ✅ DONE (100%) | [RESOLUTION.md](../feedbacks/feedback_12_07_task_168_warehouse_outbound_lookup/RESOLUTION.md) |
 | 07/12/2026 | `feedbacks/feedback_12_07_hide_xe_bo_route_stops` | Hide Level 2 Hubs from Trip Route Bars | 8/8 | ✅ DONE (100%) | [RESOLUTION.md](../feedbacks/feedback_12_07_hide_xe_bo_route_stops/RESOLUTION.md) |
 | 28/11/2026 | `feedbacks/feedback_11_28_task_128_interhub_draft_visibility` | Task 128 — Hub nhận chỉ thấy trip sau khi Hub nguồn ... | 7/7 | ✅ DONE (100%) | [RESOLUTION.md](../feedbacks/feedback_11_28_task_128_interhub_draft_visibility/RESOLUTION.md) |
@@ -102,6 +103,16 @@
 ---
 
 ## 🕒 BIÊN NIÊN SỬ CHI TIẾT THEO DÒNG THỜI GIAN (REVERSE CHRONOLOGICAL)
+### 🚀 [FEEDBACK_12_07_TASK_168_INBOUND_ORDER_METRICS] — Warehouse stock metrics must survive outbound draft reservations (07/12/2026)
+- **Trạng thái**: ✅ Hoàn thành 100% (6/6 việc)
+- **Phạm vi**: Warehouse Orders list and order detail
+- **Nguyên nhân**: The grouped fallback subtracted pending outbound draft weight/volume from physical on-hand metrics; package quantity used another calculation and stayed correct.
+- **Invariant**: Pending drafts reserve dispatch availability only. Keep physical ledger kg/m³ intact; a full reservation may mean `effectiveHubStock=0` while on-hand remains 1 package, 210 kg, 2 m³.
+- **Bằng chứng nghiệm thu**:
+  * Playwright E2E: `frontend/e2e/125-inbound-order-metrics-roundtrip.spec.ts` passed; auditor 50/50.
+  * Backend regression: `backend/src/orders/warehouse-order-group-metrics.spec.ts` passed.
+  * Production UI: `DTD2612-0009` shows 1 package, 210 kg, 2 m³ after the fix.
+- **Tài liệu tham chiếu**: [`RESOLUTION.md`](../feedbacks/feedback_12_07_task_168_inbound_order_metrics/RESOLUTION.md) • [`TODO.md`](../feedbacks/feedback_12_07_task_168_inbound_order_metrics/TODO.md)
 
 ### 🚀 [FEEDBACK_12_07_TASK_168_WAREHOUSE_OUTBOUND_LOOKUP] — Task 168 — Speed up warehouse outbound order lookup (07/12/2026)
 - **Trạng thái**: ✅ Hoàn thành 100% (11/11 việc)
@@ -1078,4 +1089,3 @@
   * Playwright E2E: PASS 100% (`06-order-dispatch-workflow.spec.ts`)
   * TypeScript & Lint: 0 lỗi
 - **Tài liệu tham chiếu**: [`RESOLUTION.md`](../feedback_17_8/RESOLUTION.md) • [`TODO.md`](../feedback_17_8/TODO.md)
-
