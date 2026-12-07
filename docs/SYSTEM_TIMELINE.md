@@ -14,7 +14,7 @@
 
 | Mốc Thời Gian | Thư Mục Feedback | Tiêu Đề / Tính Năng Trọng Tâm | Tác Vụ | Trạng Thái | Bằng Chứng Nghiệm Thu |
 |---|---|---|---|---|---|
-| 07/12/2026 | `feedbacks/feedback_12_07_task_168_inbound_order_metrics` | Fix warehouse on-hand metrics when outbound drafts r... | 7/8 | ✅ DONE (100%) | [RESOLUTION.md](../feedbacks/feedback_12_07_task_168_inbound_order_metrics/RESOLUTION.md) |
+| 07/12/2026 | `feedbacks/feedback_12_07_task_168_inbound_order_metrics` | Warehouse stock metrics must survive outbound draft ... | 6/6 | ✅ DONE (100%) | [RESOLUTION.md](../feedbacks/feedback_12_07_task_168_inbound_order_metrics/RESOLUTION.md) |
 | 07/12/2026 | `feedbacks/feedback_12_07_task_168_warehouse_outbound_lookup` | Task 168 — Speed up warehouse outbound order lookup | 11/11 | ✅ DONE (100%) | [RESOLUTION.md](../feedbacks/feedback_12_07_task_168_warehouse_outbound_lookup/RESOLUTION.md) |
 | 07/12/2026 | `feedbacks/feedback_12_07_hide_xe_bo_route_stops` | Hide Level 2 Hubs from Trip Route Bars | 8/8 | ✅ DONE (100%) | [RESOLUTION.md](../feedbacks/feedback_12_07_hide_xe_bo_route_stops/RESOLUTION.md) |
 | 06/12/2026 | `feedbacks/feedback_12_06_task_164_hub_report_availability` | Task 164: Configure report Hub availability | In progress | ⏳ Local E2E 1/1 pass; three draft PRs open | [RESOLUTION.md](../feedbacks/feedback_12_06_task_164_hub_report_availability/RESOLUTION.md) |
@@ -106,13 +106,15 @@
 
 ## 🕒 BIÊN NIÊN SỬ CHI TIẾT THEO DÒNG THỜI GIAN (REVERSE CHRONOLOGICAL)
 
-### 🚀 [FEEDBACK_12_07_TASK_168_INBOUND_ORDER_METRICS] — Fix warehouse on-hand metrics when outbound drafts reserve stock (07/12/2026)
-- **Trạng thái**: ✅ Hoàn thành 100% (7/8 việc)
-- **Phạm vi**: Warehouse Orders list, order detail, inbound receipt, warehouse summary snapshot
-- **Năng lực & Tính năng mới**:
+### 🚀 [FEEDBACK_12_07_TASK_168_INBOUND_ORDER_METRICS] — Warehouse stock metrics must survive outbound draft reservations (07/12/2026)
+- **Trạng thái**: ✅ Hoàn thành 100% (6/6 việc)
+- **Phạm vi**: Warehouse Orders list and order detail
+- **Nguyên nhân**: The grouped fallback subtracted pending outbound draft weight/volume from physical on-hand metrics; package quantity used another calculation and stayed correct.
+- **Invariant**: Pending drafts reserve dispatch availability only. Keep physical ledger kg/m³ intact; a full reservation may mean `effectiveHubStock=0` while on-hand remains 1 package, 210 kg, 2 m³.
 - **Bằng chứng nghiệm thu**:
-  * Playwright E2E: PASS 100%
-  * Minh chứng hình ảnh: screenshot_cloud_detail_fix_verified.png, screenshot_cloud_dev_verified.png, screenshot_cloud_list_fix_verified.png, screenshot_local_verified.png
+  * Playwright E2E: `frontend/e2e/125-inbound-order-metrics-roundtrip.spec.ts` passed; auditor 50/50.
+  * Backend regression: `backend/src/orders/warehouse-order-group-metrics.spec.ts` passed.
+  * Production UI: `DTD2612-0009` shows 1 package, 210 kg, 2 m³ after the fix.
 - **Tài liệu tham chiếu**: [`RESOLUTION.md`](../feedbacks/feedback_12_07_task_168_inbound_order_metrics/RESOLUTION.md) • [`TODO.md`](../feedbacks/feedback_12_07_task_168_inbound_order_metrics/TODO.md)
 ### 🚀 [FEEDBACK_12_07_TASK_168_WAREHOUSE_OUTBOUND_LOOKUP] — Task 168 — Speed up warehouse outbound order lookup (07/12/2026)
 - **Trạng thái**: ✅ Hoàn thành 100% (11/11 việc)
@@ -1126,4 +1128,3 @@
 - Super Admin corrections update only submitted master metrics and append a signed DCH adjustment at the editor-selected Hub; previously completed warehouse invoices remain immutable.
 - Ledger views and Hub summaries apply adjustments per Hub and preserve same-waybill history. Transfer receipts no longer inflate the master order quantity and weight/volume totals.
 - Verification: backend focused Jest 22/22, frontend typecheck passed, local E2E 7/7, and the task E2E audit scored 50/50. No Railway deployment was performed.
-
