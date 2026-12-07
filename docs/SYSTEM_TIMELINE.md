@@ -14,6 +14,7 @@
 
 | Mốc Thời Gian | Thư Mục Feedback | Tiêu Đề / Tính Năng Trọng Tâm | Tác Vụ | Trạng Thái | Bằng Chứng Nghiệm Thu |
 |---|---|---|---|---|---|
+| 07/12/2026 | `feedbacks/feedback_12_07_task_168_warehouse_outbound_lookup` | Task 168 — Speed up warehouse outbound order lookup | 11/11 | ✅ DONE (100%) | [RESOLUTION.md](../feedbacks/feedback_12_07_task_168_warehouse_outbound_lookup/RESOLUTION.md) |
 | 07/12/2026 | `feedbacks/feedback_12_07_hide_xe_bo_route_stops` | Hide Level 2 Hubs from Trip Route Bars | 8/8 | ✅ DONE (100%) | [RESOLUTION.md](../feedbacks/feedback_12_07_hide_xe_bo_route_stops/RESOLUTION.md) |
 | 28/11/2026 | `feedbacks/feedback_11_28_task_128_interhub_draft_visibility` | Task 128 — Hub nhận chỉ thấy trip sau khi Hub nguồn ... | 7/7 | ✅ DONE (100%) | [RESOLUTION.md](../feedbacks/feedback_11_28_task_128_interhub_draft_visibility/RESOLUTION.md) |
 | 25/11/2026 | `feedbacks/feedback_25_11_task_131_regional_chart_total_label` | Task 131 — Gộp nhãn tổng trên biểu đồ theo miền | 5/5 | ✅ DONE (100%) | [RESOLUTION.md](../feedbacks/feedback_25_11_task_131_regional_chart_total_label/RESOLUTION.md) |
@@ -101,6 +102,20 @@
 ---
 
 ## 🕒 BIÊN NIÊN SỬ CHI TIẾT THEO DÒNG THỜI GIAN (REVERSE CHRONOLOGICAL)
+
+### 🚀 [FEEDBACK_12_07_TASK_168_WAREHOUSE_OUTBOUND_LOOKUP] — Task 168 — Speed up warehouse outbound order lookup (07/12/2026)
+- **Trạng thái**: ✅ Hoàn thành 100% (11/11 việc)
+- **Báo cáo bởi**: Logistics Operations
+- **Phạm vi**: Backend API and outbound warehouse order entry
+- **Năng lực & Tính năng mới**:
+  * **Backend**: Add an exact multi-code path for `OUTBOUND_LOOKUP`; skip tab-counter queries and limit results to requested codes. (`backend/src/orders/warehouse.service.ts`, `backend/src/orders/warehouse.controller.ts`); Preserve hub scope, stock calculations, and eligibility rules in the exact lookup path.; Merge backend PR [#111](https://github.com/lyquangthai1993/logistics-website-backend/pull/111) into `dev`.
+  * **Frontend**: Batch pasted outbound order codes into one API request. (`frontend/src/features/warehouse/components/warehouse-editable-grid.tsx`); Add a Playwright API test for exact multi-code behavior and response timing. (`frontend/e2e/outbound-order-lookup-performance.spec.ts`); Merge frontend PR [#180](https://github.com/lyquangthai1993/logistics-website-frontend/pull/180) into `dev`.
+- **Bằng chứng nghiệm thu**:
+  * Playwright E2E: PASS 100%
+  * API latency measurements: local p50 25 ms; Railway Dev p50 84 ms for an eligible exact match
+  * No UI screenshot; this task changed API and request batching behavior only
+- **Tài liệu tham chiếu**: [`RESOLUTION.md`](../feedbacks/feedback_12_07_task_168_warehouse_outbound_lookup/RESOLUTION.md) • [`TODO.md`](../feedbacks/feedback_12_07_task_168_warehouse_outbound_lookup/TODO.md)
+
 
 ### 🚀 [FEEDBACK_11_28_TASK_128_INTERHUB_DRAFT_VISIBILITY] — Task 128 — Hub nhận chỉ thấy trip sau khi Hub nguồn xác nhận (28/11/2026)
 - **Trạng thái**: ✅ Hoàn thành 100% (7/7 việc)
@@ -1063,3 +1078,4 @@
   * Playwright E2E: PASS 100% (`06-order-dispatch-workflow.spec.ts`)
   * TypeScript & Lint: 0 lỗi
 - **Tài liệu tham chiếu**: [`RESOLUTION.md`](../feedback_17_8/RESOLUTION.md) • [`TODO.md`](../feedback_17_8/TODO.md)
+
