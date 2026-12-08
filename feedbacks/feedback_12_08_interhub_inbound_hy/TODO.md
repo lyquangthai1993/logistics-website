@@ -2,7 +2,7 @@
 
 ## Lifecycle
 
-- **State:** `LOCAL_TESTED`
+- **State:** `DEV_VERIFIED_SCOPE`
 - **Stage:** Intake, user clarification, evidence review, and implementation authorized by the user's explicit request to redo the requirement.
 - **Owner:** Warehouse domain / product owner for final acceptance; backend and frontend coders after readiness.
 - **Risk:** High — order lifecycle, inventory ledger, trip-stop state, receipt history, and warehouse-scoped permissions.
@@ -43,16 +43,16 @@
 
 ## Acceptance criteria
 
-- [x] An authorized `WAREHOUSE_MANAGER` scoped to Polaris Hub - Hưng Yên can operate the HY receiving stop of an inter-Hub trip created by another Hub's account (local E2E).
-- [x] HY can add a roadside-picked order to that inbound trip using the standard inbound row workflow and can remove an unreceived row where the current stop is still editable (local E2E).
-- [x] Confirming receipt for selected rows records only their received quantities at HY and makes the roadside order display `LƯU KHO` at the receiving Hub (local E2E). Original reported codes were not modified.
-- [x] A trip row on the original HCM dispatch but not received at HY is excluded from the HY receipt. The test verifies receipt contents for isolated generated data.
+- [x] `warehouse_hyn_new` (Hub ID 99 on Dev) can operate the Hưng Yên receiving stop of an inter-Hub trip created by HCM (local and Cloud Dev E2E).
+- [x] Hưng Yên can add a roadside-picked order and remove unreceived rows through the inbound workflow (local and Cloud Dev E2E).
+- [x] Confirming receipt records only received quantities and the roadside order displays `LƯU KHO` at the receiving Hub (local and Cloud Dev E2E). Original reported codes were not modified.
+- [x] A row on the original HCM dispatch but not received at Hưng Yên is excluded from its receipt (local and Cloud Dev E2E with isolated generated data).
 - [ ] Printing or reopening the completed HY inbound receipt continues to show the same actually received orders and quantities, even after later outbound activity.
 - [ ] A partial receive keeps unreceived rows and the trip stop pending; completing the stop follows the established completion and read-only rules.
 - [ ] Hub-scoped write restrictions and completed-stop locks remain enforced by the backend and reflected in the UI.
-- [ ] For an outbound trip with an expected receiving stop at Xe Bo Phú Yên (Hub 39, level 2), the destination stop is absent from inbound trips while the source trip is still a draft and becomes available after HCM confirms dispatch.
-- [x] On a dispatched multi-destination trip, the Phú Yên warehouse account can add roadside cargo to the same trip even when the inbound screen uses the multi-stop tally table; the added row is scoped to Phú Yên, included in the Phú Yên receipt when confirmed, and displays `LƯU KHO` afterward (local E2E).
-- [x] The round-trip warehouse flow works in both directions: HCM dispatches to HY and the HY account receives/stores; HY dispatches a received order back to HCM and the HCM account receives/stores it (local E2E).
+- [x] For an outbound trip with an expected receiving stop at Xe Bo Phú Yên (Hub 39, level 2), the destination stop is absent while the source is a draft and available after HCM dispatch (local and Cloud Dev E2E).
+- [x] On a dispatched multi-destination trip, the Phú Yên warehouse account can add roadside cargo; it is scoped to Phú Yên, included in the Phú Yên receipt, and displays `LƯU KHO` afterward (local and Cloud Dev E2E).
+- [x] The round-trip warehouse flow works in both directions: HCM dispatches to Hưng Yên and `warehouse_hyn_new` receives/stores; Hưng Yên dispatches received cargo back to HCM and HCM receives/stores it (local and Cloud Dev E2E).
 
 ## Write-scope dependencies / decisions
 
@@ -105,6 +105,7 @@
 
 - The user explicitly authorized implementing the clarified add/remove inbound workflow; this supersedes the intake approval hold for this scope.
 - Implementation is isolated in `C:\Users\Lenovo\.codex\worktrees\169-interhub-inbound\logistics-website`; original root/backend/frontend worktrees remain untouched.
-- Cloud release and any repair of live trip `SD2796` are out of scope and have not been authorized.
-- Local `npm run dev:ensure`, focused Playwright suite (2/2), frontend typecheck, `git diff --check`, and task-only E2E auditor (50/50) pass. The full-suite auditor still reports pre-existing failures in unrelated E2E specs.
-- Cloud Dev deployment/E2E has not been run. Do not describe this task as Dev-verified or deployed.
+- The reported live trip `SD2796` was not modified.
+- Local services and focused Playwright suite (2/2), frontend typecheck and production build, backend build, `git diff --check`, and task-only E2E auditor (50/50, 105 assertions) pass. The full-suite audit still reports pre-existing failures in unrelated E2E specs.
+- Cloud Dev backend `b34dba7` and frontend `8eac111` reached `SUCCESS`, SHA match, active cutover, backend health 200 and frontend 307. Focused Cloud E2E passed 2/2 with the Dev `warehouse_hyn_new` account; screenshots are in `screenshots/screenshot_*_verified.png`.
+- Three additional acceptance items remain for separate coverage: receipt history after later outbound activity, stop-pending/read-only completion behavior, and cross-Hub / completed-stop write denial.
