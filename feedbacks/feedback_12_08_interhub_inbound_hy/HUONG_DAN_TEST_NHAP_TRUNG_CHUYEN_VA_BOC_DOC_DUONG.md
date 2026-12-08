@@ -8,8 +8,9 @@ Hướng dẫn này mô tả từng nghiệp vụ và thao tác kiểm thử lu�
 
 - Ngày chạy: **08/12/2026**.
 - Môi trường: local frontend `http://localhost:4000`, local backend `http://localhost:4001/api/v1`, dùng DB copy dành cho dev/test.
-- Kết quả: **2/2 Playwright E2E passed**; lần chạy Phú Yên có xác nhận phiếu nhập và trạng thái lưu kho.
-- E2E Code Auditor (spec của task): **50/50, PASS, không có Auto-FAIL** (2 test, 81 assertions).
+- Kết quả local: **2/2 Playwright E2E passed**; bao gồm HCM → Hưng Yên → HCM và chuyến dự kiến Phú Yên có xác nhận phiếu nhập, trạng thái lưu kho.
+- E2E Code Auditor (spec của task): **50/50, PASS, không có Auto-FAIL** (2 test, 99 assertions).
+- Frontend typecheck, frontend production build, backend build và `git diff --check` đều đạt.
 - Lệnh audit toàn bộ thư mục E2E trả exit 1 do các test legacy khác có cảnh báo/mock tồn tại ngoài phạm vi task; spec này được audit riêng và đạt 50/50.
 - Local dev overlay hiện ghi nhận hydration mismatch/duplicate `null` key trên màn hình tổng hợp đơn hàng. Nghiệp vụ test vẫn hoàn thành, nhưng overlay `1 Issue` còn xuất hiện trên ảnh Phú Yên; lỗi này chưa được truy nguyên trong phạm vi thay đổi.
 - Test tự tạo dữ liệu có mã duy nhất, rollback chuyến và xóa các đơn sau khi chạy. Không sử dụng chuyến SD2796 hay ghi dữ liệu vào Production.
@@ -20,10 +21,10 @@ Hướng dẫn này mô tả từng nghiệp vụ và thao tác kiểm thử lu�
 | Vai trò | Tài khoản kiểm thử | Nghiệp vụ |
 |---|---|---|
 | Thủ kho HCM | `USER_WAREHOUSE_HCM` | Tạo hàng ban đầu và lập chuyến đi Hưng Yên |
-| Thủ kho Hưng Yên | `USER_WAREHOUSE_HYN` | Chọn chuyến, bốc thêm hàng dọc đường, kiểm đếm và nhập kho |
+| Thủ kho Hưng Yên | `warehouse_hyn_new` | Nhận chuyến, bốc thêm hàng dọc đường, nhập kho và xuất chuyến quay về HCM |
 | Quản trị viên | `USER_ADMIN` | Dọn dữ liệu kiểm thử sau khi chạy |
 
-Trước khi chạy, khởi động local server bằng `npm run dev:ensure`, xác nhận cổng 4000 và 4001 sẵn sàng, đồng thời kiểm tra tài khoản trong `frontend/e2e/helpers/auth.ts`. Chạy lệnh từ thư mục `frontend`:
+Trước khi chạy, khởi động local server bằng `npm run dev:ensure`, xác nhận cổng 4000 và 4001 sẵn sàng, đồng thời kiểm tra tài khoản trong `frontend/e2e/helpers/auth.ts`. Local DB chưa có `warehouse_hyn_new`, vì vậy spec tạo tài khoản tạm cùng username, Hub và mật khẩu của super admin chỉ trên **localhost** rồi xóa sau test. Cloud Dev phải có sẵn tài khoản `warehouse_hyn_new` như yêu cầu. Chạy lệnh từ thư mục `frontend`:
 
 ```powershell
 $env:PLAYWRIGHT_BASE_URL="http://localhost:4000"
@@ -32,7 +33,7 @@ $env:E2E_EVIDENCE_DIR="<absolute-path-to-repo>\feedbacks\feedback_12_08_interhub
 npx playwright test e2e/169-interhub-inbound-hyn.spec.ts --retries=0 --reporter=line
 ```
 
-Khởi tạo ba đơn nguồn, tạo chuyến HCM → Hưng Yên và xác nhận xuất được chuẩn bị bằng API trong test để có dữ liệu thật và mã chuyến duy nhất. Các bước nghiệp vụ của Hưng Yên sau đó được thực hiện qua giao diện. Không dùng mock API hoặc dữ liệu giả.
+Khởi tạo ba đơn nguồn, tạo chuyến HCM → Hưng Yên và xác nhận xuất được chuẩn bị bằng API trong test để có dữ liệu thật và mã chuyến duy nhất. Các bước nghiệp vụ nhận tại Hưng Yên và chuyến quay về HCM được thao tác qua giao diện; thao tác lập/xác nhận xuất chuyến quay về được chuẩn bị bằng API. Kịch bản Phú Yên cũng tạo dữ liệu thật qua API và thao tác nhập qua giao diện. Không dùng mock API hoặc dữ liệu giả.
 
 ## Kịch bản thao tác và bằng chứng màn hình
 
@@ -168,6 +169,22 @@ Kết quả mong đợi: hàng bốc dọc đường chỉ chuyển sang tồn k
 
 ![Đơn bốc dọc đường đã lưu kho tại Phú Yên](./screenshots/14-don-doc-duong-luu-kho-phu-yen.png)
 
+### 12. Kiểm thử chiều quay về Hưng Yên → HCM
+
+1. Sau khi hàng đã lưu kho tại Hưng Yên, tài khoản `warehouse_hyn_new` xuất một đơn đã nhận về Andromeda Hub - HCM.
+2. Đăng nhập thủ kho HCM, mở **Kho hàng → Nhập kho → Luân chuyển nội bộ**.
+3. Tìm chuyến quay về do Hưng Yên tạo và chọn chuyến.
+4. Xác nhận mã đơn quay về có trong bảng kiểm đếm và nhấn **Xác nhận nhập kho**.
+5. Đối chiếu phiếu nhập của HCM và trạng thái đơn trong tổng hợp đơn hàng tại kho.
+
+Kết quả mong đợi: Hưng Yên xuất được hàng đang lưu kho về HCM; HCM nhận đúng đơn từ chuyến quay về, phiếu gắn với chuyến đó và đơn hiển thị `LƯU KHO` tại HCM.
+
+![HCM thấy chuyến quay về từ Hưng Yên](./screenshots/15-chuyen-hung-yen-ve-hcm-cho-nhap.png)
+
+![Phiếu nhập HCM từ chuyến Hưng Yên](./screenshots/16-phieu-nhap-hcm-tu-chuyen-hung-yen.png)
+
+![Đơn quay về đã lưu kho tại HCM](./screenshots/17-don-nhap-lai-hcm-luu-kho.png)
+
 ## Tiêu chí đạt / không đạt
 
 | Hạng mục | Đạt khi |
@@ -181,5 +198,6 @@ Kết quả mong đợi: hàng bốc dọc đường chỉ chuyển sang tồn k
 | Chuyến dự kiến nhập | Chuyến nháp chưa xuất không hiện ở Hub đích; sau khi HCM xuất, đúng Hub đích thấy chuyến để tiếp nhận |
 | Nhiều điểm nhận | Dòng đi Hub khác được phân biệt; thao tác bốc dọc đường vẫn có ở bảng kiểm đếm nhiều điểm dừng |
 | Nhận tại Phú Yên | Phiếu nhận chỉ có dòng dành cho Phú Yên và hàng bốc thêm; đơn dọc đường hiện `LƯU KHO` sau xác nhận |
+| Hai chiều HCM ↔ Hưng Yên | Hưng Yên nhận hàng từ HCM, xuất hàng lưu kho quay về; HCM nhận lại đúng chuyến và đơn lưu kho tại HCM |
 
 Nếu bất kỳ điều kiện nào trên không đạt, ghi nhận mã chuyến test, mã đơn, response API và screenshot tương ứng; không đánh dấu nghiệm thu.

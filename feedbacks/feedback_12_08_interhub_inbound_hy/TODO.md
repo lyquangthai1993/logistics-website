@@ -52,6 +52,7 @@
 - [ ] Hub-scoped write restrictions and completed-stop locks remain enforced by the backend and reflected in the UI.
 - [ ] For an outbound trip with an expected receiving stop at Xe Bo Phú Yên (Hub 39, level 2), the destination stop is absent from inbound trips while the source trip is still a draft and becomes available after HCM confirms dispatch.
 - [x] On a dispatched multi-destination trip, the Phú Yên warehouse account can add roadside cargo to the same trip even when the inbound screen uses the multi-stop tally table; the added row is scoped to Phú Yên, included in the Phú Yên receipt when confirmed, and displays `LƯU KHO` afterward (local E2E).
+- [x] The round-trip warehouse flow works in both directions: HCM dispatches to HY and the HY account receives/stores; HY dispatches a received order back to HCM and the HCM account receives/stores it (local E2E).
 
 ## Write-scope dependencies / decisions
 
@@ -61,7 +62,7 @@
 
 ## Test seams and execution plan
 
-- Use `USER_WAREHOUSE_HYN` / `USER_DISPATCHER` only for Polaris Hub - Hưng Yên scenarios; use a separate HCM warehouse identity to establish the remote-created source trip. Verify credentials and account Hub mappings in `frontend/e2e/helpers/auth.ts` before running.
+- Use `warehouse_hyn_new` for Polaris Hub - Hưng Yên in the requested round-trip check (the password matches the super-admin test credential); use the HCM-specific warehouse account for HCM operations. Verify the account Hub mapping before running.
 - Inspect and extend relevant suites: `34-feedback-06-10-two-step-transit-workflow`, `90-feedback-16-10-task-87-partial-inbound-single-order`, `93-feedback-19-10-task-91-consolidate-multi-inbound`, inbound receipt history suites, and current trip storage/multi-destination coverage.
 - Local regression scope: inbound trip list/detail/edit, roadside append, selective and full inbound confirmation, receipt print/reopen/history, warehouse orders status, outbound availability, other Hub stop isolation, completed-stop read-only, and relevant role denial.
 - Before any release: local services and local Playwright E2E plus auditor must pass; after authorized Dev release, verify Railway deployment commit/status/cutover/health and repeat Cloud Dev E2E plus auditor and task-specific non-empty evidence.
@@ -69,7 +70,7 @@
 ## E2E flow
 
 1. Create or select an HCM-to-HY transfer trip with at least two originally dispatched rows, using an HCM-scoped account.
-2. Log in as `USER_WAREHOUSE_HYN`; open the inbound transfer trip created by the other Hub account.
+2. Log in as `warehouse_hyn_new`; open the inbound transfer trip created by the other Hub account.
 3. Verify the inbound screen uses the normal editable inbound workflow and contains the expected inbound rows.
 4. Add roadside order `MCD2612-0001` (or unique generated test data) and verify it is attached to the trip and initially remains in transit until HY confirms receipt.
 5. Remove an unreceived row while the HY stop is pending; verify the removal is limited to the HY operation and does not rewrite the original HCM dispatch receipt.
@@ -79,7 +80,9 @@
 9. Create an HCM draft trip with separate rows for Xe Bo Phú Yên (Hub 39) and Hưng Yên (Hub 3); assert the planned destination stop is hidden from Phú Yên before HCM dispatch and becomes visible after dispatch.
 10. Log in as a temporary `WAREHOUSE_MANAGER` assigned to Xe Bo Phú Yên, open the expected inbound trip, verify the multi-stop tally view and roadside action, add a roadside order, and assert it is attached to the same trip and remains in transit.
 11. Confirm the Phú Yên receipt and verify it contains the Phú Yên source order plus roadside order, excludes the Hưng Yên destination row, and shows the roadside order as stored at Phú Yên.
-12. Roll back the test trip and delete its source/roadside orders and temporary Phú Yên user.
+12. With `warehouse_hyn_new`, create and dispatch a return trip from Hưng Yên to HCM using an order received at Hưng Yên.
+13. Log in as the HCM warehouse account, receive the return trip, and verify its receipt and stored status at HCM.
+14. Roll back the test trips and delete generated orders and any temporary local test account.
 9. Perform a later outbound action for a received order, then reopen the HY receipt and verify its history remains unchanged.
 10. Verify another Hub's account cannot write to the HY stop and the completed HY stop is read-only for warehouse operators.
 
