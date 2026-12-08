@@ -14,6 +14,7 @@
 
 | Mốc Thời Gian | Thư Mục Feedback | Tiêu Đề / Tính Năng Trọng Tâm | Tác Vụ | Trạng Thái | Bằng Chứng Nghiệm Thu |
 |---|---|---|---|---|---|
+| 08/12/2026 | `feedbacks/feedback_12_08_task_169_roadside_modal_ux` | Feedback: Roadside modal UI polish | 12/12 | ✅ DONE (100%) | [RESOLUTION.md](../feedbacks/feedback_12_08_task_169_roadside_modal_ux/RESOLUTION.md) |
 | 08/12/2026 | `feedbacks/feedback_12_08_interhub_inbound_hy` | Inter-Hub inbound, roadside pickup, expected inbound, and multi-Hub “Mới hoàn toàn” intake | Merged to Dev; local and Cloud E2E verified | ✅ Dev verified | [RESOLUTION.md](../feedbacks/feedback_12_08_interhub_inbound_hy/RESOLUTION.md) |
 | 07/12/2026 | `feedbacks/feedback_12_07_task_168_inbound_order_metrics` | Warehouse stock metrics must survive outbound draft ... | 6/6 | ✅ DONE (100%) | [RESOLUTION.md](../feedbacks/feedback_12_07_task_168_inbound_order_metrics/RESOLUTION.md) |
 | 07/12/2026 | `feedbacks/feedback_12_07_task_168_warehouse_outbound_lookup` | Task 168 — Speed up warehouse outbound order lookup | 11/11 | ✅ DONE (100%) | [RESOLUTION.md](../feedbacks/feedback_12_07_task_168_warehouse_outbound_lookup/RESOLUTION.md) |
@@ -106,6 +107,15 @@
 ---
 
 ## 🕒 BIÊN NIÊN SỬ CHI TIẾT THEO DÒNG THỜI GIAN (REVERSE CHRONOLOGICAL)
+
+### 🚀 [FEEDBACK_12_08_TASK_169_ROADSIDE_MODAL_UX] — Feedback: Roadside modal UI polish (08/12/2026)
+- **Trạng thái**: UI đã lên Dev; 2 kịch bản E2E được duyệt đã PASS local và Cloud Dev.
+- **Năng lực & Tính năng mới**: Modal bốc dọc đường có bảng hàng chính gọn, thông tin tùy chọn nằm trong phần mở rộng; dữ liệu nguồn trong E2E được tạo qua “Mới hoàn toàn”.
+- **Bằng chứng nghiệm thu**:
+  * Playwright E2E: 2 kịch bản được duyệt PASS local và Cloud Dev.
+  * Case Hưng Yên bốc thêm hàng trong ảnh mới nhất được loại khỏi kiểm thử theo yêu cầu người dùng; không tuyên bố full-spec E2E.
+  * Minh chứng hình ảnh: [Local](../feedbacks/feedback_12_08_task_169_roadside_modal_ux/screenshots/local-approved/) • [Cloud Dev](../feedbacks/feedback_12_08_task_169_roadside_modal_ux/screenshots/cloud-dev-post-merge/)
+- **Tài liệu tham chiếu**: [`RESOLUTION.md`](../feedbacks/feedback_12_08_task_169_roadside_modal_ux/RESOLUTION.md) • [`TODO.md`](../feedbacks/feedback_12_08_task_169_roadside_modal_ux/TODO.md)
 
 ### 🧪 [FEEDBACK_12_08_INTERHUB_INBOUND_HY] — Inter-Hub inbound, roadside pickup, expected inbound, and multi-Hub intake (08/12/2026)
 - **Trạng thái**: Merged to Dev; latest roadside-table follow-up merged and verified on Cloud Dev.
