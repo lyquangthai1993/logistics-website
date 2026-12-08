@@ -14,7 +14,7 @@
 
 | Mốc Thời Gian | Thư Mục Feedback | Tiêu Đề / Tính Năng Trọng Tâm | Tác Vụ | Trạng Thái | Bằng Chứng Nghiệm Thu |
 |---|---|---|---|---|---|
-| 08/12/2026 | `feedbacks/feedback_12_08_interhub_inbound_hy` | Inter-Hub inbound, roadside pickup, and expected inbound at Phú Yên | Local scope verified; cloud pending | 🟡 Local tested | [RESOLUTION.md](../feedbacks/feedback_12_08_interhub_inbound_hy/RESOLUTION.md) |
+| 08/12/2026 | `feedbacks/feedback_12_08_interhub_inbound_hy` | Inter-Hub inbound, roadside pickup, expected inbound, and multi-Hub “Mới hoàn toàn” intake | Merged to Dev; local and Cloud E2E verified | ✅ Dev verified | [RESOLUTION.md](../feedbacks/feedback_12_08_interhub_inbound_hy/RESOLUTION.md) |
 | 07/12/2026 | `feedbacks/feedback_12_07_task_168_inbound_order_metrics` | Warehouse stock metrics must survive outbound draft ... | 6/6 | ✅ DONE (100%) | [RESOLUTION.md](../feedbacks/feedback_12_07_task_168_inbound_order_metrics/RESOLUTION.md) |
 | 07/12/2026 | `feedbacks/feedback_12_07_task_168_warehouse_outbound_lookup` | Task 168 — Speed up warehouse outbound order lookup | 11/11 | ✅ DONE (100%) | [RESOLUTION.md](../feedbacks/feedback_12_07_task_168_warehouse_outbound_lookup/RESOLUTION.md) |
 | 07/12/2026 | `feedbacks/feedback_12_07_hide_xe_bo_route_stops` | Hide Level 2 Hubs from Trip Route Bars | 8/8 | ✅ DONE (100%) | [RESOLUTION.md](../feedbacks/feedback_12_07_hide_xe_bo_route_stops/RESOLUTION.md) |
@@ -107,13 +107,12 @@
 
 ## 🕒 BIÊN NIÊN SỬ CHI TIẾT THEO DÒNG THỜI GIAN (REVERSE CHRONOLOGICAL)
 
-### 🧪 [FEEDBACK_12_08_INTERHUB_INBOUND_HY] — Inter-Hub inbound, roadside pickup, and expected inbound at Phú Yên (08/12/2026)
-- **Trạng thái**: Merged to Dev; impact-selected Cloud Dev E2E passed.
-- **Năng lực đã xác minh**: Roadside pickup is available on multi-destination receiving screens; receipts include only cargo received at that Hub; roadside orders become `LƯU KHO` after confirmation. Tested HCM → Hưng Yên → HCM using `warehouse_hyn_new` at Hưng Yên and tested expected inbound at Phú Yên.
-- **Bằng chứng**: Local and Cloud Playwright E2E each 2/2 passed; task-specific E2E Code Auditor 50/50 (105 assertions); frontend typecheck and frontend/backend builds passed. Full-directory audit still reports unrelated legacy failures.
-- **Railway Dev**: backend `b34dba7` and frontend `f6f5a72` both `SUCCESS`, SHA matched and active cutover; backend health 200, frontend 307. Final Cloud E2E rerun after this cutover passed 2/2.
-- **Trạng thái**: Local scope verified; Cloud Dev E2E and deployment pending.
-- **Lưu ý môi trường**: Local frontend logs show a hydration mismatch / duplicate `null` key warning on warehouse pages. It remains uninvestigated. Receipt history, stop completion/read-only, and cross-Hub write denial remain follow-up cases.
+### 🧪 [FEEDBACK_12_08_INTERHUB_INBOUND_HY] — Inter-Hub inbound, roadside pickup, expected inbound, and multi-Hub intake (08/12/2026)
+- **Trạng thái**: Merged to Dev; focused local and Cloud Dev E2E passed.
+- **Năng lực đã xác minh**: Roadside pickup is available on multi-destination receiving screens; each Hub receipt contains only cargo received there; roadside orders become `LƯU KHO` after confirmation. Verified HCM → Hưng Yên → HCM, expected inbound at Phú Yên, and HCM “Mới hoàn toàn” rows routed to Hưng Yên and Đà Nẵng with roadside additions at both destinations.
+- **Bằng chứng mới nhất**: Multi-Hub “Mới hoàn toàn” flow passed local and Cloud Dev 1/1; E2E Code Auditor 50/50 (59 assertions); frontend typecheck and production build passed. Per-operation screenshots and the routing manifest are in `feedbacks/feedback_12_08_interhub_inbound_hy/screenshots/`.
+- **Railway Dev**: frontend `924bd49` `SUCCESS`, SHA matched and active cutover; backend `b34dba7` `SUCCESS`; health backend 200, frontend 307.
+- **Lưu ý môi trường**: A first automatic build failed in the external `next/font` Google Font loader; a fresh deployment for the exact merged GitHub SHA completed successfully. Local frontend logs also show a hydration mismatch / duplicate `null` key warning on warehouse pages. Receipt history after later outbound activity, partial receive/completed-stop behavior, and cross-Hub write denial remain follow-up cases.
 - **Tài liệu tham chiếu**: [`RESOLUTION.md`](../feedbacks/feedback_12_08_interhub_inbound_hy/RESOLUTION.md) • [`TODO.md`](../feedbacks/feedback_12_08_interhub_inbound_hy/TODO.md)
 
 ### 🚀 [FEEDBACK_12_07_TASK_168_INBOUND_ORDER_METRICS] — Warehouse stock metrics must survive outbound draft reservations (07/12/2026)
