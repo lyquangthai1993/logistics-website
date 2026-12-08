@@ -14,7 +14,7 @@
 
 | Mốc Thời Gian | Thư Mục Feedback | Tiêu Đề / Tính Năng Trọng Tâm | Tác Vụ | Trạng Thái | Bằng Chứng Nghiệm Thu |
 |---|---|---|---|---|---|
-| 08/12/2026 | `feedbacks/feedback_12_08_task_169_roadside_modal_ux` | Feedback: Roadside modal UI polish | 12/12 | ✅ DONE (100%) | [RESOLUTION.md](../feedbacks/feedback_12_08_task_169_roadside_modal_ux/RESOLUTION.md) |
+| 08/12/2026 | `feedbacks/feedback_12_08_task_169_roadside_modal_ux` | Inter-Hub intake UI and Dev verification; roadside-add screenshot case excluded | Local + Cloud Dev: 2 approved E2E scenarios pass; PR #198 build failure fixed by #199 | ✅ Dev verified | [RESOLUTION.md](../feedbacks/feedback_12_08_task_169_roadside_modal_ux/RESOLUTION.md) |
 | 08/12/2026 | `feedbacks/feedback_12_08_interhub_inbound_hy` | Inter-Hub inbound, roadside pickup, expected inbound, and multi-Hub “Mới hoàn toàn” intake | Merged to Dev; local and Cloud E2E verified | ✅ Dev verified | [RESOLUTION.md](../feedbacks/feedback_12_08_interhub_inbound_hy/RESOLUTION.md) |
 | 07/12/2026 | `feedbacks/feedback_12_07_task_168_inbound_order_metrics` | Warehouse stock metrics must survive outbound draft ... | 6/6 | ✅ DONE (100%) | [RESOLUTION.md](../feedbacks/feedback_12_07_task_168_inbound_order_metrics/RESOLUTION.md) |
 | 07/12/2026 | `feedbacks/feedback_12_07_task_168_warehouse_outbound_lookup` | Task 168 — Speed up warehouse outbound order lookup | 11/11 | ✅ DONE (100%) | [RESOLUTION.md](../feedbacks/feedback_12_07_task_168_warehouse_outbound_lookup/RESOLUTION.md) |
@@ -109,12 +109,12 @@
 ## 🕒 BIÊN NIÊN SỬ CHI TIẾT THEO DÒNG THỜI GIAN (REVERSE CHRONOLOGICAL)
 
 ### 🚀 [FEEDBACK_12_08_TASK_169_ROADSIDE_MODAL_UX] — Feedback: Roadside modal UI polish (08/12/2026)
-- **Trạng thái**: UI đã lên Dev; 2 kịch bản E2E được duyệt đã PASS local và Cloud Dev.
-- **Năng lực & Tính năng mới**: Modal bốc dọc đường có bảng hàng chính gọn, thông tin tùy chọn nằm trong phần mở rộng; dữ liệu nguồn trong E2E được tạo qua “Mới hoàn toàn”.
+- **Trạng thái**: UI đã lên Dev; hai kịch bản nhập chuyến được duyệt đã PASS local và Cloud Dev. Không chạy full E2E spec vì người dùng loại trừ tình huống bốc dọc đường trong ảnh.
+- **Năng lực & Tính năng mới**: Tạo đơn nguồn trong E2E qua “Mới hoàn toàn”; dọn dòng tiêu đề và nút thêm hàng bị trùng trong modal; đổi font serif Astro Vista sang font hệ thống để tránh lỗi tải Google font khi build Railway.
 - **Bằng chứng nghiệm thu**:
-  * Playwright E2E: 2 kịch bản được duyệt PASS local và Cloud Dev.
-  * Case Hưng Yên bốc thêm hàng trong ảnh mới nhất được loại khỏi kiểm thử theo yêu cầu người dùng; không tuyên bố full-spec E2E.
-  * Minh chứng hình ảnh: [Local](../feedbacks/feedback_12_08_task_169_roadside_modal_ux/screenshots/local-approved/) • [Cloud Dev](../feedbacks/feedback_12_08_task_169_roadside_modal_ux/screenshots/cloud-dev-post-merge/)
+  * Playwright E2E: 2 kịch bản được duyệt PASS local và Cloud Dev; E2E Code Auditor 50/50, 226 assertions, 0 Auto-FAIL.
+  * Deployment PR #198 thất bại ở tải Merriweather; PR #199 SUCCESS/cutover với frontend SHA `527b613fa927480847a7254b286ad712dab6a1d3`. Backend SHA `b34dba7ce5eff89db6628f4a3ff5ed43f713ce40` SUCCESS. Health backend 200, frontend 307.
+  * Ảnh local: [phiếu nhập Hưng Yên](../feedbacks/feedback_12_08_task_169_roadside_modal_ux/screenshots/local-approved/mixed-trip-hyn-receipt.png) • [phiếu nhập Đà Nẵng](../feedbacks/feedback_12_08_task_169_roadside_modal_ux/screenshots/local-approved/mixed-trip-dad-receipt.png).
 - **Tài liệu tham chiếu**: [`RESOLUTION.md`](../feedbacks/feedback_12_08_task_169_roadside_modal_ux/RESOLUTION.md) • [`TODO.md`](../feedbacks/feedback_12_08_task_169_roadside_modal_ux/TODO.md)
 
 ### 🧪 [FEEDBACK_12_08_INTERHUB_INBOUND_HY] — Inter-Hub inbound, roadside pickup, expected inbound, and multi-Hub intake (08/12/2026)
