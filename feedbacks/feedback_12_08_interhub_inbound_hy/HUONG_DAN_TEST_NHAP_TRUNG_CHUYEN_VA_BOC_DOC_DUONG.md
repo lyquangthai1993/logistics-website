@@ -9,11 +9,14 @@ Hướng dẫn này mô tả từng nghiệp vụ và thao tác kiểm thử lu�
 - Ngày chạy: **08/12/2026**.
 - Môi trường: local frontend `http://localhost:4000`, local backend `http://localhost:4001/api/v1`, dùng DB copy dành cho dev/test.
 - Kết quả local: **2/2 Playwright E2E passed**; bao gồm HCM → Hưng Yên → HCM và chuyến dự kiến Phú Yên có xác nhận phiếu nhập, trạng thái lưu kho.
-- E2E Code Auditor (spec của task): **50/50, PASS, không có Auto-FAIL** (2 test, 99 assertions).
+- Kết quả Cloud Dev: **2/2 Playwright E2E passed** (47,9 giây), gồm HCM → Hưng Yên → HCM và chuyến dự kiến Phú Yên.
+- E2E Code Auditor (spec của task): **50/50, PASS, không có Auto-FAIL** (2 test, 105 assertions).
 - Frontend typecheck, frontend production build, backend build và `git diff --check` đều đạt.
 - Lệnh audit toàn bộ thư mục E2E trả exit 1 do các test legacy khác có cảnh báo/mock tồn tại ngoài phạm vi task; spec này được audit riêng và đạt 50/50.
 - Local dev overlay hiện ghi nhận hydration mismatch/duplicate `null` key trên màn hình tổng hợp đơn hàng. Nghiệp vụ test vẫn hoàn thành, nhưng overlay `1 Issue` còn xuất hiện trên ảnh Phú Yên; lỗi này chưa được truy nguyên trong phạm vi thay đổi.
 - Test tự tạo dữ liệu có mã duy nhất, rollback chuyến và xóa các đơn sau khi chạy. Không sử dụng chuyến SD2796 hay ghi dữ liệu vào Production.
+- Cloud Dev đang chạy backend `b34dba7` và frontend `8eac111`; cả hai deployment `SUCCESS`, đúng SHA, đã cutover. Health: backend HTTP 200, frontend HTTP 307.
+- Tài khoản Dev `warehouse_hyn_new` được xác nhận thuộc Polaris Hub - Hưng Yên (Hub ID 99); HCM account thuộc Andromeda Hub - HCM (Hub ID 1). Test lấy Hub ID từ `/auth/me`, không hardcode ID giữa local và Dev.
 - Kịch bản: [169-interhub-inbound-hyn.spec.ts](../../frontend/e2e/169-interhub-inbound-hyn.spec.ts).
 
 ## Vai trò và chuẩn bị
@@ -24,7 +27,7 @@ Hướng dẫn này mô tả từng nghiệp vụ và thao tác kiểm thử lu�
 | Thủ kho Hưng Yên | `warehouse_hyn_new` | Nhận chuyến, bốc thêm hàng dọc đường, nhập kho và xuất chuyến quay về HCM |
 | Quản trị viên | `USER_ADMIN` | Dọn dữ liệu kiểm thử sau khi chạy |
 
-Trước khi chạy, khởi động local server bằng `npm run dev:ensure`, xác nhận cổng 4000 và 4001 sẵn sàng, đồng thời kiểm tra tài khoản trong `frontend/e2e/helpers/auth.ts`. Local DB chưa có `warehouse_hyn_new`, vì vậy spec tạo tài khoản tạm cùng username, Hub và mật khẩu của super admin chỉ trên **localhost** rồi xóa sau test. Cloud Dev phải có sẵn tài khoản `warehouse_hyn_new` như yêu cầu. Chạy lệnh từ thư mục `frontend`:
+Trước khi chạy, khởi động local server bằng `npm run dev:ensure`, xác nhận cổng 4000 và 4001 sẵn sàng, đồng thời kiểm tra tài khoản trong `frontend/e2e/helpers/auth.ts`. Local DB chưa có `warehouse_hyn_new`, vì vậy spec tạo tài khoản tạm cùng username, Hub và mật khẩu của super admin chỉ trên **localhost** rồi xóa sau test. Cloud Dev dùng tài khoản `warehouse_hyn_new` đã có sẵn; spec đọc Hub ID từ hồ sơ tài khoản. Chạy lệnh từ thư mục `frontend`:
 
 ```powershell
 $env:PLAYWRIGHT_BASE_URL="http://localhost:4000"
@@ -184,6 +187,16 @@ Kết quả mong đợi: Hưng Yên xuất được hàng đang lưu kho về HC
 ![Phiếu nhập HCM từ chuyến Hưng Yên](./screenshots/16-phieu-nhap-hcm-tu-chuyen-hung-yen.png)
 
 ![Đơn quay về đã lưu kho tại HCM](./screenshots/17-don-nhap-lai-hcm-luu-kho.png)
+
+### 13. Ảnh xác minh từ Cloud Dev
+
+Các ảnh dưới đây là ảnh chụp trực tiếp từ lượt E2E Cloud Dev đạt 2/2; mã chuyến và mã đơn được sinh riêng trong lần chạy, không phải dữ liệu Production.
+
+![Cloud Dev: bảng chuyến nhập Hưng Yên](./screenshots/screenshot_01-hyn-inbound-board_verified.png)
+
+![Cloud Dev: phiếu HCM nhận lại chuyến từ Hưng Yên](./screenshots/screenshot_16-phieu-nhap-hcm-tu-chuyen-hung-yen_verified.png)
+
+![Cloud Dev: đơn quay về đã lưu kho tại HCM](./screenshots/screenshot_17-don-nhap-lai-hcm-luu-kho_verified.png)
 
 ## Tiêu chí đạt / không đạt
 
