@@ -14,6 +14,7 @@
 
 | Mốc Thời Gian | Thư Mục Feedback | Tiêu Đề / Tính Năng Trọng Tâm | Tác Vụ | Trạng Thái | Bằng Chứng Nghiệm Thu |
 |---|---|---|---|---|---|
+| 08/12/2026 | `feedbacks/feedback_12_08_interhub_inbound_hy` | Inter-Hub inbound, roadside pickup, and expected inbound at Phú Yên | Local scope verified; cloud pending | 🟡 Local tested | [RESOLUTION.md](../feedbacks/feedback_12_08_interhub_inbound_hy/RESOLUTION.md) |
 | 07/12/2026 | `feedbacks/feedback_12_07_task_168_inbound_order_metrics` | Warehouse stock metrics must survive outbound draft ... | 6/6 | ✅ DONE (100%) | [RESOLUTION.md](../feedbacks/feedback_12_07_task_168_inbound_order_metrics/RESOLUTION.md) |
 | 07/12/2026 | `feedbacks/feedback_12_07_task_168_warehouse_outbound_lookup` | Task 168 — Speed up warehouse outbound order lookup | 11/11 | ✅ DONE (100%) | [RESOLUTION.md](../feedbacks/feedback_12_07_task_168_warehouse_outbound_lookup/RESOLUTION.md) |
 | 07/12/2026 | `feedbacks/feedback_12_07_hide_xe_bo_route_stops` | Hide Level 2 Hubs from Trip Route Bars | 8/8 | ✅ DONE (100%) | [RESOLUTION.md](../feedbacks/feedback_12_07_hide_xe_bo_route_stops/RESOLUTION.md) |
@@ -105,6 +106,14 @@
 ---
 
 ## 🕒 BIÊN NIÊN SỬ CHI TIẾT THEO DÒNG THỜI GIAN (REVERSE CHRONOLOGICAL)
+
+### 🧪 [FEEDBACK_12_08_INTERHUB_INBOUND_HY] — Inter-Hub inbound, roadside pickup, and expected inbound at Phú Yên (08/12/2026)
+- **Trạng thái**: Local scope verified; Cloud Dev E2E and deployment pending.
+- **Năng lực đã xác minh cục bộ**: Roadside pickup is available on the multi-destination receiving screen; only actually received cargo appears in the Hub receipt; the roadside order becomes `LƯU KHO` after confirmation. Tested the round trip HCM → Hưng Yên → HCM using `warehouse_hyn_new` at Hưng Yên.
+- **Bằng chứng**: Focused Playwright E2E 2/2 passed; task-specific E2E Code Auditor 50/50 (99 assertions); frontend typecheck and frontend/backend builds passed. Full-directory audit still reports unrelated legacy failures.
+- **Trạng thái**: Local scope verified; Cloud Dev E2E and deployment pending.
+- **Lưu ý môi trường**: Local frontend logs show a hydration mismatch / duplicate `null` key warning on warehouse pages. It remains uninvestigated.
+- **Tài liệu tham chiếu**: [`RESOLUTION.md`](../feedbacks/feedback_12_08_interhub_inbound_hy/RESOLUTION.md) • [`TODO.md`](../feedbacks/feedback_12_08_interhub_inbound_hy/TODO.md)
 
 ### 🚀 [FEEDBACK_12_07_TASK_168_INBOUND_ORDER_METRICS] — Warehouse stock metrics must survive outbound draft reservations (07/12/2026)
 - **Trạng thái**: ✅ Hoàn thành 100% (6/6 việc)
