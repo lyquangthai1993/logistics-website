@@ -198,6 +198,99 @@ Các ảnh dưới đây là ảnh chụp trực tiếp từ lượt E2E Cloud D
 
 ![Cloud Dev: đơn quay về đã lưu kho tại HCM](./screenshots/cloud-dev-final/screenshot_17-don-nhap-lai-hcm-luu-kho_verified.png)
 
+### 14. Một chuyến HCM giao đến hai Hub: Hưng Yên và Đà Nẵng
+
+Ca này kiểm tra một chuyến có bốn dòng hàng, trong đó hai dòng giao Polaris Hub - Hưng Yên và hai dòng giao Magellan Hub - Đà Nẵng.
+
+1. Đăng nhập kho HCM và tạo tồn kiểm thử gồm hai đơn dành cho Hưng Yên, hai đơn dành cho Đà Nẵng.
+2. Tạo một chuyến xuất duy nhất. Gán `destinationHubId` và địa chỉ giao Hưng Yên cho hai dòng đầu; gán Hub ID và địa chỉ Đà Nẵng cho hai dòng còn lại.
+3. Trước khi HCM xác nhận xuất, kiểm tra cả hai Hub chưa thấy chuyến trong danh sách nhập dự kiến.
+4. HCM xác nhận xuất chuyến. Kiểm tra Hưng Yên và Đà Nẵng đều thấy cùng mã chuyến.
+5. Đăng nhập Hưng Yên, mở chuyến. Bảng ban đầu có bốn dòng manifest; bật **Ẩn các dòng không thuộc kho này**. Bảng còn đúng hai mã đơn Hưng Yên.
+6. Xác nhận nhập kho tại Hưng Yên. Phiếu nhập phải có hai mã Hưng Yên và không có hai mã Đà Nẵng.
+7. Đăng nhập Đà Nẵng, mở cùng chuyến. Bật **Ẩn các dòng không thuộc kho này**; bảng còn đúng hai mã Đà Nẵng.
+8. Xác nhận nhập kho tại Đà Nẵng. Phiếu nhập phải có hai mã Đà Nẵng và không có hai mã Hưng Yên.
+9. Đối chiếu API receipt-data và manifest theo từng Hub: mỗi Hub có đúng hai dòng đã nhận tại Hub đó.
+
+**Kết quả local:** PASS; một chuyến, bốn mã hàng, hai Hub nhận riêng hai dòng mỗi nơi. Test rollback chuyến, xóa đơn phát sinh và xóa tài khoản Hưng Yên tạm trên local.
+
+![Màn hình nhập chuyến nhiều Hub tại Hưng Yên](./screenshots/mixed-destination-trip/mixed-trip-hyn-inbound.png)
+
+![Phiếu nhập chỉ có hai đơn Hưng Yên](./screenshots/mixed-destination-trip/mixed-trip-hyn-receipt.png)
+
+![Màn hình nhập chuyến nhiều Hub tại Đà Nẵng](./screenshots/mixed-destination-trip/mixed-trip-dad-inbound.png)
+
+![Phiếu nhập chỉ có hai đơn Đà Nẵng](./screenshots/mixed-destination-trip/mixed-trip-dad-receipt.png)
+
+
+### 15. Ba chuyến nhiều Hub, thủ kho từng điểm bốc thêm dọc đường
+
+Mỗi chuyến xuất phát từ một Hub, có hai điểm nhận. Ở mỗi điểm nhận, đăng nhập tài khoản thủ kho đích, thêm một đơn bốc dọc đường vào đúng chuyến, rồi nhập kho tại điểm đó.
+
+| Chuyến | Số dòng xuất ban đầu | Thứ tự điểm nhận và dòng tại Hub | Kết quả |
+|---|---:|---|---|
+| HCM → Đà Nẵng → Hưng Yên | 8 | Đà Nẵng: 3 + 1 bốc thêm; Hưng Yên: 5 + 1 bốc thêm | PASS |
+| Đà Nẵng → HCM → Hưng Yên | 6 | HCM: 2 + 1 bốc thêm; Hưng Yên: 4 + 1 bốc thêm | PASS |
+| Hưng Yên → HCM → Đà Nẵng | 3 | HCM: 1 + 1 bốc thêm; Đà Nẵng: 2 + 1 bốc thêm | PASS |
+
+Tổng cộng: 17 dòng xuất ban đầu, 6 đơn bốc dọc đường và 6 phiếu nhập theo từng Hub.
+
+Các bước cho mỗi chuyến:
+
+1. Hub nguồn tạo đủ đơn tồn kho theo số lượng và địa chỉ nhận trong bảng trên.
+2. Tạo **một chuyến xuất** có dòng hàng phân bổ đến cả hai Hub đích; xác nhận cả hai Hub chưa thấy chuyến trước khi nguồn xuất.
+3. Xác nhận xuất chuyến tại Hub nguồn. Đăng nhập thủ kho Hub đích thứ nhất, tìm cùng mã chuyến.
+4. Bật **Ẩn các dòng không thuộc kho này**. Bảng phải chỉ còn số dòng gốc dành cho Hub hiện tại; không được có hàng bốc dọc đường của điểm dừng trước.
+5. Dùng **Bốc thêm đơn dọc đường về Hub** để thêm một mã hàng mới. Kiểm tra manifest ghi đơn mới là hàng đang trên xe và chưa nhận.
+6. Xác nhận nhập kho. Phiếu phải có đúng các dòng gốc của Hub hiện tại và đơn vừa bốc; không có dòng dành cho Hub khác hoặc đơn đã nhận ở điểm dừng trước.
+7. Đăng nhập Hub đích kế tiếp, mở cùng chuyến và lặp lại các bước lọc, bốc thêm, xác nhận nhập.
+8. Đối chiếu receipt-data và manifest riêng bằng token từng Hub. Các dòng nhận trước vẫn được giữ trong lịch sử chuyến, nhưng không được cộng lại vào phiếu tại Hub sau.
+
+Ảnh của mỗi điểm nhận gồm **bảng nhập → form bốc thêm → phiếu nhập**:
+
+| Chuyến / Hub nhận | Bảng nhập | Form bốc thêm | Phiếu nhập |
+|---|---|---|---|
+| HCM → Đà Nẵng | [Ảnh](./screenshots/three-trip-roadside/trip-1-dad-inbound.png) | [Ảnh](./screenshots/three-trip-roadside/trip-1-dad-roadside-form.png) | [Ảnh](./screenshots/three-trip-roadside/trip-1-dad-receipt.png) |
+| HCM → Hưng Yên | [Ảnh](./screenshots/three-trip-roadside/trip-1-hyn-inbound.png) | [Ảnh](./screenshots/three-trip-roadside/trip-1-hyn-roadside-form.png) | [Ảnh](./screenshots/three-trip-roadside/trip-1-hyn-receipt.png) |
+| Đà Nẵng → HCM | [Ảnh](./screenshots/three-trip-roadside/trip-2-hcm-inbound.png) | [Ảnh](./screenshots/three-trip-roadside/trip-2-hcm-roadside-form.png) | [Ảnh](./screenshots/three-trip-roadside/trip-2-hcm-receipt.png) |
+| Đà Nẵng → Hưng Yên | [Ảnh](./screenshots/three-trip-roadside/trip-2-hyn-inbound.png) | [Ảnh](./screenshots/three-trip-roadside/trip-2-hyn-roadside-form.png) | [Ảnh](./screenshots/three-trip-roadside/trip-2-hyn-receipt.png) |
+| Hưng Yên → HCM | [Ảnh](./screenshots/three-trip-roadside/trip-3-hcm-inbound.png) | [Ảnh](./screenshots/three-trip-roadside/trip-3-hcm-roadside-form.png) | [Ảnh](./screenshots/three-trip-roadside/trip-3-hcm-receipt.png) |
+| Hưng Yên → Đà Nẵng | [Ảnh](./screenshots/three-trip-roadside/trip-3-dad-inbound.png) | [Ảnh](./screenshots/three-trip-roadside/trip-3-dad-roadside-form.png) | [Ảnh](./screenshots/three-trip-roadside/trip-3-dad-receipt.png) |
+
+**Kết quả local:** PASS. Dữ liệu kiểm thử gồm ba chuyến, 17 đơn nguồn và 6 đơn bốc dọc đường đã được rollback/xóa sau khi chạy.
+
+**Kết quả Cloud Dev:** PASS (1/1, khoảng 1 phút 5 giây). Chạy trên frontend `f6f5a726e6a21a70e40bd64a9f92dd3bf52d6a10` và backend `b34dba7ce5eff89db6628f4a3ff5ed43f713ce40`; deployment đều `SUCCESS`, active deployment khớp latest. Test cleanup xác nhận rollback ba chuyến và xóa toàn bộ đơn nguồn, đơn bốc dọc đường.
+
+Ảnh chụp trực tiếp từ lượt Cloud Dev gồm bảng nhập, form bốc thêm và phiếu nhập ở cả sáu điểm nhận:
+
+| Chuyến / Hub nhận | Bảng nhập | Form bốc thêm | Phiếu nhập |
+|---|---|---|---|
+| HCM → Đà Nẵng | [Cloud](./screenshots/cloud-dev-three-trip-roadside/trip-1-dad-inbound.png) | [Cloud](./screenshots/cloud-dev-three-trip-roadside/trip-1-dad-roadside-form.png) | [Cloud](./screenshots/cloud-dev-three-trip-roadside/trip-1-dad-receipt.png) |
+| HCM → Hưng Yên | [Cloud](./screenshots/cloud-dev-three-trip-roadside/trip-1-hyn-inbound.png) | [Cloud](./screenshots/cloud-dev-three-trip-roadside/trip-1-hyn-roadside-form.png) | [Cloud](./screenshots/cloud-dev-three-trip-roadside/trip-1-hyn-receipt.png) |
+| Đà Nẵng → HCM | [Cloud](./screenshots/cloud-dev-three-trip-roadside/trip-2-hcm-inbound.png) | [Cloud](./screenshots/cloud-dev-three-trip-roadside/trip-2-hcm-roadside-form.png) | [Cloud](./screenshots/cloud-dev-three-trip-roadside/trip-2-hcm-receipt.png) |
+| Đà Nẵng → Hưng Yên | [Cloud](./screenshots/cloud-dev-three-trip-roadside/trip-2-hyn-inbound.png) | [Cloud](./screenshots/cloud-dev-three-trip-roadside/trip-2-hyn-roadside-form.png) | [Cloud](./screenshots/cloud-dev-three-trip-roadside/trip-2-hyn-receipt.png) |
+| Hưng Yên → HCM | [Cloud](./screenshots/cloud-dev-three-trip-roadside/trip-3-hcm-inbound.png) | [Cloud](./screenshots/cloud-dev-three-trip-roadside/trip-3-hcm-roadside-form.png) | [Cloud](./screenshots/cloud-dev-three-trip-roadside/trip-3-hcm-receipt.png) |
+| Hưng Yên → Đà Nẵng | [Cloud](./screenshots/cloud-dev-three-trip-roadside/trip-3-dad-inbound.png) | [Cloud](./screenshots/cloud-dev-three-trip-roadside/trip-3-dad-roadside-form.png) | [Cloud](./screenshots/cloud-dev-three-trip-roadside/trip-3-dad-receipt.png) |
+
+### 16. Ca đúng số lượng HCM → Đà Nẵng 3 dòng, Hưng Yên 2 dòng
+
+Ca bổ sung theo yêu cầu cụ thể: HCM xuất **một chuyến** gồm 3 đơn đến Đà Nẵng và 2 đơn đến Hưng Yên. Thủ kho Đà Nẵng bốc thêm một đơn tại điểm Đà Nẵng; thủ kho Hưng Yên bốc thêm một đơn tại điểm Hưng Yên.
+
+1. Trước khi xuất, xác nhận cả Đà Nẵng và Hưng Yên chưa thấy chuyến dự kiến.
+2. HCM xác nhận xuất chuyến; cả hai Hub nhận diện cùng mã chuyến.
+3. Đà Nẵng lọc đúng 3 dòng, bốc thêm 1 đơn, rồi nhập 4 dòng. Phiếu Đà Nẵng không có đơn Hưng Yên.
+4. Hưng Yên mở cùng chuyến; manifest còn giữ đơn đã bốc/nhập ở Đà Nẵng nhưng bảng lọc Hưng Yên chỉ có 2 dòng Hưng Yên.
+5. Hưng Yên bốc thêm 1 đơn rồi nhập 3 dòng. Phiếu Hưng Yên không nhận lại đơn của Đà Nẵng.
+
+**Kết quả:** PASS trên local và Cloud Dev. Test xác nhận cleanup chuyến và toàn bộ đơn test.
+
+| Hub nhận | Màn hình nhập | Form bốc thêm | Phiếu nhập |
+|---|---|---|---|
+| Đà Nẵng: 3 + 1 bốc thêm | [Cloud](./screenshots/cloud-dev-four-trip-roadside/trip-4-dad-inbound.png) | [Cloud](./screenshots/cloud-dev-four-trip-roadside/trip-4-dad-roadside-form.png) | [Cloud](./screenshots/cloud-dev-four-trip-roadside/trip-4-dad-receipt.png) |
+| Hưng Yên: 2 + 1 bốc thêm | [Cloud](./screenshots/cloud-dev-four-trip-roadside/trip-4-hyn-inbound.png) | [Cloud](./screenshots/cloud-dev-four-trip-roadside/trip-4-hyn-roadside-form.png) | [Cloud](./screenshots/cloud-dev-four-trip-roadside/trip-4-hyn-receipt.png) |
+
+Ảnh local tương ứng được lưu trong `screenshots/local-four-trip-roadside/`.
+
 ## Tiêu chí đạt / không đạt
 
 | Hạng mục | Đạt khi |
@@ -212,5 +305,8 @@ Các ảnh dưới đây là ảnh chụp trực tiếp từ lượt E2E Cloud D
 | Nhiều điểm nhận | Dòng đi Hub khác được phân biệt; thao tác bốc dọc đường vẫn có ở bảng kiểm đếm nhiều điểm dừng |
 | Nhận tại Phú Yên | Phiếu nhận chỉ có dòng dành cho Phú Yên và hàng bốc thêm; đơn dọc đường hiện `LƯU KHO` sau xác nhận |
 | Hai chiều HCM ↔ Hưng Yên | Hưng Yên nhận hàng từ HCM, xuất hàng lưu kho quay về; HCM nhận lại đúng chuyến và đơn lưu kho tại HCM |
+| Một chuyến giao nhiều Hub | Hưng Yên và Đà Nẵng cùng thấy chuyến; mỗi Hub chỉ nhập và in đúng các dòng dành cho Hub đó |
+| Ba chuyến hai điểm nhận có bốc dọc đường | Mỗi Hub nhận đúng dòng gốc và đơn bốc thêm của mình; phiếu ở điểm sau không nhận lại đơn đã nhập ở điểm trước |
+| HCM 3 dòng đến Đà Nẵng + 2 dòng đến Hưng Yên | Cả hai Hub cùng nhận chuyến, bốc thêm độc lập và phiếu mỗi Hub chỉ có dòng gốc cùng dòng bốc thêm của Hub đó |
 
 Nếu bất kỳ điều kiện nào trên không đạt, ghi nhận mã chuyến test, mã đơn, response API và screenshot tương ứng; không đánh dấu nghiệm thu.
