@@ -1,0 +1,185 @@
+# Hướng dẫn kiểm thử: Nhập chuyến trung chuyển và bốc hàng dọc đường tại Hưng Yên
+
+## Mục tiêu
+
+Hướng dẫn này mô tả từng nghiệp vụ và thao tác kiểm thử luồng chuyến trung chuyển HCM → Hưng Yên, thêm đơn bốc dọc đường tại Hưng Yên, nhập chọn lọc, in phiếu và xác nhận trạng thái lưu kho. Ảnh đính kèm được chụp trực tiếp từ lần chạy Playwright local đã qua.
+
+## Kết quả lần chạy
+
+- Ngày chạy: **08/12/2026**.
+- Môi trường: local frontend `http://localhost:4000`, local backend `http://localhost:4001/api/v1`, dùng DB copy dành cho dev/test.
+- Kết quả: **2/2 Playwright E2E passed**; lần chạy Phú Yên có xác nhận phiếu nhập và trạng thái lưu kho.
+- E2E Code Auditor (spec của task): **50/50, PASS, không có Auto-FAIL** (2 test, 81 assertions).
+- Lệnh audit toàn bộ thư mục E2E trả exit 1 do các test legacy khác có cảnh báo/mock tồn tại ngoài phạm vi task; spec này được audit riêng và đạt 50/50.
+- Local dev overlay hiện ghi nhận hydration mismatch/duplicate `null` key trên màn hình tổng hợp đơn hàng. Nghiệp vụ test vẫn hoàn thành, nhưng overlay `1 Issue` còn xuất hiện trên ảnh Phú Yên; lỗi này chưa được truy nguyên trong phạm vi thay đổi.
+- Test tự tạo dữ liệu có mã duy nhất, rollback chuyến và xóa các đơn sau khi chạy. Không sử dụng chuyến SD2796 hay ghi dữ liệu vào Production.
+- Kịch bản: [169-interhub-inbound-hyn.spec.ts](../../frontend/e2e/169-interhub-inbound-hyn.spec.ts).
+
+## Vai trò và chuẩn bị
+
+| Vai trò | Tài khoản kiểm thử | Nghiệp vụ |
+|---|---|---|
+| Thủ kho HCM | `USER_WAREHOUSE_HCM` | Tạo hàng ban đầu và lập chuyến đi Hưng Yên |
+| Thủ kho Hưng Yên | `USER_WAREHOUSE_HYN` | Chọn chuyến, bốc thêm hàng dọc đường, kiểm đếm và nhập kho |
+| Quản trị viên | `USER_ADMIN` | Dọn dữ liệu kiểm thử sau khi chạy |
+
+Trước khi chạy, khởi động local server bằng `npm run dev:ensure`, xác nhận cổng 4000 và 4001 sẵn sàng, đồng thời kiểm tra tài khoản trong `frontend/e2e/helpers/auth.ts`. Chạy lệnh từ thư mục `frontend`:
+
+```powershell
+$env:PLAYWRIGHT_BASE_URL="http://localhost:4000"
+$env:API_URL="http://localhost:4001/api/v1"
+$env:E2E_EVIDENCE_DIR="<absolute-path-to-repo>\feedbacks\feedback_12_08_interhub_inbound_hy\screenshots"
+npx playwright test e2e/169-interhub-inbound-hyn.spec.ts --retries=0 --reporter=line
+```
+
+Khởi tạo ba đơn nguồn, tạo chuyến HCM → Hưng Yên và xác nhận xuất được chuẩn bị bằng API trong test để có dữ liệu thật và mã chuyến duy nhất. Các bước nghiệp vụ của Hưng Yên sau đó được thực hiện qua giao diện. Không dùng mock API hoặc dữ liệu giả.
+
+## Kịch bản thao tác và bằng chứng màn hình
+
+### 1. Mở màn hình nhập kho tại Hưng Yên
+
+1. Đăng nhập bằng `USER_WAREHOUSE_HYN`.
+2. Mở **Kho hàng → Nhập kho**.
+3. Xác nhận tiêu đề cho biết Hub hiện tại là Polaris Hub - Hưng Yên và bảng chuyến/phiếu nhập tải được.
+
+Kết quả mong đợi: thủ kho Hưng Yên thao tác trong đúng phạm vi kho của mình.
+
+![Màn hình nhập kho tại Hưng Yên](./screenshots/01-hyn-inbound-board.png)
+
+### 2. Chọn chuyến trung chuyển do HCM tạo
+
+1. Chọn **Tạo đơn nhập mới**.
+2. Chọn tab **Luân chuyển nội bộ**.
+3. Tìm mã chuyến `SD...` do test tạo, nhấn Enter và chọn chuyến.
+4. Kiểm tra tuyến hiển thị Andromeda Hub - HCM → Polaris Hub - Hưng Yên.
+
+Kết quả mong đợi: tài khoản Hưng Yên có thể tiếp nhận điểm dừng của chuyến được tạo bởi tài khoản Hub khác.
+
+![Tìm và chọn chuyến trung chuyển](./screenshots/02-chon-chuyen-trung-chuyen.png)
+
+### 3. Kiểm tra bảng kiểm đếm hàng về Hub
+
+1. Xác nhận màn hình nhập trung chuyển hiển thị ba dòng ban đầu.
+2. Kiểm tra mã đơn, địa chỉ nhận, hàng hóa, số kiện, khối lượng và thể tích.
+3. Xác nhận có thao tác **Bốc thêm đơn dọc đường về Hub** ngay trong luồng nhập.
+
+Kết quả mong đợi: lưới kiểm đếm có thể thao tác như nhập kho thường; hàng chưa nhập vẫn có thể bỏ khỏi lần nhập hiện tại.
+
+![Bảng kiểm đếm hàng về Hub](./screenshots/03-luoi-kiem-dem-hang-ve-hub.png)
+
+### 4. Nhập thông tin đơn bốc dọc đường
+
+1. Nhấn **Bốc thêm đơn dọc đường về Hub**.
+2. Điền điểm bốc hàng dọc đường.
+3. Điền mã đơn nếu có; trường mã có thể để trống để hệ thống cấp mã.
+4. Điền tên hàng, số kiện, khối lượng, thể tích và thông tin bổ sung nếu có.
+5. Kiểm tra kho đích là kho hiện tại Polaris Hub - Hưng Yên.
+6. Nhấn **Xác nhận bốc thêm đơn về Hub**.
+
+Kết quả mong đợi: form làm rõ nơi bốc và Hub nhận, đơn vừa bốc được gắn vào chuyến nhưng vẫn là hàng đang trên xe cho tới khi xác nhận nhập kho.
+
+![Form bốc hàng dọc đường](./screenshots/04-form-boc-hang-doc-duong.png)
+
+### 5. Xác nhận đơn bốc dọc đường đã được thêm vào chuyến
+
+1. Xác nhận form đóng sau khi lưu.
+2. Kiểm tra bảng nhập có thêm dòng đơn vừa bốc.
+3. Đối chiếu mã đơn và số kiện vừa nhập.
+
+Kết quả mong đợi: số dòng tăng từ ba lên bốn; manifest ghi nhận đơn trên xe và chưa đánh dấu đã nhận tại Hub.
+
+![Đơn bốc dọc đường xuất hiện trong bảng](./screenshots/05-da-them-don-boc-doc-duong.png)
+
+### 6. Bỏ các dòng không nhập tại Hưng Yên
+
+1. Dùng nút xóa dòng trên hai đơn không được nhận ở Hưng Yên.
+2. Giữ lại một đơn chuyển từ chuyến gốc và đơn bốc dọc đường.
+3. Xác nhận bảng còn đúng hai dòng trước khi nhập.
+
+Kết quả mong đợi: thao tác bỏ dòng chỉ bỏ khỏi lần nhận tại Hưng Yên; hàng bị bỏ không xuất hiện trong phiếu nhận của Hub này.
+
+![Bảng chỉ còn hai dòng dự kiến nhập](./screenshots/06-chi-con-hai-dong-du-kien-nhap.png)
+
+### 7. Xác nhận nhập và đối chiếu phiếu nhập
+
+1. Nhấn **Xác nhận nhập kho (2 dòng)**.
+2. Chờ phiếu nhập kho mở.
+3. Đối chiếu phiếu có đơn giữ lại từ chuyến gốc và đơn bốc dọc đường.
+4. Xác nhận đơn thứ ba bị bỏ ở bước trước không xuất hiện trên phiếu.
+5. Có thể chọn khổ giấy và nhấn **In phiếu nhập**.
+
+Kết quả mong đợi: phiếu chỉ chứa đúng hai đơn, tổng ba kiện trong dữ liệu test. API đọc phiếu và manifest cũng được kiểm tra bằng Playwright.
+
+![Phiếu nhập sau khi xác nhận](./screenshots/07-xac-nhan-nhap-kho.png)
+
+### 8. Kiểm tra trạng thái đơn trong kho
+
+1. Mở **Kho hàng → Tổng hợp đơn hàng tại kho**.
+2. Tìm mã đơn bốc dọc đường.
+3. Xác nhận trạng thái hiển thị `LƯU KHO`.
+4. Đối chiếu qua manifest: dòng này đã nhận tại Hưng Yên và có trạng thái Hub `INBOUND`.
+
+Kết quả mong đợi: đơn không còn hiển thị `Đang vận chuyển` sau khi Hưng Yên xác nhận nhập kho.
+
+![Đơn bốc dọc đường đã lưu kho](./screenshots/08-don-boc-doc-duong-da-luu-kho.png)
+
+### 9. Chuyến dự kiến nhập có điểm nhận Xe Bo Phú Yên
+
+> Trong DB test, địa điểm Phú Yên đang được cấu hình là **Xe Bo Phú Yên**, Hub cấp 2. Test tạo một tài khoản thủ kho tạm gán đúng Hub này bằng API quản trị, chỉ trong DB local; tài khoản được xóa khi test kết thúc.
+
+1. HCM tạo một chuyến nháp có hai dòng: một đơn đến Xe Bo Phú Yên, một đơn đến Polaris Hub - Hưng Yên.
+2. Khi chuyến còn là nháp và HCM chưa xác nhận xuất, đăng nhập thủ kho Xe Bo Phú Yên và gọi danh sách chuyến nhập. Chuyến nháp phải chưa xuất hiện.
+3. HCM xác nhận xuất chuyến.
+4. Tải lại danh sách chuyến nhập ở Phú Yên. Chuyến dự kiến phải xuất hiện, với số dòng dự kiến dỡ tại Phú Yên lớn hơn 0.
+5. Mở chuyến trên giao diện Phú Yên. Xác nhận dòng đi Phú Yên có thể dỡ tại Hub này; dòng đi Hưng Yên được nhận diện là dòng của Hub khác.
+
+Kết quả mong đợi: chuyến chỉ vào danh sách nhập sau khi Hub nguồn xác nhận xuất; dữ liệu của điểm nhận hiện tại được phân biệt với các điểm đến khác trên cùng xe.
+
+![Chuyến dự kiến nhập xuất hiện ở Phú Yên sau khi HCM xác nhận xuất](./screenshots/09-xe-bo-phu-yen-thay-chuyen-du-kien-nhap.png)
+
+### 10. Bốc dọc đường trong bảng kiểm đếm nhiều điểm đến
+
+1. Trong chuyến vừa mở, kiểm tra giao diện đang dùng bảng kiểm đếm nhiều điểm dừng.
+2. Xác nhận thao tác **Bốc thêm đơn dọc đường về Hub** vẫn hiện khi chuyến có dòng dành cho Hub khác.
+3. Mở form, kiểm tra kho nhận hiển thị Xe Bo Phú Yên.
+4. Nhập điểm bốc, mã đơn, hàng hóa, số kiện và tỉnh/thành; xác nhận thêm vào chuyến.
+5. Đọc manifest bằng API với tài khoản Phú Yên: đơn mới phải thuộc đúng Hub hiện tại, có số kiện đang trên xe, và chưa được đánh dấu đã nhận.
+
+Kết quả mong đợi: hàng bốc dọc đường được thêm vào cùng chuyến đang tới Phú Yên, không tạo chuyến thứ hai và không ghi tồn kho trước lúc thủ kho xác nhận nhập.
+
+![Bảng kiểm đếm nhiều Hub vẫn có thao tác bốc dọc đường](./screenshots/10-bang-nhap-chuyen-du-kien-phu-yen.png)
+
+![Form bốc dọc đường tại Phú Yên](./screenshots/11-form-boc-doc-duong-phu-yen.png)
+
+![Đơn bốc dọc đường được gắn vào chuyến Phú Yên](./screenshots/12-don-boc-doc-duong-gan-vao-chuyen-phu-yen.png)
+
+### 11. Xác nhận nhận hàng tại Phú Yên và kiểm tra trạng thái tồn kho
+
+1. Sau khi thêm đơn dọc đường, kiểm tra đơn đang trên xe và chưa được ghi nhận là đã nhập tại Phú Yên.
+2. Nhấn nút **Xác nhận nhập kho** và mở phiếu nhập.
+3. Đối chiếu phiếu có đơn nguồn đi Phú Yên và đơn vừa bốc dọc đường.
+4. Xác nhận phiếu không có dòng dành cho Hưng Yên.
+5. Mở **Kho hàng → Tổng hợp đơn hàng tại kho**, tìm mã đơn dọc đường.
+6. Xác nhận trạng thái đơn là `LƯU KHO` tại Phú Yên.
+
+Kết quả mong đợi: hàng bốc dọc đường chỉ chuyển sang tồn kho Phú Yên sau thao tác xác nhận nhập; phiếu không nhận nhầm hàng được phân bổ cho điểm Hub khác.
+
+![Phiếu nhập tại Phú Yên chỉ có hàng thực nhận](./screenshots/13-phieu-nhap-du-kien-phu-yen.png)
+
+![Đơn bốc dọc đường đã lưu kho tại Phú Yên](./screenshots/14-don-doc-duong-luu-kho-phu-yen.png)
+
+## Tiêu chí đạt / không đạt
+
+| Hạng mục | Đạt khi |
+|---|---|
+| Phân quyền theo Hub | HCM tạo chuyến; Hưng Yên có thể thao tác điểm dừng nhận của mình |
+| Thêm hàng dọc đường | Đơn mới gắn với chuyến và trước khi nhận vẫn được xem là hàng trên xe |
+| Nhập chọn lọc | Chỉ các dòng được giữ lại được nhập tại Hưng Yên |
+| Phiếu nhập | Chỉ hiển thị hàng thực nhận tại Hưng Yên; không lấy toàn bộ manifest xuất ban đầu |
+| Trạng thái kho | Đơn bốc dọc đường sau khi nhận hiển thị `LƯU KHO` |
+| Dọn dữ liệu | Test rollback chuyến và xóa đơn test; không thay đổi dữ liệu Production |
+| Chuyến dự kiến nhập | Chuyến nháp chưa xuất không hiện ở Hub đích; sau khi HCM xuất, đúng Hub đích thấy chuyến để tiếp nhận |
+| Nhiều điểm nhận | Dòng đi Hub khác được phân biệt; thao tác bốc dọc đường vẫn có ở bảng kiểm đếm nhiều điểm dừng |
+| Nhận tại Phú Yên | Phiếu nhận chỉ có dòng dành cho Phú Yên và hàng bốc thêm; đơn dọc đường hiện `LƯU KHO` sau xác nhận |
+
+Nếu bất kỳ điều kiện nào trên không đạt, ghi nhận mã chuyến test, mã đơn, response API và screenshot tương ứng; không đánh dấu nghiệm thu.
