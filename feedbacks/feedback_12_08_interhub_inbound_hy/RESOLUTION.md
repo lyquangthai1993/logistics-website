@@ -54,3 +54,12 @@
 - This release was merged to Dev and the impact-selected Cloud E2E passed. Additional edge cases remain, as listed in `TODO.md`.
 - Investigate the local development hydration mismatch and duplicate React keys separately.
 - Complete additional cases listed in `TODO.md` before declaring all task acceptance criteria complete.
+
+## 7. Follow-up — step-by-step evidence capture (2026-12-08)
+
+- The multi-trip scenario now reuses one authenticated browser session per destination Hub to avoid Dev login throttling while preserving an isolated session for each Hub.
+- Local verification after this test-harness update: focused multi-trip flow 1/1, full task spec 5/5, E2E auditor 50/50 (224 assertions), and frontend production build passed.
+- The guide `HUONG_DAN_TEST_NHAP_TRUNG_CHUYEN_VA_BOC_DOC_DUONG.md` links 88 screenshots from the successful local run, including every major operation for the requested HCM → Đà Nẵng (3 lines) and HCM → Hưng Yên (2 lines) trip.
+- Frontend E2E-only PR #193 merged to Dev at `4827e1ff`. The initial Railway build transiently failed while `next/font` loaded Google Font Merriweather; rebuilding from the same Dev source completed `SUCCESS` and active cutover. Frontend health returned 307 and backend health returned 200.
+- The Cloud E2E for the latest test harness then passed 1/1 on that deployment. Task-specific auditor remained 50/50 (224 assertions). Cloud evidence contains 83 screenshots: three Hub login captures and ten receiving-operation captures for each of the eight receiving stops, in `screenshots/cloud-dev-step-by-step/`.
+- The first Cloud attempt before session reuse was blocked by login throttling. Its test teardown completed, and its 66 partial screenshots were removed. The complete local 88-image run is preserved in `screenshots/local-step-by-step/`.
