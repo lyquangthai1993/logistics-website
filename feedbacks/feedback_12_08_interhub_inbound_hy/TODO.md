@@ -53,6 +53,7 @@
 - [x] For an outbound trip with an expected receiving stop at Xe Bo Phú Yên (Hub 39, level 2), the destination stop is absent while the source is a draft and available after HCM dispatch (local and Cloud Dev E2E).
 - [x] On a dispatched multi-destination trip, the Phú Yên warehouse account can add roadside cargo; it is scoped to Phú Yên, included in the Phú Yên receipt, and displays `LƯU KHO` afterward (local and Cloud Dev E2E).
 - [x] The round-trip warehouse flow works in both directions: HCM dispatches to Hưng Yên and `warehouse_hyn_new` receives/stores; Hưng Yên dispatches received cargo back to HCM and HCM receives/stores it (local and Cloud Dev E2E).
+- [x] HCM can create six rows from **Mới hoàn toàn** with three delivered to Hưng Yên and three to Đà Nẵng; each expected inbound Hub receives only its own rows, can append roadside cargo, and prints a four-row receipt (local and Cloud Dev E2E; Cloud trips SD2859/SD2860).
 
 ## Write-scope dependencies / decisions
 

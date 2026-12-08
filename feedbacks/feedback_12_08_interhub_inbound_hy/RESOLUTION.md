@@ -63,3 +63,14 @@
 - Frontend E2E-only PR #193 merged to Dev at `4827e1ff`. The initial Railway build transiently failed while `next/font` loaded Google Font Merriweather; rebuilding from the same Dev source completed `SUCCESS` and active cutover. Frontend health returned 307 and backend health returned 200.
 - The Cloud E2E for the latest test harness then passed 1/1 on that deployment. Task-specific auditor remained 50/50 (224 assertions). Cloud evidence contains 83 screenshots: three Hub login captures and ten receiving-operation captures for each of the eight receiving stops, in `screenshots/cloud-dev-step-by-step/`.
 - The first Cloud attempt before session reuse was blocked by login throttling. Its test teardown completed, and its 66 partial screenshots were removed. The complete local 88-image run is preserved in `screenshots/local-step-by-step/`.
+
+## 8. Follow-up — “Mới hoàn toàn” to multiple destination Hubs (2026-12-08)
+
+- Added `frontend/e2e/169-new-intake-multi-hub-cloud.spec.ts` to exercise the requested **Mới hoàn toàn** source tab; the scenario does not use **Luân chuyển nội bộ**.
+- HCM created six real rows split evenly between Hưng Yên and Đà Nẵng. Both receiving warehouse accounts saw the dispatched trip as expected inbound, each selected its own three rows, appended one roadside order, and confirmed a receipt with only its own four rows. Both appended orders finished at `LƯU KHO`.
+- Local Playwright passed 1/1 after the final cleanup change; E2E auditor passed 50/50 (59 assertions). Frontend typecheck and production build passed.
+- Cloud Dev after frontend PR #194: intake `SD2859`, outbound `SD2860`; Playwright passed 1/1. The E2E cleanup assertion passed. `warehouse_hyn_new` (Hub 99) and `USER_WAREHOUSE_DAD` (Hub 2) were used for receiving.
+- Frontend commit `924bd4917ef26cd2b07334d00af56cc5f717e148` reached Railway Dev `SUCCESS` and active cutover; backend remained `SUCCESS` at `b34dba7ce5eff89db6628f4a3ff5ed43f713ce40`. Health checks returned backend HTTP 200 and frontend HTTP 307.
+- The first automatic frontend build failed inside `next/font` while loading a Google Font. A new deployment for the exact merged GitHub SHA built successfully. No application UI/runtime source was changed for this retry.
+- Per-step Cloud screenshots and the routing manifest are in `screenshots/cloud-dev-new-intake-multi-destination/`; local rerun evidence is in `screenshots/local-new-intake-multi-destination/`. SD2793 was used as a reference only and was not changed.
+- Three earlier edge cases remain unchecked in `TODO.md`: historical receipt after later outbound activity, partial receive/completed-stop behavior, and Hub-scoped write denial.
