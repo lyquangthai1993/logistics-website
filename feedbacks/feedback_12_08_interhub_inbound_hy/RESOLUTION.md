@@ -74,3 +74,13 @@
 - The first automatic frontend build failed inside `next/font` while loading a Google Font. A new deployment for the exact merged GitHub SHA built successfully. No application UI/runtime source was changed for this retry.
 - Per-step Cloud screenshots and the routing manifest are in `screenshots/cloud-dev-new-intake-multi-destination/`; local rerun evidence is in `screenshots/local-new-intake-multi-destination/`. SD2793 was used as a reference only and was not changed.
 - Three earlier edge cases remain unchecked in `TODO.md`: historical receipt after later outbound activity, partial receive/completed-stop behavior, and Hub-scoped write denial.
+
+## 9. Follow-up — roadside form table and duplicate unload summary (2026-12-08)
+
+- Updated the roadside pickup modal to use a compact editable table with add/remove row controls, optional row details, fixed receiving Hub, and a bounded scroll area with a sticky header. The table follows the warehouse inbound entry pattern.
+- Removed the duplicate “Dỡ tại kho này / Tiếp tục trên xe” block from the tally view and prevented the inactive inbound view/edit dialogs from showing stale summary content.
+- Frontend PR [#195](https://github.com/lyquangthai1993/logistics-website-frontend/pull/195) merged to Dev. Railway frontend deployment reached `SUCCESS` and active cutover at merge SHA `28bed56d19341a81066b86040cdaac2def6af6e1`; backend stayed at `b34dba7ce5eff89db6628f4a3ff5ed43f713ce40`. Health checks: backend HTTP 200; frontend HTTP 307 to sign-in.
+- Local E2E passed 1/1 against a clean feature build for the 3-Hưng Yên / 2-Đà Nẵng scenario. Frontend typecheck, production build, and task-specific E2E Code Auditor passed (50/50, 63 assertions).
+- Cloud Dev E2E passed 1/1 against the active deployment: source trip `SD2863`, multi-Hub trip `SD2864`, then 3 Hưng Yên rows + 2 Đà Nẵng rows. Both receiving Hubs added one roadside row, confirmed only their own cargo, and the added orders reached `LƯU KHO`.
+- The step-by-step Vietnamese operator guide and 16 Cloud Dev screenshots are in [HUONG_DAN_UI_BOC_HANG_DOC_DUONG_STEP_BY_STEP.md](HUONG_DAN_UI_BOC_HANG_DOC_DUONG_STEP_BY_STEP.md) and `screenshots/cloud-dev-roadside-ui-3-to-2/`.
+- Three separate acceptance gaps in TODO remain open: historical receipt after later outbound activity, partial receive/completed-stop behavior, and Hub-scoped write denial.
