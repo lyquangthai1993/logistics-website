@@ -107,5 +107,5 @@
 - Implementation is isolated in `C:\Users\Lenovo\.codex\worktrees\169-interhub-inbound\logistics-website`; original root/backend/frontend worktrees remain untouched.
 - The reported live trip `SD2796` was not modified.
 - Local services and focused Playwright suite (2/2), frontend typecheck and production build, backend build, `git diff --check`, and task-only E2E auditor (50/50, 105 assertions) pass. The full-suite audit still reports pre-existing failures in unrelated E2E specs.
-- Cloud Dev backend `b34dba7` and frontend `8eac111` reached `SUCCESS`, SHA match, active cutover, backend health 200 and frontend 307. Focused Cloud E2E passed 2/2 with the Dev `warehouse_hyn_new` account; screenshots are in `screenshots/screenshot_*_verified.png`.
+- Cloud Dev backend `b34dba7` and frontend `f6f5a72` reached `SUCCESS`, SHA match, active cutover, backend health 200 and frontend 307. Focused Cloud E2E passed 2/2 after the final frontend deployment with the Dev `warehouse_hyn_new` account; final screenshots are in `screenshots/cloud-dev-final/screenshot_*_verified.png`.
 - Three additional acceptance items remain for separate coverage: receipt history after later outbound activity, stop-pending/read-only completion behavior, and cross-Hub / completed-stop write denial.

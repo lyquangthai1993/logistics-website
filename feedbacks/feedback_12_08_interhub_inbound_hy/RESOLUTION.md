@@ -33,11 +33,11 @@
 - Task-specific E2E Code Auditor: 50/50, PASS, 2 tests, 105 assertions.
 - `git diff --check` — passed.
 - `warehouse_hyn_new` credential preflight against Dev succeeded using the shared super-admin test password. No password is stored in this report.
-- Railway Dev: backend `b34dba7` and frontend `8eac111` both reported `SUCCESS`, matching `origin/dev`, active cutover, backend HTTP 200 and frontend HTTP 307.
+- Railway Dev final deployment: backend `b34dba7` and frontend `f6f5a72` both reported `SUCCESS`, matching `origin/dev`, active cutover, backend HTTP 200 and frontend HTTP 307.
 - The first Cloud E2E attempt exposed a test-only Hub ID assumption (`3` instead of the account's Hub `99`). The spec now reads Hub IDs from each authenticated user; rerun passed. Test teardown rolled back and removed the first attempt's generated data.
 - Full-directory E2E auditor exited with failure due to unrelated legacy E2E specs; the task spec was audited separately and passed.
 - Local frontend dev logs show a hydration mismatch and duplicate `null` React keys on warehouse pages. The tests completed, but the dev overlay appears in the Phú Yên screenshots; it was not traced as part of this feature change.
-- Screenshots and the step-by-step test guide are in this feedback folder, including `screenshot_*_verified.png` Cloud Dev evidence.
+- Screenshots and the step-by-step test guide are in this feedback folder, including the final Cloud Dev evidence in `screenshots/cloud-dev-final/screenshot_*_verified.png`.
 
 ## 5. Impacted files
 
