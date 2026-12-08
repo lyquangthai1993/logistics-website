@@ -108,11 +108,11 @@
 ## 🕒 BIÊN NIÊN SỬ CHI TIẾT THEO DÒNG THỜI GIAN (REVERSE CHRONOLOGICAL)
 
 ### 🧪 [FEEDBACK_12_08_INTERHUB_INBOUND_HY] — Inter-Hub inbound, roadside pickup, expected inbound, and multi-Hub intake (08/12/2026)
-- **Trạng thái**: Merged to Dev; focused local and Cloud Dev E2E passed.
+- **Trạng thái**: Merged to Dev; latest roadside-table follow-up merged and verified on Cloud Dev.
 - **Năng lực đã xác minh**: Roadside pickup is available on multi-destination receiving screens; each Hub receipt contains only cargo received there; roadside orders become `LƯU KHO` after confirmation. Verified HCM → Hưng Yên → HCM, expected inbound at Phú Yên, and HCM “Mới hoàn toàn” rows routed to Hưng Yên and Đà Nẵng with roadside additions at both destinations.
-- **Bằng chứng mới nhất**: Multi-Hub “Mới hoàn toàn” flow passed local and Cloud Dev 1/1; E2E Code Auditor 50/50 (59 assertions); frontend typecheck and production build passed. Per-operation screenshots and the routing manifest are in `feedbacks/feedback_12_08_interhub_inbound_hy/screenshots/`.
-- **Railway Dev**: frontend `924bd49` `SUCCESS`, SHA matched and active cutover; backend `b34dba7` `SUCCESS`; health backend 200, frontend 307.
-- **Lưu ý môi trường**: A first automatic build failed in the external `next/font` Google Font loader; a fresh deployment for the exact merged GitHub SHA completed successfully. Local frontend logs also show a hydration mismatch / duplicate `null` key warning on warehouse pages. Receipt history after later outbound activity, partial receive/completed-stop behavior, and cross-Hub write denial remain follow-up cases.
+- **Bằng chứng mới nhất**: Roadside entry now uses an add/remove table, and the duplicate unload summary is fixed. The 3-Hưng Yên / 2-Đà Nẵng Cloud E2E passed 1/1; E2E Code Auditor 50/50 (63 assertions); frontend typecheck and production build passed. The guide and routing manifest are in `feedbacks/feedback_12_08_interhub_inbound_hy/`.
+- **Railway Dev**: frontend `28bed56` `SUCCESS`, SHA matched and active cutover; backend `b34dba7` `SUCCESS`; health backend 200, frontend 307.
+- **Lưu ý môi trường**: An initial local verification attempt targeted the old frontend on port 4000 because the spec reads `PLAYWRIGHT_BASE_URL` directly. Rerunning with the isolated feature URL passed and confirmed one summary per receiving stop. Receipt history after later outbound activity, partial receive/completed-stop behavior, and cross-Hub write denial remain follow-up cases.
 - **Tài liệu tham chiếu**: [`RESOLUTION.md`](../feedbacks/feedback_12_08_interhub_inbound_hy/RESOLUTION.md) • [`TODO.md`](../feedbacks/feedback_12_08_interhub_inbound_hy/TODO.md)
 
 ### 🚀 [FEEDBACK_12_07_TASK_168_INBOUND_ORDER_METRICS] — Warehouse stock metrics must survive outbound draft reservations (07/12/2026)

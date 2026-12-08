@@ -54,6 +54,7 @@
 - [x] On a dispatched multi-destination trip, the Phú Yên warehouse account can add roadside cargo; it is scoped to Phú Yên, included in the Phú Yên receipt, and displays `LƯU KHO` afterward (local and Cloud Dev E2E).
 - [x] The round-trip warehouse flow works in both directions: HCM dispatches to Hưng Yên and `warehouse_hyn_new` receives/stores; Hưng Yên dispatches received cargo back to HCM and HCM receives/stores it (local and Cloud Dev E2E).
 - [x] HCM can create six rows from **Mới hoàn toàn** with three delivered to Hưng Yên and three to Đà Nẵng; each expected inbound Hub receives only its own rows, can append roadside cargo, and prints a four-row receipt (local and Cloud Dev E2E; Cloud trips SD2859/SD2860).
+- [x] Follow-up UI: record roadside cargo in a compact editable table with add/remove row controls, keep optional cargo details available, and display the “Dỡ tại kho này” summary once. Local E2E and Cloud Dev 3-to-2 multi-destination E2E passed; see [step-by-step UI guide](HUONG_DAN_UI_BOC_HANG_DOC_DUONG_STEP_BY_STEP.md) and `screenshots/cloud-dev-roadside-ui-3-to-2/`.
 
 ## Write-scope dependencies / decisions
 
