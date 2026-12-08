@@ -291,6 +291,32 @@ Ca bổ sung theo yêu cầu cụ thể: HCM xuất **một chuyến** gồm 3 �
 
 Ảnh local tương ứng được lưu trong `screenshots/local-four-trip-roadside/`.
 
+### Ảnh sau từng thao tác giao diện
+
+Trong lượt E2E chụp chi tiết, mỗi điểm nhận có 11 ảnh theo trình tự: đăng nhập, vào màn hình nhập, mở tạo nhập, chọn luân chuyển, tìm chuyến, mở manifest, lọc dòng theo Hub, mở form bốc thêm, hoàn tất form, thêm đơn vào chuyến và mở phiếu nhập. Tổng cộng 88 ảnh cho tám điểm nhận của bốn chuyến.
+
+Ca đúng 3 đơn Đà Nẵng + 2 đơn Hưng Yên:
+
+| Thao tác | Đà Nẵng | Hưng Yên |
+|---|---|---|
+| Đăng nhập thủ kho | [Ảnh](./screenshots/local-step-by-step/trip-4-dad-login.png) | [Ảnh](./screenshots/local-step-by-step/trip-4-hyn-login.png) |
+| Mở màn hình nhập kho | [Ảnh](./screenshots/local-step-by-step/trip-4-dad-inbound-home.png) | [Ảnh](./screenshots/local-step-by-step/trip-4-hyn-inbound-home.png) |
+| Bắt đầu tạo đơn nhập | [Ảnh](./screenshots/local-step-by-step/trip-4-dad-create-inbound.png) | [Ảnh](./screenshots/local-step-by-step/trip-4-hyn-create-inbound.png) |
+| Chọn luân chuyển nội bộ | [Ảnh](./screenshots/local-step-by-step/trip-4-dad-transfer-list.png) | [Ảnh](./screenshots/local-step-by-step/trip-4-hyn-transfer-list.png) |
+| Tìm chuyến | [Ảnh](./screenshots/local-step-by-step/trip-4-dad-trip-search-result.png) | [Ảnh](./screenshots/local-step-by-step/trip-4-hyn-trip-search-result.png) |
+| Mở manifest chuyến | [Ảnh](./screenshots/local-step-by-step/trip-4-dad-manifest-all-rows.png) | [Ảnh](./screenshots/local-step-by-step/trip-4-hyn-manifest-all-rows.png) |
+| Lọc dòng thuộc Hub | [Ảnh](./screenshots/local-step-by-step/trip-4-dad-hub-filtered-rows.png) | [Ảnh](./screenshots/local-step-by-step/trip-4-hyn-hub-filtered-rows.png) |
+| Mở form bốc dọc đường | [Ảnh](./screenshots/local-step-by-step/trip-4-dad-roadside-form-open.png) | [Ảnh](./screenshots/local-step-by-step/trip-4-hyn-roadside-form-open.png) |
+| Hoàn tất thông tin bốc thêm | [Ảnh](./screenshots/local-step-by-step/trip-4-dad-roadside-form.png) | [Ảnh](./screenshots/local-step-by-step/trip-4-hyn-roadside-form.png) |
+| Đơn đã thêm, sẵn sàng nhập | [Ảnh](./screenshots/local-step-by-step/trip-4-dad-inbound.png) | [Ảnh](./screenshots/local-step-by-step/trip-4-hyn-inbound.png) |
+| Phiếu nhập sau xác nhận | [Ảnh](./screenshots/local-step-by-step/trip-4-dad-receipt.png) | [Ảnh](./screenshots/local-step-by-step/trip-4-hyn-receipt.png) |
+
+### Kết quả xác minh ảnh theo từng thao tác
+
+- Local: case bốn chuyến đạt **1/1**, toàn spec đạt **5/5**, E2E auditor đạt **50/50**; thư mục `screenshots/local-step-by-step/` có đủ 88 ảnh, bao gồm cả case HCM → Đà Nẵng 3 dòng và Hưng Yên 2 dòng.
+- Cloud Dev: **chưa xác minh được** sau bản test tái sử dụng phiên Hub. Deployment frontend `4827e1f` lỗi build tại `next/font` khi tải Google Font Merriweather; lần build lại từ cùng source chưa xác nhận `SUCCESS` và cutover trong giới hạn chờ. Vì vậy không chạy E2E Cloud trên SHA này và không dùng ảnh Cloud chưa hoàn chỉnh làm bằng chứng.
+- Lượt Cloud thử trước khi sửa cách đăng nhập bị giới hạn tần suất ở chặng cuối. Test đã chạy khối `finally` để dọn dữ liệu; 66 ảnh sinh dở của lượt đó không được giữ làm kết quả nghiệm thu.
+
 ## Tiêu chí đạt / không đạt
 
 | Hạng mục | Đạt khi |
