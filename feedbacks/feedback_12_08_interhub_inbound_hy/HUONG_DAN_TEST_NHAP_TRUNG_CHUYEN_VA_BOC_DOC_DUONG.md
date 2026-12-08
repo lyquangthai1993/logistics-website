@@ -15,7 +15,7 @@ Hướng dẫn này mô tả từng nghiệp vụ và thao tác kiểm thử lu�
 - Lệnh audit toàn bộ thư mục E2E trả exit 1 do các test legacy khác có cảnh báo/mock tồn tại ngoài phạm vi task; spec này được audit riêng và đạt 50/50.
 - Local dev overlay hiện ghi nhận hydration mismatch/duplicate `null` key trên màn hình tổng hợp đơn hàng. Nghiệp vụ test vẫn hoàn thành, nhưng overlay `1 Issue` còn xuất hiện trên ảnh Phú Yên; lỗi này chưa được truy nguyên trong phạm vi thay đổi.
 - Test tự tạo dữ liệu có mã duy nhất, rollback chuyến và xóa các đơn sau khi chạy. Không sử dụng chuyến SD2796 hay ghi dữ liệu vào Production.
-- Cloud Dev đang chạy backend `b34dba7` và frontend `8eac111`; cả hai deployment `SUCCESS`, đúng SHA, đã cutover. Health: backend HTTP 200, frontend HTTP 307.
+- Lượt xác minh Cloud Dev cuối chạy sau deployment backend `b34dba7` và frontend `f6f5a72`; cả hai deployment `SUCCESS`, đúng SHA, đã cutover. Health: backend HTTP 200, frontend HTTP 307.
 - Tài khoản Dev `warehouse_hyn_new` được xác nhận thuộc Polaris Hub - Hưng Yên (Hub ID 99); HCM account thuộc Andromeda Hub - HCM (Hub ID 1). Test lấy Hub ID từ `/auth/me`, không hardcode ID giữa local và Dev.
 - Kịch bản: [169-interhub-inbound-hyn.spec.ts](../../frontend/e2e/169-interhub-inbound-hyn.spec.ts).
 
@@ -192,11 +192,11 @@ Kết quả mong đợi: Hưng Yên xuất được hàng đang lưu kho về HC
 
 Các ảnh dưới đây là ảnh chụp trực tiếp từ lượt E2E Cloud Dev đạt 2/2; mã chuyến và mã đơn được sinh riêng trong lần chạy, không phải dữ liệu Production.
 
-![Cloud Dev: bảng chuyến nhập Hưng Yên](./screenshots/screenshot_01-hyn-inbound-board_verified.png)
+![Cloud Dev: bảng chuyến nhập Hưng Yên](./screenshots/cloud-dev-final/screenshot_01-hyn-inbound-board_verified.png)
 
-![Cloud Dev: phiếu HCM nhận lại chuyến từ Hưng Yên](./screenshots/screenshot_16-phieu-nhap-hcm-tu-chuyen-hung-yen_verified.png)
+![Cloud Dev: phiếu HCM nhận lại chuyến từ Hưng Yên](./screenshots/cloud-dev-final/screenshot_16-phieu-nhap-hcm-tu-chuyen-hung-yen_verified.png)
 
-![Cloud Dev: đơn quay về đã lưu kho tại HCM](./screenshots/screenshot_17-don-nhap-lai-hcm-luu-kho_verified.png)
+![Cloud Dev: đơn quay về đã lưu kho tại HCM](./screenshots/cloud-dev-final/screenshot_17-don-nhap-lai-hcm-luu-kho_verified.png)
 
 ## Tiêu chí đạt / không đạt
 
