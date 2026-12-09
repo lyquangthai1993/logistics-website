@@ -14,8 +14,13 @@
 
 | Mốc Thời Gian | Thư Mục Feedback | Tiêu Đề / Tính Năng Trọng Tâm | Tác Vụ | Trạng Thái | Bằng Chứng Nghiệm Thu |
 |---|---|---|---|---|---|
+| 08/12/2026 | `feedbacks/feedback_12_08_task_169_roadside_modal_ux` | Inter-Hub intake UI and Dev verification; roadside-add screenshot case excluded | Local + Cloud Dev: 2 approved E2E scenarios pass; PR #198 build failure fixed by #199 | ✅ Dev verified | [RESOLUTION.md](../feedbacks/feedback_12_08_task_169_roadside_modal_ux/RESOLUTION.md) |
+| 08/12/2026 | `feedbacks/feedback_12_08_interhub_inbound_hy` | Inter-Hub inbound, roadside pickup, expected inbound, and multi-Hub “Mới hoàn toàn” intake | Merged to Dev; local and Cloud E2E verified | ✅ Dev verified | [RESOLUTION.md](../feedbacks/feedback_12_08_interhub_inbound_hy/RESOLUTION.md) |
+| 07/12/2026 | `feedbacks/feedback_12_07_task_168_inbound_order_metrics` | Warehouse stock metrics must survive outbound draft ... | 6/6 | ✅ DONE (100%) | [RESOLUTION.md](../feedbacks/feedback_12_07_task_168_inbound_order_metrics/RESOLUTION.md) |
 | 07/12/2026 | `feedbacks/feedback_12_07_task_168_warehouse_outbound_lookup` | Task 168 — Speed up warehouse outbound order lookup | 11/11 | ✅ DONE (100%) | [RESOLUTION.md](../feedbacks/feedback_12_07_task_168_warehouse_outbound_lookup/RESOLUTION.md) |
 | 07/12/2026 | `feedbacks/feedback_12_07_hide_xe_bo_route_stops` | Hide Level 2 Hubs from Trip Route Bars | 8/8 | ✅ DONE (100%) | [RESOLUTION.md](../feedbacks/feedback_12_07_hide_xe_bo_route_stops/RESOLUTION.md) |
+| 06/12/2026 | `feedbacks/feedback_12_06_task_164_hub_report_availability` | Task 164: Configure report Hub availability | In progress | ⏳ Local E2E 1/1 pass; three draft PRs open | [RESOLUTION.md](../feedbacks/feedback_12_06_task_164_hub_report_availability/RESOLUTION.md) |
+| 03/12/2026 | `feedbacks/feedback_12_03_task_132_hub_transit_eta` | Task 132 — Hub Transit ETA Configuration | 11/13 | 🟡 Original ETA feature is live in Cloud Dev; follow-up adds confirmed deletion and restricts ETA routes to Hub level 1; local E2E PASS | [RESOLUTION.md](../feedbacks/feedback_12_03_task_132_hub_transit_eta/RESOLUTION.md), [Cloud config screenshot](../feedbacks/feedback_12_03_task_132_hub_transit_eta/screenshot_hub_transit_config_cloud_verified.png), [Cloud ETA screenshot](../feedbacks/feedback_12_03_task_132_hub_transit_eta/screenshot_hub_transit_eta_cloud_verified.png) |
 | 28/11/2026 | `feedbacks/feedback_11_28_task_128_interhub_draft_visibility` | Task 128 — Hub nhận chỉ thấy trip sau khi Hub nguồn ... | 7/7 | ✅ DONE (100%) | [RESOLUTION.md](../feedbacks/feedback_11_28_task_128_interhub_draft_visibility/RESOLUTION.md) |
 | 25/11/2026 | `feedbacks/feedback_25_11_task_131_regional_chart_total_label` | Task 131 — Gộp nhãn tổng trên biểu đồ theo miền | 5/5 | ✅ DONE (100%) | [RESOLUTION.md](../feedbacks/feedback_25_11_task_131_regional_chart_total_label/RESOLUTION.md) |
 | 25/11/2026 | `feedbacks/feedback_25_11_task_130_warehouse_onhand_cbm` | Task 130 — Tổng hợp CBM còn lưu kho sau xuất | 7/7 | Backend build + Dev browser/API smoke PASS; parity E2E có lỗi lệch số kiện ngoài phạm vi | [RESOLUTION.md](../feedbacks/feedback_25_11_task_130_warehouse_onhand_cbm/RESOLUTION.md) |
@@ -103,6 +108,33 @@
 
 ## 🕒 BIÊN NIÊN SỬ CHI TIẾT THEO DÒNG THỜI GIAN (REVERSE CHRONOLOGICAL)
 
+### 🚀 [FEEDBACK_12_08_TASK_169_ROADSIDE_MODAL_UX] — Feedback: Roadside modal UI polish (08/12/2026)
+- **Trạng thái**: UI đã lên Dev; hai kịch bản nhập chuyến được duyệt đã PASS local và Cloud Dev. Không chạy full E2E spec vì người dùng loại trừ tình huống bốc dọc đường trong ảnh.
+- **Năng lực & Tính năng mới**: Tạo đơn nguồn trong E2E qua “Mới hoàn toàn”; dọn dòng tiêu đề và nút thêm hàng bị trùng trong modal; đổi font serif Astro Vista sang font hệ thống để tránh lỗi tải Google font khi build Railway.
+- **Bằng chứng nghiệm thu**:
+  * Playwright E2E: 2 kịch bản được duyệt PASS local và Cloud Dev; E2E Code Auditor 50/50, 226 assertions, 0 Auto-FAIL.
+  * Deployment PR #198 thất bại ở tải Merriweather; PR #199 SUCCESS/cutover với frontend SHA `527b613fa927480847a7254b286ad712dab6a1d3`. Backend SHA `b34dba7ce5eff89db6628f4a3ff5ed43f713ce40` SUCCESS. Health backend 200, frontend 307.
+  * Ảnh local: [phiếu nhập Hưng Yên](../feedbacks/feedback_12_08_task_169_roadside_modal_ux/screenshots/local-approved/mixed-trip-hyn-receipt.png) • [phiếu nhập Đà Nẵng](../feedbacks/feedback_12_08_task_169_roadside_modal_ux/screenshots/local-approved/mixed-trip-dad-receipt.png).
+- **Tài liệu tham chiếu**: [`RESOLUTION.md`](../feedbacks/feedback_12_08_task_169_roadside_modal_ux/RESOLUTION.md) • [`TODO.md`](../feedbacks/feedback_12_08_task_169_roadside_modal_ux/TODO.md)
+
+### 🧪 [FEEDBACK_12_08_INTERHUB_INBOUND_HY] — Inter-Hub inbound, roadside pickup, expected inbound, and multi-Hub intake (08/12/2026)
+- **Trạng thái**: Merged to Dev; latest roadside-table follow-up merged and verified on Cloud Dev.
+- **Năng lực đã xác minh**: Roadside pickup is available on multi-destination receiving screens; each Hub receipt contains only cargo received there; roadside orders become `LƯU KHO` after confirmation. Verified HCM → Hưng Yên → HCM, expected inbound at Phú Yên, and HCM “Mới hoàn toàn” rows routed to Hưng Yên and Đà Nẵng with roadside additions at both destinations.
+- **Bằng chứng mới nhất**: Roadside entry now uses an add/remove table, and the duplicate unload summary is fixed. The 3-Hưng Yên / 2-Đà Nẵng Cloud E2E passed 1/1; E2E Code Auditor 50/50 (63 assertions); frontend typecheck and production build passed. The guide and routing manifest are in `feedbacks/feedback_12_08_interhub_inbound_hy/`.
+- **Railway Dev**: frontend `28bed56` `SUCCESS`, SHA matched and active cutover; backend `b34dba7` `SUCCESS`; health backend 200, frontend 307.
+- **Lưu ý môi trường**: An initial local verification attempt targeted the old frontend on port 4000 because the spec reads `PLAYWRIGHT_BASE_URL` directly. Rerunning with the isolated feature URL passed and confirmed one summary per receiving stop. Receipt history after later outbound activity, partial receive/completed-stop behavior, and cross-Hub write denial remain follow-up cases.
+- **Tài liệu tham chiếu**: [`RESOLUTION.md`](../feedbacks/feedback_12_08_interhub_inbound_hy/RESOLUTION.md) • [`TODO.md`](../feedbacks/feedback_12_08_interhub_inbound_hy/TODO.md)
+
+### 🚀 [FEEDBACK_12_07_TASK_168_INBOUND_ORDER_METRICS] — Warehouse stock metrics must survive outbound draft reservations (07/12/2026)
+- **Trạng thái**: ✅ Hoàn thành 100% (6/6 việc)
+- **Phạm vi**: Warehouse Orders list and order detail
+- **Nguyên nhân**: The grouped fallback subtracted pending outbound draft weight/volume from physical on-hand metrics; package quantity used another calculation and stayed correct.
+- **Invariant**: Pending drafts reserve dispatch availability only. Keep physical ledger kg/m³ intact; a full reservation may mean `effectiveHubStock=0` while on-hand remains 1 package, 210 kg, 2 m³.
+- **Bằng chứng nghiệm thu**:
+  * Playwright E2E: `frontend/e2e/125-inbound-order-metrics-roundtrip.spec.ts` passed; auditor 50/50.
+  * Backend regression: `backend/src/orders/warehouse-order-group-metrics.spec.ts` passed.
+  * Production UI: `DTD2612-0009` shows 1 package, 210 kg, 2 m³ after the fix.
+- **Tài liệu tham chiếu**: [`RESOLUTION.md`](../feedbacks/feedback_12_07_task_168_inbound_order_metrics/RESOLUTION.md) • [`TODO.md`](../feedbacks/feedback_12_07_task_168_inbound_order_metrics/TODO.md)
 ### 🚀 [FEEDBACK_12_07_TASK_168_WAREHOUSE_OUTBOUND_LOOKUP] — Task 168 — Speed up warehouse outbound order lookup (07/12/2026)
 - **Trạng thái**: ✅ Hoàn thành 100% (11/11 việc)
 - **Báo cáo bởi**: Logistics Operations
@@ -116,6 +148,38 @@
   * No UI screenshot; this task changed API and request batching behavior only
 - **Tài liệu tham chiếu**: [`RESOLUTION.md`](../feedbacks/feedback_12_07_task_168_warehouse_outbound_lookup/RESOLUTION.md) • [`TODO.md`](../feedbacks/feedback_12_07_task_168_warehouse_outbound_lookup/TODO.md)
 
+### 🚀 [FEEDBACK_12_07_HIDE_XE_BO_ROUTE_STOPS] — Hide Level 2 Hubs from Trip Route Bars (07/12/2026)
+- **Trạng thái**: ✅ Hoàn thành 100% (8/8 việc)
+- **Phạm vi**: Warehouse trip detail and inbound transfer route bars
+- **Năng lực & Tính năng mới**:
+  * **Backend**: Return each trip stop's hub level from the existing manifest API in `backend/src/orders/warehouse.service.ts` and `frontend/src/features/warehouse/api/trip-manifest.ts`.
+  * **Frontend**: Show only Level 1 hubs in the trip detail route bar in `frontend/src/features/warehouse/components/warehouse-trip-detail-modal.tsx`.; Apply the same route display rule in `frontend/src/features/warehouse/components/warehouse-inbound-transfer-flow.tsx`.
+- **Bằng chứng nghiệm thu**:
+  * Playwright E2E: PASS 100%
+  * Minh chứng hình ảnh: Có lưu trữ trong thư mục
+- **Tài liệu tham chiếu**: [`RESOLUTION.md`](../feedbacks/feedback_12_07_hide_xe_bo_route_stops/RESOLUTION.md) • [`TODO.md`](../feedbacks/feedback_12_07_hide_xe_bo_route_stops/TODO.md)
+
+### ⏳ [FEEDBACK_12_06_TASK_164_HUB_REPORT_AVAILABILITY] — Task 164: Configure report Hub availability (06/12/2026)
+
+- **Trạng thái**: Ba draft PR đang mở vào `dev`; chưa merge/deploy.
+- **Phạm vi**: Hub `available_report`, bật/tắt tại bảng Hub và lọc Hub lựa chọn trong báo cáo vận hành.
+- **Backfill**: Bật cho `HUB-HCM-01` và `HUB-HYN-02` nếu bản ghi tồn tại; mặc định Hub khác là tắt.
+- **Kiểm chứng hiện tại**: Backend Jest 10/10, backend build, frontend typecheck/build pass; E2E Hub dropdown 1/1 pass trên local dev-copy. Chưa kiểm chứng Cloud Dev.
+- **MR**: [Backend #101](https://github.com/lyquangthai1993/logistics-website-backend/pull/101) • [Frontend #169](https://github.com/lyquangthai1993/logistics-website-frontend/pull/169) • [Root #127](https://github.com/lyquangthai1993/logistics-website/pull/127)
+- **Tài liệu**: [`TODO.md`](../feedbacks/feedback_12_06_task_164_hub_report_availability/TODO.md) • [`RESOLUTION.md`](../feedbacks/feedback_12_06_task_164_hub_report_availability/RESOLUTION.md)
+
+### 🚀 [FEEDBACK_12_03_TASK_132_HUB_TRANSIT_ETA] — Task 132 — Hub Transit ETA Configuration (03/12/2026)
+- **Trạng thái**: Đã triển khai và xác minh local; chờ phát hành cloud (8/11 mục trong TODO).
+- **Năng lực & Tính năng mới**:
+  * **Cơ sở dữ liệu**: Bổ sung cấu hình số ngày vận chuyển theo cặp Hub và ETA snapshot theo từng `trip_stop`; migration đã áp dụng local, chưa chạy Railway Dev/Production.
+  * **Backend**: Super Admin quản lý cấu hình; ngày dự kiến tính liên tục từ ngày xuất nghiệp vụ và được giữ nguyên sau khi cấu hình tuyến thay đổi.
+  * **Frontend**: Trang quản lý tuyến cho Super Admin; màn nhập kho Hub nhận hiển thị ETA riêng với ngày nhận thực tế.
+- **Bằng chứng nghiệm thu**:
+  * Backend build, frontend typecheck, date arithmetic unit test và 2 Playwright E2E local đều PASS.
+  * E2E xác nhận cùng chuyến HCM ngày 02/12/2026 cho ETA Đà Nẵng 03/12 và Hưng Yên 04/12; sửa cấu hình sau xuất không đổi ETA đã chụp.
+  * E2E auditor: 43/50, PASS, không có auto-fail.
+  * Chưa chạy Cloud Dev E2E; không có ảnh nghiệm thu Cloud Dev.
+- **Tài liệu tham chiếu**: [`RESOLUTION.md`](../feedbacks/feedback_12_03_task_132_hub_transit_eta/RESOLUTION.md) • [`TODO.md`](../feedbacks/feedback_12_03_task_132_hub_transit_eta/TODO.md)
 
 ### 🚀 [FEEDBACK_11_28_TASK_128_INTERHUB_DRAFT_VISIBILITY] — Task 128 — Hub nhận chỉ thấy trip sau khi Hub nguồn xác nhận (28/11/2026)
 - **Trạng thái**: ✅ Hoàn thành 100% (7/7 việc)
@@ -527,7 +591,6 @@
   * Playwright E2E: PASS 100%
   * Minh chứng hình ảnh: Có lưu trữ trong thư mục
 - **Tài liệu tham chiếu**: [`RESOLUTION.md`](../feedbacks/feedback_14_10_task_67/RESOLUTION.md) • [`TODO.md`](../feedbacks/feedback_14_10_task_67/TODO.md)
-=======
 ### 🚀 [FEEDBACK_14_10_TASK_81] — Feedback 14/10 (Task #81) — Cơ Chế Mở Lại Chuyến Xe & Hoàn Tác (Rollback) Tồn Kho Đơn Hàng Dành Cho Quản Trị Viên (Admin Reopen Trip & Inventory Rollback Invariant) (14/10/2026)
 - **Trạng thái**: ✅ Hoàn thành 100% (12/12 việc)
 - **Báo cáo bởi**: @Mai Công Đức / @Thai / @User (Quản lý nghiệp vụ / Vận hành TMS) & Antigravity Lead Engine
@@ -549,7 +612,6 @@
   * Playwright E2E: PASS 100%
   * Minh chứng hình ảnh: image.png, screenshot_converter_verified.png
 - **Tài liệu tham chiếu**: [`RESOLUTION.md`](../feedbacks/feedback_14_10_extra/RESOLUTION.md) • [`TODO.md`](../feedbacks/feedback_14_10_extra/TODO.md)
->>>>>>> fix/warehouse-task-81-admin-trip-rollback-reopen
 
 ### 🚀 [FEEDBACK_14_10_TASK_78] — Feedback 14/10 (Task #78) — Tự Động Hiển Thị Modal Phiếu Nhập Kho Khi Bấm Xác Nhận Nhập Kho (Đồng Bộ Trải Nghiệm In Ấn Với Luồng Xuất Kho) (14/10/2026 17:15:00)
 - **Trạng thái**: ✅ Hoàn thành 100% (24/24 việc)
@@ -1078,4 +1140,8 @@
   * Playwright E2E: PASS 100% (`06-order-dispatch-workflow.spec.ts`)
   * TypeScript & Lint: 0 lỗi
 - **Tài liệu tham chiếu**: [`RESOLUTION.md`](../feedback_17_8/RESOLUTION.md) • [`TODO.md`](../feedback_17_8/TODO.md)
+# Order metric corrections across Hubs (2026-12-02)
 
+- Super Admin corrections update only submitted master metrics and append a signed DCH adjustment at the editor-selected Hub; previously completed warehouse invoices remain immutable.
+- Ledger views and Hub summaries apply adjustments per Hub and preserve same-waybill history. Transfer receipts no longer inflate the master order quantity and weight/volume totals.
+- Verification: backend focused Jest 22/22, frontend typecheck passed, local E2E 7/7, and the task E2E audit scored 50/50. No Railway deployment was performed.
