@@ -1,0 +1,64 @@
+{
+  "intakeTrip": "SD2859",
+  "outboundTrip": "SD2860",
+  "lines": [
+    {
+      "orderCode": "E2E169N-251080090-1",
+      "destinationHubId": 99,
+      "expectedHub": "Hưng Yên",
+      "verifiedInHubReceipt": true
+    },
+    {
+      "orderCode": "E2E169N-251080090-2",
+      "destinationHubId": 2,
+      "expectedHub": "Đà Nẵng",
+      "verifiedInHubReceipt": true
+    },
+    {
+      "orderCode": "E2E169N-251080090-3",
+      "destinationHubId": 99,
+      "expectedHub": "Hưng Yên",
+      "verifiedInHubReceipt": true
+    },
+    {
+      "orderCode": "E2E169N-251080090-4",
+      "destinationHubId": 2,
+      "expectedHub": "Đà Nẵng",
+      "verifiedInHubReceipt": true
+    },
+    {
+      "orderCode": "E2E169N-251080090-5",
+      "destinationHubId": 99,
+      "expectedHub": "Hưng Yên",
+      "verifiedInHubReceipt": true
+    },
+    {
+      "orderCode": "E2E169N-251080090-6",
+      "destinationHubId": 2,
+      "expectedHub": "Đà Nẵng",
+      "verifiedInHubReceipt": true
+    },
+    {
+      "orderCode": "E2E169N-ROAD-251080090-HYN",
+      "destinationHubId": 99,
+      "expectedHub": "Hưng Yên",
+      "receivedHere": true,
+      "hubStatus": "COMPLETED_INBOUND"
+    },
+    {
+      "orderCode": "E2E169N-ROAD-251080090-DAD",
+      "destinationHubId": 2,
+      "expectedHub": "Đà Nẵng",
+      "receivedHere": true,
+      "hubStatus": "COMPLETED_INBOUND"
+    }
+  ],
+  "countByHub": {
+    "hyn": 4,
+    "dad": 4
+  },
+  "roadsideCodes": [
+    "E2E169N-ROAD-251080090-HYN",
+    "E2E169N-ROAD-251080090-DAD"
+  ]
+}

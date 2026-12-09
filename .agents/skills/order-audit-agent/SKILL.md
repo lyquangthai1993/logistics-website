@@ -46,6 +46,16 @@ node scripts/order-audit-agent.mjs <orderCode> --fix
 
 ## 🔍 Investigation Methodology
 
+### Known Risk Point: Physical Stock Metrics vs. Pending Outbound Drafts
+
+A warehouse order may have correct package quantity but show `0 kg / 0 m³` in the grouped list while its inbound ledger and detail history contain the correct metrics. Check the grouped `GET /warehouse/orders` result and active inventory ledger before treating this as bad order master data.
+
+- Physical on-hand weight and volume come from active ledger stock (inbound/adjustment less completed outbound/transfer).
+- Pending outbound drafts reserve dispatch availability and are exposed through pending outbound fields / `effectiveHubStock`; they do not remove physical goods or reduce on-hand weight and volume.
+- When a draft reserves the full available quantity, `effectiveHubStock = 0` can coexist with on-hand quantity `1`, weight `210 kg`, and volume `2 m³`. Do not use dispatch availability as the gate or subtract pending draft weight/volume from on-hand metrics.
+- Regression coverage: run `frontend/e2e/125-inbound-order-metrics-roundtrip.spec.ts`. It receives one 210 kg / 2 m³ package, drafts an outbound trip for that full package, and asserts list/API/detail values. The paired backend aggregate test is `backend/src/orders/warehouse-order-group-metrics.spec.ts`.
+- For a real report, record the order code, Hub scope, grouped list API values, ledger transactions, pending draft allocations, and detail values. Do not mutate order master data when the ledger itself is correct.
+
 The agent executes a 4-step forensic investigation protocol:
 
 ```mermaid

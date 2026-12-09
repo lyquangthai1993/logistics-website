@@ -3,7 +3,7 @@ name: db-sync-prod-to-dev
 description: >-
   Specialized skill for zero-lock PostgreSQL database dumping and synchronization from Production to Dev on Railway Cloud.
   Guarantees zero write blocking on Production via REPEATABLE READ snapshot isolation, lock timeouts, statement timeouts,
-  foreign-key safe reverse-clean & forward-chunked restore, sequence realignment, and 20-table parity auditing.
+  foreign-key safe reverse-clean & forward-chunked restore, sequence realignment, and 22-table parity auditing.
   Triggers on: "dump db", "sync db", "đồng bộ database", "dump db production về dev", "không lock db", "db sync",
   "sao lưu dữ liệu prod", "db:sync:prod-to-dev", "dump prod".
 version: 1.0.0
@@ -41,7 +41,7 @@ Dumping a live production database while warehouse operators and drivers are act
      BEGIN TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY;
      ```
    - **PostgreSQL MVCC (Multi-Version Concurrency Control)** ensures that `SELECT` reads from a frozen transaction snapshot. Production transactions continuing to perform `INSERT`, `UPDATE`, and `DELETE` write new tuple versions without being blocked or delayed.
-   - All 21 relational tables share an exact identical point-in-time snapshot, preventing cross-table orphan records or transient foreign key drift.
+   - All 22 relational tables share an exact identical point-in-time snapshot, preventing cross-table orphan records or transient foreign key drift.
 
 2. **Anti-Lock Queue Cascading (`lock_timeout = 4000`)**:
    - In PostgreSQL, if an exclusive lock is requested (e.g., during migration or heavy index rebuild) and a long-running reader holds an `ACCESS SHARE` lock, subsequent write queries can get queued behind the exclusive lock request.
@@ -91,7 +91,7 @@ flowchart TD
     P1["Phase 1: Pre-flight & Auth Resolution<br>(.env.railway & backend/.env)"] --> P2["Phase 2: Dev Safety Rollback Snapshot<br>(backups/dev_backup_*.json & .sql)"]
     P2 --> P3["Phase 3: Zero-Lock Prod Extraction<br>(REPEATABLE READ READ ONLY, lock_timeout=4s)"]
     P3 --> P4["Phase 4: Dev Atomic Clean & Restore<br>(session_replication_role=replica, reverse DELETE, forward INSERT)"]
-    P4 --> P5["Phase 5: Sequence Alignment & Parity Audit<br>(setval across 19 seqs, row count comparison, Dev Health HTTP 200)"]
+    P4 --> P5["Phase 5: Sequence Alignment & Parity Audit<br>(setval across 20 seqs, row count comparison, Dev Health HTTP 200)"]
 ```
 
 ### Phase 1: Environment & Token Pre-flight Check
@@ -110,29 +110,30 @@ Before any target data is touched on Dev:
 ### Phase 3: Zero-Lock Production Dump
 - Connects to Production DB.
 - Sets `lock_timeout = 4000` and starts `REPEATABLE READ READ ONLY` transaction.
-- Reads 21 core domain tables in topological order:
+- Reads 22 core domain tables in topological order:
   1. `role`
   2. `status`
   3. `file`
-  4. `hub`
-  5. `driver`
-  6. `vehicle`
-  7. `user`
-  8. `session`
-  9. `order_code_counter`
-  10. `order`
-  11. `trip`
-  12. `trip_stop`
-  13. `order_inventory_transaction`
-  14. `order_activity_log`
-  15. `daily_hub_operational_report`
-  16. `daily_regional_dispatch_report` (including per-day stored and draft metrics)
-  17. `province_reference`
-  18. `cron_job_config` (including the persisted `cronExpression` schedule column)
-  19. `cron_job_execution_log`
-  20. `notification`
-  21. `migrations`
-- Reads 19 PostgreSQL sequence states (`last_value`, `is_called`).
+  4. `hub` (including the `available_report` selector flag added by backend migration `1796534497893`)
+  5. `hub_transit_route_config`
+  6. `driver`
+  7. `vehicle`
+  8. `user`
+  9. `session`
+  10. `order_code_counter`
+  11. `order`
+  12. `trip`
+  13. `trip_stop`
+  14. `order_inventory_transaction`
+  15. `order_activity_log`
+  16. `daily_hub_operational_report`
+  17. `daily_regional_dispatch_report` (including per-day stored and draft metrics)
+  18. `province_reference`
+  19. `cron_job_config` (including the persisted `cronExpression` schedule column)
+  20. `cron_job_execution_log`
+  21. `notification`
+  22. `migrations`
+- Reads 20 PostgreSQL sequence states (`last_value`, `is_called`).
 - Commits and releases production connection immediately (`COMMIT`).
 
 ### Phase 4: Atomic Restoration & Cronjob Reconciliation on Dev
@@ -153,11 +154,7 @@ To prevent foreign key constraint violations, circular cascade deadlocks, and lo
 11. `COMMIT;` (Transaction rolls back completely if any table chunk fails).
 
 ### Phase 5: Verification & Parity Audit
-<<<<<<< HEAD
-- Performs instant row count parity checks between Prod and Dev across all 21 tables (`PASS ✅` for synced tables, `KEEP 🛡️` for preserved Dev-only/Cronjob tables).
-=======
-- Performs instant row count parity checks between Prod and Dev across all 20 tables (`PASS ✅` for synced tables, `KEEP 🛡️` for preserved Dev-only/Cronjob tables).
->>>>>>> origin/dev
+- Performs instant row count parity checks between Prod and Dev across all 22 tables (`PASS ✅` for synced tables, `KEEP 🛡️` for preserved Dev-only/Cronjob tables).
 - Issues bounded HTTP health probe to Dev Backend API (`https://backend-tms-core-dev.up.railway.app/api/v1/health`).
 - Produces a tabular scorecard with `PASS ✅`, `KEEP 🛡️`, or `FAIL ❌`.
 
