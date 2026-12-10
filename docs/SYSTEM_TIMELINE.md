@@ -14,6 +14,7 @@
 
 | Mốc Thời Gian | Thư Mục Feedback | Tiêu Đề / Tính Năng Trọng Tâm | Tác Vụ | Trạng Thái | Bằng Chứng Nghiệm Thu |
 |---|---|---|---|---|---|
+| 09/12/2026 | `feedbacks/feedback_12_09_task_171_superadmin_order_api` | SUPER_ADMIN intervention MVP: tra cứu và can thiệp đơn, chuyến, giao dịch tồn kho | Local Playwright 4/4 qua UI :4000 + fixture API :4012; auditor 50/50; backend :4001 health 200 nhưng chưa có synthetic fixture | 🟡 Local verified; chưa Cloud | [RESOLUTION.md](../feedbacks/feedback_12_09_task_171_superadmin_order_api/RESOLUTION.md) |
 | 08/12/2026 | `feedbacks/feedback_12_08_task_169_roadside_modal_ux` | Inter-Hub intake UI and Dev verification; roadside-add screenshot case excluded | Local + Cloud Dev: 2 approved E2E scenarios pass; PR #198 build failure fixed by #199 | ✅ Dev verified | [RESOLUTION.md](../feedbacks/feedback_12_08_task_169_roadside_modal_ux/RESOLUTION.md) |
 | 08/12/2026 | `feedbacks/feedback_12_08_interhub_inbound_hy` | Inter-Hub inbound, roadside pickup, expected inbound, and multi-Hub “Mới hoàn toàn” intake | Merged to Dev; local and Cloud E2E verified | ✅ Dev verified | [RESOLUTION.md](../feedbacks/feedback_12_08_interhub_inbound_hy/RESOLUTION.md) |
 | 07/12/2026 | `feedbacks/feedback_12_07_task_168_inbound_order_metrics` | Warehouse stock metrics must survive outbound draft ... | 6/6 | ✅ DONE (100%) | [RESOLUTION.md](../feedbacks/feedback_12_07_task_168_inbound_order_metrics/RESOLUTION.md) |
@@ -107,6 +108,14 @@
 ---
 
 ## 🕒 BIÊN NIÊN SỬ CHI TIẾT THEO DÒNG THỜI GIAN (REVERSE CHRONOLOGICAL)
+
+### ⏳ [FEEDBACK_12_09_TASK_171_SUPERADMIN_ORDER_API] — SUPER_ADMIN intervention MVP (09/12/2026)
+- **Trạng thái**: MVP được triển khai trong worktree riêng. Local Playwright chạy UI `4000` và backend fixture `4012` đạt 4/4; backend chuẩn `4001` health 200 nhưng không có fixture tổng hợp nên bộ spec chỉ đạt 2/4 khi trỏ API sang cổng này. Chưa xác minh Cloud, chưa phát hành.
+- **Năng lực & Tính năng mới**: Tra cứu đơn hàng, dòng chuyến, giao dịch tồn kho; hồ sơ đối tượng và audit; preview, yêu cầu lý do, cập nhật đơn/chuyến/giao dịch, chuyển trạng thái theo luồng, force-set, xóa mềm và khôi phục giao dịch.
+- **Audit & DB**: Bảng audit append-only và index được áp dụng bằng migration trên Docker PostgreSQL `devcopy` cục bộ. Activity log của đường can thiệp đơn chỉ ghi tóm tắt; dữ liệu chi tiết lưu ở bảng audit cùng transaction.
+- **Minh chứng kỹ thuật**: Frontend `npm run build` và backend `npm run build` thành công; `/health` trả HTTP 200; route quản trị yêu cầu đăng nhập. Local suite 4/4 trên fixture DB riêng, auditor 50/50; suite chưa pass đủ khi dùng API port chuẩn `4001` vì thiếu fixture.
+- **Giới hạn**: Đây là bản MVP localhost; không có thay đổi hay xác nhận nào trên Railway Dev/Production.
+- **Tài liệu tham chiếu**: [`RESOLUTION.md`](../feedbacks/feedback_12_09_task_171_superadmin_order_api/RESOLUTION.md) • [`TODO.md`](../feedbacks/feedback_12_09_task_171_superadmin_order_api/TODO.md)
 
 ### 🚀 [FEEDBACK_12_08_TASK_169_ROADSIDE_MODAL_UX] — Feedback: Roadside modal UI polish (08/12/2026)
 - **Trạng thái**: UI đã lên Dev; hai kịch bản nhập chuyến được duyệt đã PASS local và Cloud Dev. Không chạy full E2E spec vì người dùng loại trừ tình huống bốc dọc đường trong ảnh.

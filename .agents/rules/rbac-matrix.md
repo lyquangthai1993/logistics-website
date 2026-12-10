@@ -10,9 +10,9 @@
 
 | Trường | Giá trị |
 |---|---|
-| **Phiên bản** | v1.10 |
-| **Cập nhật lần cuối** | 2026-11-15 |
-| **Cập nhật bởi** | Antigravity (Daily RBAC Audit Auto-Sync) |
+| **Phiên bản** | v1.11 |
+| **Cập nhật lần cuối** | 2026-12-09 |
+| **Cập nhật bởi** | Codex — SUPER_ADMIN interventions MVP |
 
 ---
 
@@ -41,6 +41,7 @@
 | **Vận hành TMS** | Xuất kho | `/dashboard/warehouse/outbound` | ✅ | ❌ | ❌ | ✅ |
 | **Vận hành TMS** | Đơn hàng kho | `/dashboard/warehouse/orders` | ✅ | ❌ | ❌ | ✅ |
 | **Quản trị hệ thống** | Báo cáo vận hành | `/dashboard/admin/reports` | ✅ | ❌ | ❌ | ❌ |
+| **Quản trị hệ thống** | Tra cứu & can thiệp | `/dashboard/admin/interventions` | ✅ | ❌ | ❌ | ❌ |
 | **Quản trị hệ thống** | Theo dõi TRIP theo ngày | `/dashboard/admin/reports/trips` | ✅ | ❌ | ❌ | ❌ |
 | **Quản trị hệ thống** | Quản trị Cronjob | `/dashboard/admin/cronjobs` | ✅ | ❌ | ❌ | ❌ |
 | **Quản trị hệ thống** | Chi Nhánh Kho (Hubs) | `/dashboard/admin/hubs` | ✅ | ❌ | ❌ | ❌ |
@@ -60,6 +61,7 @@
 | Route Prefix | SUPER_ADMIN | DISPATCHER | FLEET_MANAGER | WAREHOUSE_MANAGER |
 |---|:-----------:|:----------:|:-------------:|:-----------------:|
 | `/dashboard/admin` | ✅ | ❌ | ❌ | ❌ |
+| `/dashboard/admin/interventions` | ✅ | ❌ | ❌ | ❌ |
 | `/dashboard/users` | ✅ | ❌ | ❌ | ❌ |
 | `/dashboard/orders` | ✅ | ✅ | ✅ *(Read-Only)* | ✅ *(Read-Only)* |
 | `/dashboard/trips` | ✅ | ❌ | ✅ | ❌ |
@@ -148,6 +150,28 @@
 | `/v1/trips/:id` | PATCH | ✅ | ❌ | ✅ | ❌ |
 | `/v1/trips/:id/confirm` | PATCH | ✅ | ❌ | ✅ | ❌ |
 | `/v1/trips/:id` | DELETE | ✅ | ❌ | ✅ | ❌ |
+
+---
+
+### SUPER_ADMIN Interventions Controller
+> **File**: `backend/src/orders/super-admin-intervention.controller.ts`
+> Mọi route đều yêu cầu JWT và `SUPER_ADMIN`; mỗi lần ghi bắt buộc có lý do, dữ liệu trước/sau và audit chi tiết append-only trong cùng transaction.
+
+| Endpoint | Method | SUPER_ADMIN | Các role khác |
+|---|---|:---:|:---:|
+| `/v1/admin/interventions/search` | GET | ✅ | ❌ |
+| `/v1/admin/interventions/:type/:id` | GET | ✅ | ❌ |
+| `/v1/admin/interventions/:type/:id/audit` | GET | ✅ | ❌ |
+| `/v1/admin/interventions/:type/:id/preview` | POST | ✅ | ❌ |
+| `/v1/admin/interventions/orders/:id/fields` | PATCH | ✅ | ❌ |
+| `/v1/admin/interventions/orders/:id/status-transition` | POST | ✅ | ❌ |
+| `/v1/admin/interventions/orders/:id/status-force-set` | POST | ✅ | ❌ |
+| `/v1/admin/interventions/trips/:id/fields` | PATCH | ✅ | ❌ |
+| `/v1/admin/interventions/trips/:id/status-transition` | POST | ✅ | ❌ |
+| `/v1/admin/interventions/trips/:id/status-force-set` | POST | ✅ | ❌ |
+| `/v1/admin/interventions/inventory-transactions/:id` | PATCH | ✅ | ❌ |
+| `/v1/admin/interventions/inventory-transactions/:id` | DELETE (soft delete) | ✅ | ❌ |
+| `/v1/admin/interventions/inventory-transactions/:id/restore` | POST | ✅ | ❌ |
 
 ---
 
@@ -351,6 +375,12 @@ Khi không chắc → tham chiếu skill `tms-domain-lead` trước khi implemen
 ---
 
 ## Changelog
+
+### v1.11 — 2026-12-09
+**Feature: SUPER_ADMIN can thiệp dữ liệu đơn, chuyến và tồn kho (MVP)**:
+- Thêm menu và route guard riêng tại `/dashboard/admin/interventions`, chỉ dành cho `SUPER_ADMIN`.
+- Thêm nhóm API `/v1/admin/interventions` cho tra cứu, hồ sơ, xem trước, sửa dữ liệu, chuyển trạng thái, force-set và xử lý giao dịch tồn kho.
+- Mọi ghi dữ liệu được ghi cùng audit chi tiết append-only trong cùng TypeORM transaction; xóa giao dịch là xóa mềm và có khôi phục.
 
 ### v1.9 — 2026-11-01
 **Feature: Super Admin "Login As" (Đóng vai người dùng — Task #111)**:
