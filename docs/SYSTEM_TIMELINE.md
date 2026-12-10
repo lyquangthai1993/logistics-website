@@ -14,6 +14,7 @@
 
 | Mốc Thời Gian | Thư Mục Feedback | Tiêu Đề / Tính Năng Trọng Tâm | Tác Vụ | Trạng Thái | Bằng Chứng Nghiệm Thu |
 |---|---|---|---|---|---|
+| 10/12/2026 | `feedbacks/feedback_12_10_task_172_sd2921_partial_inbound` | Task 172 — SD2921 partial warehouse receipt | 14/14 | ✅ DONE (100%) | [RESOLUTION.md](../feedbacks/feedback_12_10_task_172_sd2921_partial_inbound/RESOLUTION.md) |
 | 09/12/2026 | `feedbacks/feedback_12_09_task_171_superadmin_order_api` | SUPER_ADMIN intervention MVP: tra cứu và can thiệp đơn, chuyến, giao dịch tồn kho | Local Playwright 4/4 qua UI :4000 + fixture API :4012; auditor 50/50; backend :4001 health 200 nhưng chưa có synthetic fixture | 🟡 Local verified; chưa Cloud | [RESOLUTION.md](../feedbacks/feedback_12_09_task_171_superadmin_order_api/RESOLUTION.md) |
 | 08/12/2026 | `feedbacks/feedback_12_08_task_169_roadside_modal_ux` | Inter-Hub intake UI and Dev verification; roadside-add screenshot case excluded | Local + Cloud Dev: 2 approved E2E scenarios pass; PR #198 build failure fixed by #199 | ✅ Dev verified | [RESOLUTION.md](../feedbacks/feedback_12_08_task_169_roadside_modal_ux/RESOLUTION.md) |
 | 08/12/2026 | `feedbacks/feedback_12_08_interhub_inbound_hy` | Inter-Hub inbound, roadside pickup, expected inbound, and multi-Hub “Mới hoàn toàn” intake | Merged to Dev; local and Cloud E2E verified | ✅ Dev verified | [RESOLUTION.md](../feedbacks/feedback_12_08_interhub_inbound_hy/RESOLUTION.md) |
@@ -108,6 +109,13 @@
 ---
 
 ## 🕒 BIÊN NIÊN SỬ CHI TIẾT THEO DÒNG THỜI GIAN (REVERSE CHRONOLOGICAL)
+
+### 🚀 [FEEDBACK_12_10_TASK_172_SD2921_PARTIAL_INBOUND] — Task 172 — SD2921 partial warehouse receipt (10/12/2026)
+- **Trạng thái**: ✅ Hoàn thành 100% (14/14 việc)
+- **Năng lực & Tính năng mới**: Cho phép nhận bổ sung phần số lượng còn lại của một đơn/chuyến theo sổ giao dịch đang hoạt động; backend tính lại số còn và chặn nhập vượt mức.
+- **Bằng chứng nghiệm thu**: Dev read-only Playwright xác nhận nút nhập SD2921 bật. Production Playwright đã nhập đúng 3 kiện của NTC2612-0143, sau đó manifest báo 46/46, receipt data báo tổng 46, activity log ghi `INBOUND_CONFIRMED` quantity 3. Invoice `PNK-HCM-2612-314`. Không lưu ảnh nghiệm thu trong thư mục task.
+- **Phát hành**: Dev backend `e8b25a9f`, frontend `ad9010c8`; Production backend `0c3d2f41`, frontend `90294a56`; tất cả Railway deployments SUCCESS. Production PRs #129, #216, #157 đã merge.
+- **Tài liệu tham chiếu**: [`RESOLUTION.md`](../feedbacks/feedback_12_10_task_172_sd2921_partial_inbound/RESOLUTION.md) • [`TODO.md`](../feedbacks/feedback_12_10_task_172_sd2921_partial_inbound/TODO.md)
 
 ### ⏳ [FEEDBACK_12_09_TASK_171_SUPERADMIN_ORDER_API] — SUPER_ADMIN intervention MVP (09/12/2026)
 - **Trạng thái**: MVP được triển khai trong worktree riêng. Local Playwright chạy UI `4000` và backend fixture `4012` đạt 4/4; backend chuẩn `4001` health 200 nhưng không có fixture tổng hợp nên bộ spec chỉ đạt 2/4 khi trỏ API sang cổng này. Chưa xác minh Cloud, chưa phát hành.
