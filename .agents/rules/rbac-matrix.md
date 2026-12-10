@@ -41,6 +41,7 @@
 | **Vận hành TMS** | Xuất kho | `/dashboard/warehouse/outbound` | ✅ | ❌ | ❌ | ✅ |
 | **Vận hành TMS** | Đơn hàng kho | `/dashboard/warehouse/orders` | ✅ | ❌ | ❌ | ✅ |
 | **Quản trị hệ thống** | Báo cáo vận hành | `/dashboard/admin/reports` | ✅ | ❌ | ❌ | ❌ |
+| **Quản trị hệ thống** | Hàng đợi chỉnh sửa | `/dashboard/admin/edit-queue` | ❌ | ❌ | ❌ | ❌ |
 | **Quản trị hệ thống** | Tra cứu & can thiệp | `/dashboard/admin/interventions` | ✅ | ❌ | ❌ | ❌ |
 | **Quản trị hệ thống** | Theo dõi TRIP theo ngày | `/dashboard/admin/reports/trips` | ✅ | ❌ | ❌ | ❌ |
 | **Quản trị hệ thống** | Quản trị Cronjob | `/dashboard/admin/cronjobs` | ✅ | ❌ | ❌ | ❌ |
@@ -60,6 +61,7 @@
 
 | Route Prefix | SUPER_ADMIN | DISPATCHER | FLEET_MANAGER | WAREHOUSE_MANAGER |
 |---|:-----------:|:----------:|:-------------:|:-----------------:|
+| `/dashboard/admin/edit-queue` | ❌ | ❌ | ❌ | ❌ |
 | `/dashboard/admin` | ✅ | ❌ | ❌ | ❌ |
 | `/dashboard/admin/interventions` | ✅ | ❌ | ❌ | ❌ |
 | `/dashboard/users` | ✅ | ❌ | ❌ | ❌ |
