@@ -9,14 +9,20 @@
 
 | Trường | Giá trị |
 |---|---|
-| **Phiên bản** | v1.2.0 |
-| **Ngày audit** | 2026-12-03 |
+| **Phiên bản** | v1.3.0 |
+| **Ngày audit** | 2026-12-09 |
 | **Người thực hiện** | Antigravity Multi-Agent Teamwork System |
 | **Môi trường** | Development / Staging / Production (Railway Cloud Primary + Vercel/Render) |
 
 ---
 
 ## 🗂️ CHANGELOG PHIÊN BẢN
+
+### v1.3.0 — 2026-12-09 (SUPER_ADMIN intervention MVP — localhost)
+- ✅ Bổ sung route `/dashboard/admin/interventions` cho SUPER_ADMIN để tra cứu đơn hàng, dòng chuyến và giao dịch tồn kho, xem dữ liệu liên quan và audit trước/sau.
+- ✅ Bổ sung API quản trị riêng cho xem trước, cập nhật đơn/chuyến/giao dịch, chuyển trạng thái theo luồng, force-set trạng thái, xóa mềm và khôi phục giao dịch.
+- ✅ Thêm audit append-only trong transaction; activity log của luồng can thiệp đơn chỉ nhận nội dung tóm tắt. Migration đã chạy trên PostgreSQL devcopy cục bộ; chưa chạy trên Dev/Production.
+- ℹ️ Frontend/backend build thành công; API localhost health 200. Chưa chạy E2E, chưa xác minh Cloud và chưa phát hành.
 
 ### v1.2.0 — 2026-12-03 (Hub Transit ETA Configuration)
 - ✅ Super Admin quản lý thời gian vận chuyển theo cặp Hub có hướng qua `/dashboard/admin/hub-transit-routes` và API `GET/POST/PATCH /api/v1/hub-transit-routes`.
@@ -271,6 +277,7 @@
 | `hubs` | `hub` | 7 endpoints (Tạo mới, danh sách, chi tiết, cập nhật, bật/tắt hoạt động, xóa mềm) | `SUPER_ADMIN` (Write), All (Read) |
 | `hub-transit-routes` | `hub_transit_route_config`, ETA snapshot on `trip_stop` | `GET/POST /api/v1/hub-transit-routes`, `PATCH /:id`; snapshots ETA on confirmed outbound | `SUPER_ADMIN` (Manage), Hub-scoped receiving users (ETA Read) |
 | `orders` | `order` | 7 endpoints (Tạo mới, danh sách, chi tiết, cập nhật, gửi Fleet, báo hết xe, xóa) | `SUPER_ADMIN`, `DISPATCHER`, `FLEET_MANAGER` |
+| `admin-interventions` (trong `orders`) | `super_admin_intervention_audit` | Tra cứu/chi tiết/preview; cập nhật đơn, dòng chuyến, giao dịch; chuyển/force trạng thái; xóa mềm/khôi phục | `SUPER_ADMIN` |
 | `trips` | `trip` | 6 endpoints (Gán xe, chia chuyến split, danh sách, chi tiết, cập nhật, xác nhận, xóa) | `SUPER_ADMIN`, `FLEET_MANAGER`, `DISPATCHER` |
 | `auth` | `session` | 10 endpoints (login, register, confirm, forgot/reset, me, refresh, logout) | All |
 | `auth-google/facebook/apple` | — | 3 endpoints social login | Public |
@@ -301,6 +308,7 @@
 | 9 | `1786938600000-AddTotalQuantityToOrder` | Thêm cột `totalQuantity` vào bảng `order` |
 | 10 | `1786938700000-CreateHubTableAndRelateVehicle` | Tạo bảng `hub` và thêm khóa ngoại `hubId` vào bảng `vehicle` |
 | 11 | `1789200000000-AddHubTransitRouteEta` | Tạo cấu hình ngày vận chuyển theo cặp Hub và cột ETA trên `trip_stop`; đã áp dụng tại local PostgreSQL, chưa chạy trên Dev/Production |
+| 12 | `1796824017780-CreateSuperAdminInterventionAudit` | Bảng audit append-only cho can thiệp SUPER_ADMIN; đã áp dụng trên PostgreSQL devcopy cục bộ, chưa chạy trên Dev/Production |
 
 ### 🔑 Enums đang dùng
 
@@ -334,6 +342,7 @@ WarehouseNotificationType:  'INBOUND_SHIPMENT' | 'OUTBOUND_SHIPMENT' | 'INVENTOR
 | `/dashboard/trips` | Phân Công Xe & Chia Chuyến Vận Tải | `SUPER_ADMIN`, `DISPATCHER`, `FLEET_MANAGER` |
 | `/dashboard/warehouse` | Inbound Hub & Kho Tiếp Nhận | `SUPER_ADMIN`, `WAREHOUSE_MANAGER` |
 | `/dashboard/admin/hub-transit-routes` | Super Admin cấu hình số ngày vận chuyển giữa các Hub; ngày dự kiến hiển thị trên danh sách nhập kho của Hub nhận | `SUPER_ADMIN` |
+| `/dashboard/admin/interventions` | Tra cứu và can thiệp từng đơn hàng, dòng chuyến hoặc giao dịch tồn kho; preview, lý do bắt buộc, audit trước/sau | `SUPER_ADMIN` |
 | `/dashboard/fleet` | Quản lý Xe & Tài xế (CRUD) | `SUPER_ADMIN`, `FLEET_MANAGER` |
 | `/dashboard/product` | Danh sách hàng hoá (TanStack Table) | All |
 | `/dashboard/product/[id]` | Chi tiết/form hàng hoá | All |

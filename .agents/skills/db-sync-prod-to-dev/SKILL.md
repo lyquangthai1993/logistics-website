@@ -3,7 +3,7 @@ name: db-sync-prod-to-dev
 description: >-
   Specialized skill for zero-lock PostgreSQL database dumping and synchronization from Production to Dev on Railway Cloud.
   Guarantees zero write blocking on Production via REPEATABLE READ snapshot isolation, lock timeouts, statement timeouts,
-  foreign-key safe reverse-clean & forward-chunked restore, sequence realignment, and 22-table parity auditing.
+  foreign-key safe reverse-clean & forward-chunked restore, sequence realignment, and 23-table parity auditing.
   Triggers on: "dump db", "sync db", "đồng bộ database", "dump db production về dev", "không lock db", "db sync",
   "sao lưu dữ liệu prod", "db:sync:prod-to-dev", "dump prod".
 version: 1.0.0
@@ -41,7 +41,7 @@ Dumping a live production database while warehouse operators and drivers are act
      BEGIN TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY;
      ```
    - **PostgreSQL MVCC (Multi-Version Concurrency Control)** ensures that `SELECT` reads from a frozen transaction snapshot. Production transactions continuing to perform `INSERT`, `UPDATE`, and `DELETE` write new tuple versions without being blocked or delayed.
-   - All 22 relational tables share an exact identical point-in-time snapshot, preventing cross-table orphan records or transient foreign key drift.
+   - All 23 relational tables share an exact identical point-in-time snapshot, preventing cross-table orphan records or transient foreign key drift.
 
 2. **Anti-Lock Queue Cascading (`lock_timeout = 4000`)**:
    - In PostgreSQL, if an exclusive lock is requested (e.g., during migration or heavy index rebuild) and a long-running reader holds an `ACCESS SHARE` lock, subsequent write queries can get queued behind the exclusive lock request.
@@ -126,14 +126,15 @@ Before any target data is touched on Dev:
   13. `trip_stop`
   14. `order_inventory_transaction`
   15. `order_activity_log`
-  16. `daily_hub_operational_report`
-  17. `daily_regional_dispatch_report` (including per-day stored and draft metrics)
-  18. `province_reference`
-  19. `cron_job_config` (including the persisted `cronExpression` schedule column)
-  20. `cron_job_execution_log`
-  21. `notification`
-  22. `migrations`
-- Reads 20 PostgreSQL sequence states (`last_value`, `is_called`).
+  16. `super_admin_intervention_audit` (append-only, no foreign keys)
+  17. `daily_hub_operational_report`
+  18. `daily_regional_dispatch_report` (including per-day stored and draft metrics)
+  19. `province_reference`
+  20. `cron_job_config` (including the persisted `cronExpression` schedule column)
+  21. `cron_job_execution_log`
+  22. `notification`
+  23. `migrations`
+- Reads 21 PostgreSQL sequence states (`last_value`, `is_called`).
 - Commits and releases production connection immediately (`COMMIT`).
 
 ### Phase 4: Atomic Restoration & Cronjob Reconciliation on Dev
@@ -154,7 +155,7 @@ To prevent foreign key constraint violations, circular cascade deadlocks, and lo
 11. `COMMIT;` (Transaction rolls back completely if any table chunk fails).
 
 ### Phase 5: Verification & Parity Audit
-- Performs instant row count parity checks between Prod and Dev across all 22 tables (`PASS ✅` for synced tables, `KEEP 🛡️` for preserved Dev-only/Cronjob tables).
+- Performs instant row count parity checks between Prod and Dev across all 23 tables (`PASS ✅` for synced tables, `KEEP 🛡️` for preserved Dev-only/Cronjob tables).
 - Issues bounded HTTP health probe to Dev Backend API (`https://backend-tms-core-dev.up.railway.app/api/v1/health`).
 - Produces a tabular scorecard with `PASS ✅`, `KEEP 🛡️`, or `FAIL ❌`.
 
