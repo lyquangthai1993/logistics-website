@@ -14,6 +14,7 @@
 
 | Mốc Thời Gian | Thư Mục Feedback | Tiêu Đề / Tính Năng Trọng Tâm | Tác Vụ | Trạng Thái | Bằng Chứng Nghiệm Thu |
 |---|---|---|---|---|---|
+| 11/12/2026 | `feedbacks/feedback_12_10_task_177_warehouse_storage_fee` | Task 177 — Báo cáo phí lưu kho theo Hub | Dev release verified; overall QA incomplete | 🟡 Dev verified; acceptance matrix open | [RESOLUTION.md](../feedbacks/feedback_12_10_task_177_warehouse_storage_fee/RESOLUTION.md) |
 | 10/12/2026 | `feedbacks/feedback_12_10_task_172_sd2921_partial_inbound` | Task 172 — SD2921 partial warehouse receipt | 14/14 | ✅ DONE (100%) | [RESOLUTION.md](../feedbacks/feedback_12_10_task_172_sd2921_partial_inbound/RESOLUTION.md) |
 | 09/12/2026 | `feedbacks/feedback_12_09_task_171_superadmin_order_api` | SUPER_ADMIN intervention MVP: tra cứu và can thiệp đơn, chuyến, giao dịch tồn kho | Local Playwright 4/4 qua UI :4000 + fixture API :4012; auditor 50/50; backend :4001 health 200 nhưng chưa có synthetic fixture | 🟡 Local verified; chưa Cloud | [RESOLUTION.md](../feedbacks/feedback_12_09_task_171_superadmin_order_api/RESOLUTION.md) |
 | 08/12/2026 | `feedbacks/feedback_12_08_task_169_roadside_modal_ux` | Inter-Hub intake UI and Dev verification; roadside-add screenshot case excluded | Local + Cloud Dev: 2 approved E2E scenarios pass; PR #198 build failure fixed by #199 | ✅ Dev verified | [RESOLUTION.md](../feedbacks/feedback_12_08_task_169_roadside_modal_ux/RESOLUTION.md) |
@@ -109,6 +110,15 @@
 ---
 
 ## 🕒 BIÊN NIÊN SỬ CHI TIẾT THEO DÒNG THỜI GIAN (REVERSE CHRONOLOGICAL)
+
+### 🚀 [FEEDBACK_12_10_TASK_177_WAREHOUSE_STORAGE_FEE] — Task 177 — Báo cáo phí lưu kho theo Hub (11/12/2026)
+- **Trạng thái**: Dev release and scoped Cloud E2E verified; overall QA remains incomplete.
+- **Năng lực & Tính năng mới**: Cấu hình phí có phiên bản theo Hub, activation snapshot tồn mở đầu, báo cáo FIFO và Excel export có bảo vệ công thức; RBAC theo Hub.
+- **Phát hành Dev**: Backend `d2c2abe9`, frontend `1840b583`; Railway deployments SUCCESS và active IDs trùng latest. Root PR #161 merged với gitlinks tương ứng.
+- **Bằng chứng**: Backend build + calculator 15/15; frontend typecheck/build; local E2E 1/1; Cloud Dev E2E 1/1; E2E auditor 50/50 không Auto-FAIL. Cloud E2E xác nhận 1.000,5 kg, miễn phí ngày đầu, Hub scope 403, Excel numeric 0, và cleanup nghiệp vụ thành công.
+- **Giới hạn**: Nhiều case trong acceptance matrix chưa được chạy; không tuyên bố toàn bộ feature PASS/VERIFIED/CLOSED. Không triển khai Production.
+- **Minh chứng hình ảnh**: [`screenshot_storage_fee_report_nonempty.png`](../feedbacks/feedback_12_10_task_177_warehouse_storage_fee/screenshot_storage_fee_report_nonempty.png)
+- **Tài liệu tham chiếu**: [`RESOLUTION.md`](../feedbacks/feedback_12_10_task_177_warehouse_storage_fee/RESOLUTION.md) • [`TODO.md`](../feedbacks/feedback_12_10_task_177_warehouse_storage_fee/TODO.md)
 
 ### 🚀 [FEEDBACK_12_10_TASK_172_SD2921_PARTIAL_INBOUND] — Task 172 — SD2921 partial warehouse receipt (10/12/2026)
 - **Trạng thái**: ✅ Hoàn thành 100% (14/14 việc)
