@@ -135,6 +135,8 @@ Before any target data is touched on Dev:
   22. `notification`
   23. `migrations`
 - Reads 21 PostgreSQL sequence states (`last_value`, `is_called`).
+- The current `ALL_TABLES` also includes the storage-fee config, activation, opening lots, daily rollups, and dirty markers. The two rollup tables have no serial sequences.
+- A restore disables triggers, so the sync marks each activated Hub dirty from its activation date before commit. The next report or job rebuilds its rollups from the restored ledger.
 - Commits and releases production connection immediately (`COMMIT`).
 
 ### Phase 4: Atomic Restoration & Cronjob Reconciliation on Dev
