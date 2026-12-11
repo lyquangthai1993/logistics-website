@@ -1,6 +1,6 @@
 # Task 177 — Báo cáo phí lưu kho theo Hub
 
-**Lifecycle:** `RELEASE_DEV_IN_PROGRESS`
+**Lifecycle:** `DEV_RELEASE_VERIFIED_QA_INCOMPLETE`
 **Owner:** Product/Request owner — người dùng
 **Analyst/Architect:** Codex
 **Coder:** Được duyệt; triển khai trong worktrees riêng, không áp dụng schema trên cloud
@@ -105,23 +105,23 @@ QA gates sau khi code: `npm run dev:ensure`, xác nhận port 4000/4001; build/t
 - **Unit:** `storage-fee-calculator.spec.ts` PASS 15/15, gồm regression cho sibling opening lots sau consolidation và điều chỉnh chỉ số kiện không đổi kg. Còn thiếu phần lớn test matrix acceptance.
 - **Lint:** Backend ESLint trên calculator và spec PASS. Frontend Oxlint trên file thay đổi có 0 lỗi, một số cảnh báo `any` hiện hữu. Full `npm run lint` không chạy hết trong sibling worktree vì npm script tham chiếu thiếu `../scripts/lint-tailwind-rules.mjs`; scanner chạy trực tiếp và chỉ báo 7 gợi ý trên các màn hình cũ không thuộc Task 177.
 - **E2E local:** Main flow PASS sau khi sửa Hub scope hydration. Nguyên nhân: login response có `user.hub.id` nhưng không có `user.hubId`; trang chỉ đọc top-level field nên không gọi API report, nút Excel bị khóa, và `waitForResponse` chờ tới test timeout làm che lỗi thật bằng timeout trong cleanup. Trang hiện dùng cả hai dạng Hub ID và giới hạn chờ report 20 giây. Sau các cập nhật mới nhất ngày 2026-12-11, E2E đạt `1 passed`; assert API row `1.000,5 kg`, 1 ngày lưu, 0 ngày tính phí, `0 VND`, tổng `0 VND`, status đối soát OK; UI hiển thị dòng; Hub khác trả 403; Excel có đủ sheet, giá trị phí là numeric 0 và không có formula. Cleanup thành công qua API. Sáu đơn, user và Hub synthetic active còn từ các lần chạy thất bại cũ cũng đã được rollback/soft-delete qua API; truy vấn read-only xác nhận còn 0 dữ liệu synthetic active.
-- **QA độc lập:** FAIL/INCOMPLETE cho nghiệm thu toàn bộ. Calculator unit tests đạt 13/13 (FEE-001..010, CFG-003/004, RPT-007); TypeScript frontend `npx tsc --noEmit --incremental false` đạt. `node scripts/e2e-auditor.mjs <Task 177 spec>` đạt 50/50, chỉ kiểm tra chất lượng code test. E2E chứng minh một ca miễn phí ngày đầu và report/export/Hub scope; chưa bao phủ FEE-011/012, CFG-001/002/005/006/007, LEGACY-001..005, API/RPT/UI/SEC/PERF phần lớn.
+- **QA độc lập:** FAIL/INCOMPLETE cho nghiệm thu toàn bộ. Calculator suite hiện đạt 15/15 tests; TypeScript frontend đạt. `node scripts/e2e-auditor.mjs <Task 177 spec>` đạt 50/50, chỉ kiểm tra chất lượng code test. Local/Cloud E2E chứng minh một ca miễn phí ngày đầu và report/export/Hub scope; chưa bao phủ FEE-011/012, CFG-001/002/005/006/007, LEGACY-001..005, API/RPT/UI/SEC/PERF phần lớn.
 - **Timestamp audit (2026-12-11):** Đã xác minh các đường ghi ledger nghiệp vụ trong `warehouse.service.ts` và `orders.service.ts` tạo giao dịch mới, không truyền `createdAt`; entity kế thừa `@CreateDateColumn(type: 'timestamp', default: CURRENT_TIMESTAMP)` và `main.ts` ép runtime TZ UTC, report diễn giải timestamp theo UTC rồi chuyển ngày `Asia/Ho_Chi_Minh`. Backfill dùng `orders.createdAt/updatedAt` nằm trong migration cũ tạo ledger; Task 177 activation chốt watermark theo transaction ID và tồn mở đầu nên ledger legacy trước activation không bị tính lại theo tuổi lịch sử. Migration Task 177 đang bổ sung trigger bảo vệ bất biến các sự kiện dưới watermark; transaction lịch sử không được sửa/xóa sau activation, thay đổi mới phải là adjustment transaction. Rủi ro còn lại: chưa có business-date column hoặc kiểm thử timezone trực tiếp trên Railway Dev.
-- **Cross-review/Dev:** Frontend PR #224 đã merge (`1840b583`); backend PR #130 đã merge (`d2c2abe9`). Codex review trên backend commit `e4617da4` hoàn tất, không finding chưa xử lý. Sửa cuối khóa Hub theo protocol order-first để ngăn deadlock inbound/activation; activation dùng READ COMMITTED, insert order tuần tự hóa qua Hub trigger, và ledger dưới watermark được bảo vệ. Local backend build + 15 calculator tests, frontend typecheck/build + Task E2E 1/1 đều đạt. GitHub combined statuses rỗng; CI check nào chưa được chứng minh xanh. Dev deploy/cutover và Cloud E2E còn chờ.
-- **Release-to-Dev (2026-12-11):** Task E2E chạy trên dịch vụ của worktree tại cổng 4100/4101 vì `dev:ensure` của root checkout cô lập trỏ tới placeholder submodule chưa khởi tạo. E2E PASS 1/1 sau các sửa lỗi. Backend/frontend đã merge vào `dev`; migration additive chưa được xác nhận chạy trên Railway. Tiếp tục chờ xác nhận deploy/cutover rồi mới chạy Cloud E2E.
+- **Cross-review/Dev:** Frontend PR #224 đã merge (`1840b583`); backend PR #130 đã merge (`d2c2abe9`). Codex review trên backend commit `e4617da4` hoàn tất, không finding chưa xử lý. Sửa cuối khóa Hub theo protocol order-first để ngăn deadlock inbound/activation; activation dùng READ COMMITTED, insert order tuần tự hóa qua Hub trigger, và ledger dưới watermark được bảo vệ. Local backend build + 15 calculator tests, frontend typecheck/build + Task E2E 1/1 đều đạt.
+- **Release-to-Dev (2026-12-11):** PR root #161 cũng đã merge (`3b538d6e`). Railway Dev backend deployment `9baadc63` và frontend deployment `0bdc1b33` đều `SUCCESS`, SHA khớp lần lượt `d2c2abe9` và `1840b583`, active ID trùng latest. Backend health HTTP 200; frontend chưa đăng nhập chuyển hướng HTTP 307. Playwright Cloud Dev Task 177 PASS 1/1; test xác nhận báo cáo, 403 khi ép Hub khác, Excel, và cleanup qua API nghiệp vụ. E2E auditor đạt 50/50, không Auto-FAIL.
 
 ## Role handoffs / lifecycle
 
 - Product/Request owner: yêu cầu, acceptance intent, migration additive và local activation đã được duyệt.
 - Analyst/Architect: đã truy vết nguồn ledger, cảnh báo timestamp/backfill, so sánh hai kiến trúc và chọn dựng FIFO từ ledger chuẩn; lifecycle `CODING`.
-- Coder: được nhận bàn giao; migration additive được phép tạo/chạy chỉ trên DB local kiểm thử.
-- QA/QC: đã nhận bàn giao độc lập; verdict FAIL/INCOMPLETE với bằng chứng nêu trên. Coder phải sửa nguyên nhân, thêm coverage, rồi mới bàn giao lại.
-- Reviewer: code review backend/frontend kết thúc; backend review cuối không có finding chưa xử lý. Cloud Dev verification chưa hoàn tất.
-- Release/Ops: được ủy quyền đưa Task 177 lên Dev; không có hành động Production.
+- Coder: triển khai migration additive; kiểm thử local và xác nhận migration chạy qua deploy Railway Dev.
+- QA/QC: các finding P1/P2 của review đã được sửa; verdict tổng thể vẫn FAIL/INCOMPLETE do còn thiếu coverage acceptance và cần bàn giao QA lại cho toàn bộ ma trận.
+- Reviewer: code review backend/frontend kết thúc; backend review cuối không có finding chưa xử lý. Đánh giá QA độc lập vẫn FAIL/INCOMPLETE cho toàn bộ acceptance matrix.
+- Release/Ops: Dev deploy/cutover và scoped Cloud E2E đã xác nhận ngày 2026-12-11; không có hành động Production.
 
 ## Chưa chạy / chưa làm
 
 - Migration additive đã tạo và chạy trên DB local task riêng theo phê duyệt; không chạm DB Cloud/Production. Tạo 3 bảng additive và cấu hình khởi điểm cho 21 Hub hiện có. Rollback migration cố ý bị chặn destructive; rollback ứng dụng cần dừng tính năng và giữ bảng/dữ liệu để khôi phục an toàn.
 - Có ảnh chụp E2E local không rỗng tại `screenshot_storage_fee_report_nonempty.png`; không có ảnh Telegram cho task này.
-- Backend PR #130 và frontend PR #224 đã merge. Root PR #161 vẫn cần pointer update và cập nhật trạng thái; deploy/cutover Cloud Dev chưa xác nhận.
-- Có bằng chứng E2E main flow và calculator unit tests, nhưng chưa đủ cho toàn bộ acceptance matrix; còn thiếu coverage nêu trên. Chưa đánh dấu toàn feature PASS/VERIFIED/CLOSED.
+- Chưa hoàn tất các acceptance case còn thiếu FEE/CFG/LEGACY/API/RPT/UI/SEC/PERF; main-flow E2E không thay thế bộ kiểm thử toàn diện.
+- Chỉ xác nhận Dev deployment và scoped main-flow E2E đã đạt. Không đánh dấu toàn bộ tính năng/acceptance matrix PASS, VERIFIED hoặc CLOSED cho tới khi các case còn thiếu được thực thi và QA độc lập chấp thuận.
