@@ -1,8 +1,11 @@
 # Task 177 — Dev release and verification record
 
-**Recorded:** 2026-12-11 (Asia/Saigon)  
-**Dev release:** verified  
-**Overall QA:** incomplete; the full acceptance matrix is not signed off.  
+**Recorded:** 2026-12-11 (Asia/Saigon)
+
+**Dev release:** verified
+
+**Overall QA:** incomplete; the full acceptance matrix is not signed off.
+
 **Production:** not changed.
 
 ## Delivered to Dev
