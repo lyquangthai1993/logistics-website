@@ -10,9 +10,9 @@
 
 | Trường | Giá trị |
 |---|---|
-| **Phiên bản** | v1.11 |
-| **Cập nhật lần cuối** | 2026-12-09 |
-| **Cập nhật bởi** | Codex — SUPER_ADMIN interventions MVP |
+| **Phiên bản** | v1.12 |
+| **Cập nhật lần cuối** | 2026-12-10 |
+| **Cập nhật bởi** | Codex — Báo cáo phí lưu kho |
 
 ---
 
@@ -40,16 +40,18 @@
 | **Vận hành TMS** | Nhập kho | `/dashboard/warehouse/inbound` | ✅ | ❌ | ❌ | ✅ |
 | **Vận hành TMS** | Xuất kho | `/dashboard/warehouse/outbound` | ✅ | ❌ | ❌ | ✅ |
 | **Vận hành TMS** | Đơn hàng kho | `/dashboard/warehouse/orders` | ✅ | ❌ | ❌ | ✅ |
+| **Vận hành TMS** | Phí lưu kho | `/dashboard/warehouse/storage-fees` | ✅ | ❌ | ❌ | ✅ |
 | **Quản trị hệ thống** | Báo cáo vận hành | `/dashboard/admin/reports` | ✅ | ❌ | ❌ | ❌ |
 | **Quản trị hệ thống** | Hàng đợi chỉnh sửa | `/dashboard/admin/edit-queue` | ❌ | ❌ | ❌ | ❌ |
 | **Quản trị hệ thống** | Tra cứu & can thiệp | `/dashboard/admin/interventions` | ✅ | ❌ | ❌ | ❌ |
 | **Quản trị hệ thống** | Theo dõi TRIP theo ngày | `/dashboard/admin/reports/trips` | ✅ | ❌ | ❌ | ❌ |
 | **Quản trị hệ thống** | Quản trị Cronjob | `/dashboard/admin/cronjobs` | ✅ | ❌ | ❌ | ❌ |
 | **Quản trị hệ thống** | Chi Nhánh Kho (Hubs) | `/dashboard/admin/hubs` | ✅ | ❌ | ❌ | ❌ |
+| **Quản trị hệ thống** | Cấu hình phí lưu kho | `/dashboard/admin/storage-fees` | ✅ | ❌ | ❌ | ❌ |
 | **Quản trị hệ thống** | Thời gian vận chuyển giữa các Hub | `/dashboard/admin/hub-transit-routes` | ✅ | ❌ | ❌ | ❌ |
 | **Quản trị hệ thống** | Người dùng | `/dashboard/users` | ✅ | ❌ | ❌ | ❌ |
 
-> `WAREHOUSE_MANAGER` chỉ thấy đúng 3 trang kho (hard filter trong `frontend/src/hooks/use-nav.ts`).
+> `WAREHOUSE_MANAGER` chỉ thấy các trang kho được duyệt (hard filter trong `frontend/src/hooks/use-nav.ts`), gồm báo cáo phí lưu kho trong phạm vi Hub được gán.
 > Nhóm demo "Không gian làm việc" (Kanban, Chat, AI Chat) và "Elements" đã bị gỡ khỏi sidebar (04/10); route mẫu vẫn còn trong source để tham khảo.
 
 ---
@@ -64,6 +66,7 @@
 | `/dashboard/admin/edit-queue` | ❌ | ❌ | ❌ | ❌ |
 | `/dashboard/admin` | ✅ | ❌ | ❌ | ❌ |
 | `/dashboard/admin/interventions` | ✅ | ❌ | ❌ | ❌ |
+| `/dashboard/admin/storage-fees` | ✅ | ❌ | ❌ | ❌ |
 | `/dashboard/users` | ✅ | ❌ | ❌ | ❌ |
 | `/dashboard/orders` | ✅ | ✅ | ✅ *(Read-Only)* | ✅ *(Read-Only)* |
 | `/dashboard/trips` | ✅ | ❌ | ✅ | ❌ |
@@ -126,6 +129,18 @@
 | `/v1/warehouse/inbound/drafts/:tripCode` | DELETE | ✅ | ❌ | ❌ | ✅ *(Hủy nháp nhập — chỉ nháp của kho được gán)* |
 | `/v1/warehouse/inbound/receipt-data` | GET | ✅ | ❌ | ❌ | ✅ *(Lấy dữ liệu in ấn phiếu nhập kho A4)* |
 | `/v1/warehouse/trips/:tripCode/rollback` | POST | ✅ *(Hoàn tác trạng thái chuyến xe & hoàn tồn kho - Task #81)* | ❌ | ❌ | ❌ |
+
+### Warehouse Storage Fees Controller
+> **File**: `backend/src/orders/warehouse-storage-fees/warehouse-storage-fees.controller.ts`
+> Thủ kho chỉ đọc dữ liệu Hub được gán; Super Admin chọn Hub và quản lý cấu hình/bật theo dõi.
+
+| Endpoint | Method | SUPER_ADMIN | DISPATCHER | FLEET_MANAGER | WAREHOUSE_MANAGER |
+|---|---|:-----------:|:----------:|:-------------:|:-----------------:|
+| `/v1/warehouse/storage-fees/report` | GET | ✅ *(Hub bắt buộc)* | ❌ | ❌ | ✅ *(Hub được gán)* |
+| `/v1/warehouse/storage-fees/export` | GET | ✅ *(Hub bắt buộc)* | ❌ | ❌ | ✅ *(Hub được gán)* |
+| `/v1/warehouse/storage-fees/config` | GET | ✅ | ❌ | ❌ | ❌ |
+| `/v1/warehouse/storage-fees/config/:hubId` | POST | ✅ | ❌ | ❌ | ❌ |
+| `/v1/warehouse/storage-fees/hubs/:hubId/activate` | POST | ✅ | ❌ | ❌ | ❌ |
 
 ### Hub Transit Route Configuration Controller
 > **File**: `backend/src/hub-transit-routes/hub-transit-routes.controller.ts`

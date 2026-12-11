@@ -162,7 +162,7 @@ const DEV_HEALTH_URL =
   process.env.DEV_HEALTH_URL ||
   "https://backend-tms-core-dev.up.railway.app/api/v1/health";
 
-// Toàn bộ 23 bảng theo thứ tự quan hệ khóa ngoại (Forward Order)
+// Toàn bộ 26 bảng theo thứ tự quan hệ khóa ngoại (Forward Order)
 const ALL_TABLES = [
   "role",
   "status",
@@ -179,6 +179,9 @@ const ALL_TABLES = [
   "trip",
   "trip_stop",
   "order_inventory_transaction",
+  "warehouse_storage_fee_config_version",
+  "warehouse_storage_fee_activation",
+  "warehouse_storage_fee_opening_lot",
   "order_activity_log",
   "super_admin_intervention_audit",
   "daily_hub_operational_report",
@@ -192,7 +195,7 @@ const ALL_TABLES = [
   "migrations",
 ];
 
-// Danh mục 21 sequences PostgreSQL cần đồng bộ. Backend migration
+// Danh mục 24 sequences PostgreSQL cần đồng bộ. Backend migration
 // RepairSerialSequences1789180000000 also realigns serial sequences from
 // table MAX(id) after any restore, preventing duplicate primary keys.
 const SEQUENCE_NAMES = [
@@ -208,6 +211,9 @@ const SEQUENCE_NAMES = [
   "hub_transit_route_config_id_seq",
   "order_code_counter_id_seq",
   "order_inventory_transaction_id_seq",
+  "warehouse_storage_fee_config_version_id_seq",
+  "warehouse_storage_fee_activation_id_seq",
+  "warehouse_storage_fee_opening_lot_id_seq",
   "order_activity_log_id_seq",
   "super_admin_intervention_audit_id_seq",
   "daily_hub_operational_report_id_seq",
