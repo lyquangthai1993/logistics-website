@@ -3,7 +3,7 @@ name: db-sync-prod-to-dev
 description: >-
   Specialized skill for zero-lock PostgreSQL database dumping and synchronization from Production to Dev on Railway Cloud.
   Guarantees zero write blocking on Production via REPEATABLE READ snapshot isolation, lock timeouts, statement timeouts,
-  foreign-key safe reverse-clean & forward-chunked restore, sequence realignment, and 23-table parity auditing.
+  foreign-key safe reverse-clean & forward-chunked restore, sequence realignment, and 26-table parity auditing.
   Triggers on: "dump db", "sync db", "đồng bộ database", "dump db production về dev", "không lock db", "db sync",
   "sao lưu dữ liệu prod", "db:sync:prod-to-dev", "dump prod".
 version: 1.0.0
@@ -155,7 +155,7 @@ To prevent foreign key constraint violations, circular cascade deadlocks, and lo
 11. `COMMIT;` (Transaction rolls back completely if any table chunk fails).
 
 ### Phase 5: Verification & Parity Audit
-- Performs instant row count parity checks between Prod and Dev across all 23 tables (`PASS ✅` for synced tables, `KEEP 🛡️` for preserved Dev-only/Cronjob tables).
+- Performs instant row count parity checks between Prod and Dev across all 26 tables (`PASS ✅` for synced tables, `KEEP 🛡️` for preserved Dev-only/Cronjob tables).
 - Issues bounded HTTP health probe to Dev Backend API (`https://backend-tms-core-dev.up.railway.app/api/v1/health`).
 - Produces a tabular scorecard with `PASS ✅`, `KEEP 🛡️`, or `FAIL ❌`.
 
