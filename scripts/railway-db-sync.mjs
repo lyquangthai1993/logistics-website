@@ -182,6 +182,8 @@ const ALL_TABLES = [
   "warehouse_storage_fee_config_version",
   "warehouse_storage_fee_activation",
   "warehouse_storage_fee_opening_lot",
+  "warehouse_storage_fee_daily_rollup",
+  "warehouse_storage_fee_rollup_dirty",
   "order_activity_log",
   "super_admin_intervention_audit",
   "daily_hub_operational_report",
@@ -770,6 +772,16 @@ async function main() {
     console.log("-".repeat(60));
 
     await devClient.query("SET session_replication_role = 'origin';");
+    // Bulk restore disables ledger triggers. Mark every activated Hub dirty so
+    // preserved or restored rollups are rebuilt against the restored ledger.
+    if (await relationExists(devClient, "warehouse_storage_fee_rollup_dirty")) {
+      await devClient.query(`
+        INSERT INTO "warehouse_storage_fee_rollup_dirty" ("hubId", "dirtyFrom")
+        SELECT "hubId", "activationDate" FROM "warehouse_storage_fee_activation"
+        ON CONFLICT ("hubId") DO UPDATE SET "dirtyFrom" = LEAST(
+          "warehouse_storage_fee_rollup_dirty"."dirtyFrom", EXCLUDED."dirtyFrom")
+      `);
+    }
     await devClient.query("COMMIT");
     console.log("  ✅ Giao dịch nạp dữ liệu vào Dev DB đã COMMIT thành công!");
 
