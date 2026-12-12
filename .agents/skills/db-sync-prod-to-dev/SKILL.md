@@ -235,6 +235,7 @@ This generates the full snapshot in `backups/` and exits without establishing an
    - The restore engine dynamically inspects `pg_indexes` to drop and recreate all non-primary secondary indexes (B-Tree deduplication & GIN) during restore. No manual index list updates are required.
 
 4. **Audit & Verification**:
+   - `warehouse_storage_fee_config_version` remains at its existing topological position. Migration `1797000000002` adds `fromDate` and nullable `toDate`; the sync engine introspects and transfers all columns, so these interval fields are included without adding a table or sequence.
    - `daily_regional_dispatch_report` stays at its existing topological position and has no new sequence; its new draft metric columns are included automatically because the sync engine reads and restores all columns (`SELECT *`).
    - Update table count and list in this skill (`.agents/skills/db-sync-prod-to-dev/SKILL.md`).
    - Run verification sync:
