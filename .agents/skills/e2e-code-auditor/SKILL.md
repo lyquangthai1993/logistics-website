@@ -48,6 +48,28 @@ flowchart LR
 4. **Is visual evidence captured** (`saveEvidenceScreenshot`) for human verification?
 5. **Does it adhere to the Anti-Hang Network Protocol** (`curl.exe -m 15`, `AbortSignal.timeout(15000)`)?
 6. **Does it support 2-Tier Quality Gate (Test Local First)?** Must respect `process.env.PLAYWRIGHT_BASE_URL` (default `http://localhost:4000`) and `process.env.API_URL` (default `http://localhost:4001/api/v1`), allowing instant local test execution before pushing to Railway Cloud.
+7. **Is the test scope justified by actual impact?** The auditor maps changed files to routes, API contracts, roles, shared helpers, and UI surfaces, then checks whether an existing test's asserted behavior could change. It rejects both missing coverage for a concrete impact and blanket reruns of unrelated suites.
+8. **Is a new spec traceable to its branch?** A newly authored spec should use the normalized feature/fix branch name; established specs need not be renamed.
+
+### Change-Impact Review Before Scoring
+
+For each audit, capture the feature branch, changed files, affected runtime contracts,
+and selected specs. Review nearby/older specs only to determine whether they assert a
+contract changed by this task. Include an existing spec when changed behavior could
+break its route, API payload, permissions, shared helper, or user-visible assertion;
+otherwise document the concrete reason it is excluded. Do not require a full-suite
+rerun simply because tests exist in the same module. A spec can be excluded when no
+assertion or setup dependency intersects the changed contract. If the task changes
+only skills, documentation, or test orchestration and has no runtime contract impact,
+record “no runtime E2E applicable” and audit the edited instructions/static tooling
+instead of inventing an application test.
+
+When a new spec exists, compare its basename to the active feature/fix branch after
+removing the branch type prefix and replacing path separators with hyphens (for
+example, `fix/task-177-storage-fee-date-boundary` maps to
+`task-177-storage-fee-date-boundary.spec.ts`). Treat mismatch as a recommendation
+unless naming makes the test ambiguous or duplicates another spec. Never demand
+renaming established specs solely to satisfy the convention.
 
 ---
 
@@ -56,13 +78,13 @@ flowchart LR
 The `e2e-code-auditor` is triggered **TWICE** during the task lifecycle by `/todo-agent`:
 
 #### 1. Round 1 Audit Gate (Pre-PR Local Verification):
-- **Trigger**: Called right after `/e2e-test-runner` completes 100% pass on Localhost (`http://localhost:4000` & `4001`).
-- **Action**: Runs AST & static analysis (`node scripts/e2e-auditor.mjs frontend/e2e/<spec>.spec.ts`).
+- **Trigger**: Called after the impact-selected local gate passes. If impact analysis finds no runtime E2E applicable, audit the changed test/tooling instructions and record why no Playwright spec ran.
+- **Action**: Runs AST & static analysis for each selected/new spec (`node scripts/e2e-auditor.mjs frontend/e2e/<branch-named-spec>.spec.ts`) and reviews the impact map, including why old neighboring specs were included or excluded.
 - **Verdict**: Score $\ge$ 40/50 with 0 Auto-FAILs is required to create PR and auto-merge to `dev`.
 - **Enforcement**: If score < 40 or shallow test detected, block PR creation and instruct `/todo-agent` to remediate test code.
 
 #### 2. Round 2 Audit Gate (Post-Merge Cloud Dev Evidence Certification):
-- **Trigger**: Called after PR is merged into `dev`, Railway Cloud deployment completes (HTTP 200), and `/e2e-test-runner` finishes testing against `https://frontend-tms-core-dev.up.railway.app`.
+- **Trigger**: Called after PR is merged into `dev`, Railway deployment is verified ready/cut over, and `/e2e-test-runner` finishes the same impact-selected specs against `https://frontend-tms-core-dev.up.railway.app`. Do not expand to the full suite absent a new impact signal.
 - **Action**:
   - Re-verifies AST compliance.
   - Audits captured visual screenshot evidence in `feedbacks/feedback_MM_DD*/screenshot_*_verified.png`.

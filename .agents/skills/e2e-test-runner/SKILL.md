@@ -161,6 +161,27 @@ changed files and affected runtime surfaces, then run the smallest complete set 
 covers the risk. A test is complete only when every changed behaviour has a direct
 assertion or a documented reason for exclusion.
 
+### Feature-Branch-Aligned Spec Naming
+
+When a task needs a new Playwright spec, name the file after the active feature/fix
+branch so its purpose is traceable in the test list and PR. Normalize the branch by
+removing its type prefix (`feat/`, `feature/`, `fix/`, `refactor/`, or `perf/`),
+then replace `/` with `-` and append `.spec.ts` under `frontend/e2e/`.
+
+Examples:
+
+| Branch | New spec path |
+|---|---|
+| `feat/task-181-warehouse-inbound-filter` | `frontend/e2e/task-181-warehouse-inbound-filter.spec.ts` |
+| `fix/task-177-storage-fee-date-boundary` | `frontend/e2e/task-177-storage-fee-date-boundary.spec.ts` |
+| `feature/warehouse-trip-receipt` | `frontend/e2e/warehouse-trip-receipt.spec.ts` |
+
+Before creating a file, search for an existing spec that already owns the same
+contract. Extend that spec when the new scenario belongs to its existing scope;
+otherwise create the branch-named spec. Do not rename or duplicate established
+specs just to match this convention. If no new spec is warranted, record that
+decision and run the existing impacted spec(s).
+
 | Change surface | Required local coverage |
 |---|---|
 | Warehouse order totals, snapshot refresh, inventory metrics, or hub scoping | `120-warehouse-orders-hub-metrics-parity.spec.ts`, plus the affected warehouse/report spec |
@@ -174,11 +195,13 @@ assertion or a documented reason for exclusion.
 ### Scoped gate rules
 
 1. Record the changed files and affected routes/API endpoints before selecting tests.
-2. Run the selected specs locally with `--workers=1` when shared test accounts or rate limits make parallel login unsafe.
-3. Retry a failed scoped test up to three times only after identifying whether the failure is product code, test code, environment, or account rate limiting.
-4. Treat a scoped gate as **PASS** when all selected tests pass and every excluded core suite has a written risk-based reason.
-5. Escalate to the full suite only for cross-cutting changes (auth middleware, global proxy/runtime, shared layout, database schema, or broad configuration), a user request, or an unexplained failure that could affect unrelated surfaces.
-6. Keep infrastructure failures separate from product failures: `429`, unavailable services, stale browsers, and missing local dependencies must be repaired or reported explicitly before judging feature parity.
+2. Inspect existing tests whose routes, API contracts, roles, shared helpers, or UI assertions overlap the changed behavior. Include an old spec only when a concrete changed contract can invalidate or regress its assertions; name that dependency in the selection record.
+3. For each relevant existing suite, state the affected behavior and why it is or is not included. An unchanged neighboring feature, shared folder, or broad module name alone is not evidence of impact.
+4. Run only the selected specs locally with `--workers=1` when shared test accounts or rate limits make parallel login unsafe.
+5. Retry a failed scoped test up to three times only after identifying whether the failure is product code, test code, environment, or account rate limiting.
+6. Treat a scoped gate as **PASS** when all selected tests pass and every excluded core suite has a written risk-based reason. A documentation-only or test-orchestration-only change can have no Playwright specs when no application contract changed; record that as “no runtime E2E applicable” and run relevant static/CLI validation instead.
+7. Escalate to the full suite only for cross-cutting changes (auth middleware, global proxy/runtime, shared layout, database schema, or broad configuration), a user request, or an unexplained failure that could affect unrelated surfaces.
+8. Keep infrastructure failures separate from product failures: `429`, unavailable services, stale browsers, and missing local dependencies must be repaired or reported explicitly before judging feature parity.
 
 The scoped gate does not weaken assertions. It narrows execution to the impacted contract and preserves the existing non-empty data, real-backend, and visual-evidence requirements.
 
