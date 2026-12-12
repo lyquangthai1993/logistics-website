@@ -179,6 +179,7 @@ const ALL_TABLES = [
   "trip",
   "trip_stop",
   "order_inventory_transaction",
+  // This row includes the fromDate/toDate interval columns introduced by migration 1797000000002.
   "warehouse_storage_fee_config_version",
   "warehouse_storage_fee_activation",
   "warehouse_storage_fee_opening_lot",
