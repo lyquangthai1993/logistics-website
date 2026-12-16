@@ -56,4 +56,8 @@ The additional Production screenshot showed four Hưng Yên orders incorrectly s
 
 The Hub-scoped `/warehouse/orders` query now excludes rows whose pending stop belongs to a `TRANSFER`, while retaining orders with positive on-hand stock at the viewed Hub. Pending `INBOUND` trips remain eligible for the warehouse list and status filter. The shared list scope applies to both rows and counters.
 
-The focused E2E spec verifies the four codes exist in the real local dataset, are excluded from Hub 99 `ALL` and `PENDING_INBOUND`, and that legitimate HCM inbound rows remain available. Local result: **PASS (1/1)** on the synced PostgreSQL database; backend build and E2E lint passed; E2E auditor scored **50/50**. Follow-up Dev and Production verification remain pending.
+The focused E2E spec verifies the four codes exist in the real local dataset, are excluded from Hub 99 `ALL` and `PENDING_INBOUND`, and that legitimate HCM inbound rows remain available. Local result: **PASS (1/1)** on the synced PostgreSQL database; backend build and E2E lint passed; E2E auditor scored **50/50**.
+
+The follow-up Cloud Dev E2E ran after backend PR #138, frontend PR #234, and root PR #170 merged. Railway backend commit `85f6739452c4f8e568236c1ba333126021eb5d3c` and frontend commit `95f91b1c591f766be5f713daee64a0d05cf529f9` both reached `SUCCESS` and active cutover; backend health was HTTP 200 and frontend was HTTP 307. The E2E stopped at its source-data precondition because the four Production Hưng Yên codes are absent from the Dev database, so the transfer filter was not verified against those Dev rows. The report snapshot refresh was the only Cloud Dev write; no order, trip, or ledger rows were changed.
+
+Per the user's decision, no Production-to-Cloud-Dev data synchronization will run. Task-only master promotion PRs #139 (backend), #235 (frontend), and #171 (root) are drafts and remain unmerged. No Production write or verification has occurred for this follow-up.
