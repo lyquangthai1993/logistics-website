@@ -49,3 +49,11 @@ The earlier note that E2E 119 failed is superseded by the final local run: `fron
 - Health checks: backend `/api/v1/health` returned HTTP 200; frontend returned HTTP 307 to `/auth/sign-in`.
 - Cloud Dev Playwright: `119-regional-dispatch-report.spec.ts` and `task-179-warehouse-draft-report-parity.spec.ts` **PASS (2/2)**.
 - Cloud screenshot: [screenshot_02_cloud_verified.png](./screenshot_02_cloud_verified.png). Local screenshot retained separately as [screenshot_01_local_verified.png](./screenshot_01_local_verified.png).
+
+## Follow-up: hide pending transfer rows from Warehouse Orders
+
+The additional Production screenshot showed four Hưng Yên orders incorrectly surfaced as `PENDING_INBOUND`: `NMT2612-0250`, `NMT2612-0247`, `NMT2612-0254`, and `NMT2612-0249`. Read-only Production checks confirmed each is waiting at a stop on an active `TRANSFER` trip.
+
+The Hub-scoped `/warehouse/orders` query now excludes rows whose pending stop belongs to a `TRANSFER`, while retaining orders with positive on-hand stock at the viewed Hub. Pending `INBOUND` trips remain eligible for the warehouse list and status filter. The shared list scope applies to both rows and counters.
+
+The focused E2E spec verifies the four codes exist in the real local dataset, are excluded from Hub 99 `ALL` and `PENDING_INBOUND`, and that legitimate HCM inbound rows remain available. Local result: **PASS (1/1)** on the synced PostgreSQL database; backend build and E2E lint passed; E2E auditor scored **50/50**. Follow-up Dev and Production verification remain pending.

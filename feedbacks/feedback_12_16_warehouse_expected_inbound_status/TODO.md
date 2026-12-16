@@ -140,3 +140,14 @@ Final local E2E rerun: specs 119 and task-179 PASS (2/2); both auditors PASS 50/
 ## Cloud release gate — PASS (2026-12-16)
 
 Backend PR #135, frontend PR #231, and root PR #167 merged to Dev. Railway backend/frontend latest commits matched the expected Dev SHAs, reached `SUCCESS`, and were active after cutover. Backend health returned HTTP 200 and frontend returned HTTP 307. Cloud E2E specs 119 and task-179 both passed (2/2). Screenshot evidence is saved as `screenshot_02_cloud_verified.png`.
+
+### Bổ sung phạm vi: loại chuyến luân chuyển khỏi Đơn hàng kho — 16/12/2026
+
+- Ảnh bổ sung tại `/dashboard/warehouse/orders` của Polaris Hub - Hưng Yên cho thấy các đơn `NMT2612-0250`, `NMT2612-0247`, `NMT2612-0254`, `NMT2612-0249` mang nhãn **Chờ nhập kho**.
+- Đối chiếu Production: cả bốn mã có stop `PENDING` tại Hub nhận trên chuyến `TRANSFER`; đây là dữ liệu của luồng luân chuyển đã bỏ khỏi màn hình kho.
+- Yêu cầu cập nhật: API danh sách Đơn hàng kho phải loại các dòng đang chờ tại stop của chuyến `TRANSFER`; giữ các chuyến `INBOUND` thật ở trạng thái **Chờ nhập kho** và giữ đơn có tồn thực tế tại Hub.
+- Hồi quy E2E mở rộng `task-179-warehouse-draft-report-parity.spec.ts`: xác nhận bốn mã không có trong `ALL`/`PENDING_INBOUND` của Hub 99; kiểm tra các đơn `INBOUND` thật tại HCM vẫn có thể được trả về.
+- Thực hiện tại `warehouse.service.ts` ở scope chung của danh sách và bộ đếm Hub-scoped, không thay đổi query báo cáo hay quyền truy cập.
+- [x] Local E2E trên dữ liệu PostgreSQL thật: bốn mã tồn tại trong nguồn, bị loại tại Hub 99; chuyến `INBOUND` thật HCM vẫn xuất hiện.
+- [ ] Railway Dev deploy và E2E xác nhận sau khi PR được merge.
+- [ ] Tạo PR promotion task-only lên `master`, merge theo yêu cầu và xác minh Production chỉ bằng các GET/UI read-only.
