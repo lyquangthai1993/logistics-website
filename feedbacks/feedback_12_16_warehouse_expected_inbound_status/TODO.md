@@ -136,3 +136,7 @@ Người dùng cũng báo tài khoản thường còn thấy một số mục **
 ## Release gate update — 2026-12-16
 
 Final local E2E rerun: specs 119 and task-179 PASS (2/2); both auditors PASS 50/50 with zero auto-fails. Frontend production build passed in pre-push. Backend PR #135 and frontend PR #231 merged to Dev. Root PR, Railway deployment cutover, health check, and Cloud Dev E2E remain pending.
+
+## Cloud release gate — PASS (2026-12-16)
+
+Backend PR #135, frontend PR #231, and root PR #167 merged to Dev. Railway backend/frontend latest commits matched the expected Dev SHAs, reached `SUCCESS`, and were active after cutover. Backend health returned HTTP 200 and frontend returned HTTP 307. Cloud E2E specs 119 and task-179 both passed (2/2). Screenshot evidence is saved as `screenshot_02_cloud_verified.png`.
