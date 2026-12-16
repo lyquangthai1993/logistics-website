@@ -146,3 +146,15 @@ Backend PR #135, frontend PR #231, and root PR #167 merged to Dev. Railway backe
 Dev HCM (`hubId=1`) snapshot at `2026-12-16T12:25:42.089Z`: five regional rows each reported zero draft orders/codes. The regional report API, warehouse DRAFT API, Dev PostgreSQL snapshot rows, source order/trip/ledger query, and rendered UI all reconciled to zero DRAFT rows. After loading, the UI displayed its empty state. The warehouse API separately exposed 26 pending inbound codes.
 
 Review found the prior E2E counted the summary/loading table rows as if they were orders. Frontend PR #232 fixed the assertion to compare rendered order codes with the API and to validate the empty state. Corrected local and Cloud Dev E2E passed; specs 119 and task-179 passed 2/2 on Dev, auditor 50/50.
+
+### Bổ sung phạm vi: loại chuyến luân chuyển khỏi Đơn hàng kho — 16/12/2026
+
+- Ảnh bổ sung tại `/dashboard/warehouse/orders` của Polaris Hub - Hưng Yên cho thấy các đơn `NMT2612-0250`, `NMT2612-0247`, `NMT2612-0254`, `NMT2612-0249` mang nhãn **Chờ nhập kho**.
+- Đối chiếu Production: cả bốn mã có stop `PENDING` tại Hub nhận trên chuyến `TRANSFER`; đây là dữ liệu của luồng luân chuyển đã bỏ khỏi màn hình kho.
+- Yêu cầu cập nhật: API danh sách Đơn hàng kho phải loại các dòng đang chờ tại stop của chuyến `TRANSFER`; giữ các chuyến `INBOUND` thật ở trạng thái **Chờ nhập kho** và giữ đơn có tồn thực tế tại Hub.
+- E2E local trên PostgreSQL thật xác nhận bốn mã tồn tại trong nguồn, vắng khỏi Hub 99 `ALL`/`PENDING_INBOUND`, và HCM vẫn có dữ liệu `PENDING_INBOUND`.
+- [x] Local PostgreSQL E2E 1/1, backend build PASS, frontend production build PASS, E2E auditor 50/50.
+- [x] Backend PR #138, frontend PR #234, root PR #170 đã merge Dev; Railway deployments `SUCCESS`, active, health backend 200/frontend 307.
+- [ ] Cloud Dev exact-code E2E: test dừng vì bốn mã Production không có trong Dev; chưa xác nhận filter bằng các dòng đích trên Cloud Dev.
+- [ ] User decision pending before any business-data synchronization into Cloud Dev.
+- [ ] Draft task-only promotion PRs prepared; merge to `master` and Production GET/UI verification pending Dev data decision.
