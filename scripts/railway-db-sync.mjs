@@ -21,6 +21,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
+import http from "node:http";
 import https from "node:https";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -162,7 +163,7 @@ const DEV_HEALTH_URL =
   process.env.DEV_HEALTH_URL ||
   "https://backend-tms-core-dev.up.railway.app/api/v1/health";
 
-// Toàn bộ 26 bảng theo thứ tự quan hệ khóa ngoại (Forward Order)
+// Toàn bộ 22 bảng theo thứ tự quan hệ khóa ngoại (Forward Order)
 const ALL_TABLES = [
   "role",
   "status",
@@ -179,15 +180,7 @@ const ALL_TABLES = [
   "trip",
   "trip_stop",
   "order_inventory_transaction",
-  // This row includes the fromDate/toDate interval columns introduced by migration 1797000000002.
-  "warehouse_storage_fee_config_version",
-  "warehouse_storage_fee_activation",
-  "warehouse_storage_fee_opening_lot",
-  "warehouse_storage_fee_opening_exception",
-  "warehouse_storage_fee_daily_rollup",
-  "warehouse_storage_fee_rollup_dirty",
   "order_activity_log",
-  "super_admin_intervention_audit",
   "daily_hub_operational_report",
   // This row syncs every column, including the daily draft metrics added by migration 1789140000000.
   "daily_regional_dispatch_report",
@@ -199,7 +192,7 @@ const ALL_TABLES = [
   "migrations",
 ];
 
-// Danh mục 24 sequences PostgreSQL cần đồng bộ. Backend migration
+// Danh mục 20 sequences PostgreSQL cần đồng bộ. Backend migration
 // RepairSerialSequences1789180000000 also realigns serial sequences from
 // table MAX(id) after any restore, preventing duplicate primary keys.
 const SEQUENCE_NAMES = [
@@ -215,12 +208,7 @@ const SEQUENCE_NAMES = [
   "hub_transit_route_config_id_seq",
   "order_code_counter_id_seq",
   "order_inventory_transaction_id_seq",
-  "warehouse_storage_fee_config_version_id_seq",
-  "warehouse_storage_fee_activation_id_seq",
-  "warehouse_storage_fee_opening_lot_id_seq",
-  "warehouse_storage_fee_opening_exception_id_seq",
   "order_activity_log_id_seq",
-  "super_admin_intervention_audit_id_seq",
   "daily_hub_operational_report_id_seq",
   "daily_regional_dispatch_report_id_seq",
   "province_reference_id_seq",
@@ -387,6 +375,17 @@ async function insertRowsInChunks(
 ) {
   if (!rows || rows.length === 0) return 0;
 
+  const columnTypeResult = await client.query(
+    `SELECT column_name, data_type
+       FROM information_schema.columns
+      WHERE table_schema = current_schema()
+        AND table_name = $1`,
+    [tableName],
+  );
+  const columnTypes = new Map(
+    columnTypeResult.rows.map((column) => [column.column_name, column.data_type]),
+  );
+
   const colNames = columns.map((c) => `"${c}"`).join(", ");
   let inserted = 0;
 
@@ -401,7 +400,12 @@ async function insertRowsInChunks(
         const paramIndex = rowIdx * columns.length + colIdx + 1;
         rowPlaceholders.push(`$${paramIndex}`);
         let val = row[col];
-        if (val !== null && typeof val === "object" && !(val instanceof Date)) {
+        if (
+          val !== null &&
+          typeof val === "object" &&
+          !(val instanceof Date) &&
+          columnTypes.get(col) !== "ARRAY"
+        ) {
           val = JSON.stringify(val);
         }
         values.push(val);
@@ -418,7 +422,8 @@ async function insertRowsInChunks(
 
 function checkHttpHealth(url) {
   return new Promise((resolve) => {
-    const req = https.get(url, { timeout: 10000 }, (res) => {
+    const transport = new URL(url).protocol === "https:" ? https : http;
+    const req = transport.get(url, { timeout: 10000 }, (res) => {
       let body = "";
       res.on("data", (d) => (body += d));
       res.on("end", () => resolve({ status: res.statusCode, body }));
@@ -455,7 +460,8 @@ async function main() {
   try {
     console.log("\n[1/5] 🔌 Kết nối cơ sở dữ liệu...");
     await prodClient.connect();
-    console.log("  ✅ Đã kết nối Production DB (caboose.proxy.rlwy.net:59375)");
+    const productionEndpoint = new URL(PROD_DB_URL);
+    console.log(`  ✅ Đã kết nối Production DB (${productionEndpoint.hostname}:${productionEndpoint.port})`);
 
     if (!isDumpOnly) {
       devClient = new Client({
@@ -463,7 +469,8 @@ async function main() {
         connectionTimeoutMillis: 10000,
       });
       await devClient.connect();
-      console.log("  ✅ Đã kết nối Dev DB (junction.proxy.rlwy.net:31094)");
+      const destinationEndpoint = new URL(DEV_DB_URL);
+      console.log(`  ✅ Đã kết nối DB đích (${destinationEndpoint.hostname}:${destinationEndpoint.port})`);
     }
 
     // Bước 2: Sao lưu Dev DB
@@ -775,16 +782,6 @@ async function main() {
     console.log("-".repeat(60));
 
     await devClient.query("SET session_replication_role = 'origin';");
-    // Bulk restore disables ledger triggers. Mark every activated Hub dirty so
-    // preserved or restored rollups are rebuilt against the restored ledger.
-    if (await relationExists(devClient, "warehouse_storage_fee_rollup_dirty")) {
-      await devClient.query(`
-        INSERT INTO "warehouse_storage_fee_rollup_dirty" ("hubId", "dirtyFrom")
-        SELECT "hubId", "activationDate" FROM "warehouse_storage_fee_activation"
-        ON CONFLICT ("hubId") DO UPDATE SET "dirtyFrom" = LEAST(
-          "warehouse_storage_fee_rollup_dirty"."dirtyFrom", EXCLUDED."dirtyFrom")
-      `);
-    }
     await devClient.query("COMMIT");
     console.log("  ✅ Giao dịch nạp dữ liệu vào Dev DB đã COMMIT thành công!");
 
