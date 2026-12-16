@@ -14,6 +14,7 @@
 
 | Mốc Thời Gian | Thư Mục Feedback | Tiêu Đề / Tính Năng Trọng Tâm | Tác Vụ | Trạng Thái | Bằng Chứng Nghiệm Thu |
 |---|---|---|---|---|---|
+| 16/12/2026 | `feedbacks/feedback_12_16_warehouse_expected_inbound_status` | Warehouse draft vs pending inbound classification and report parity | Local and Cloud E2E 119/179 PASS; UI/API/DB parity verified; auditor 50/50 | Dev verified | [RESOLUTION.md](../feedbacks/feedback_12_16_warehouse_expected_inbound_status/RESOLUTION.md) |
 | 08/12/2026 | `feedbacks/feedback_12_08_task_169_roadside_modal_ux` | Inter-Hub intake UI and Dev verification; roadside-add screenshot case excluded | Local + Cloud Dev: 2 approved E2E scenarios pass; PR #198 build failure fixed by #199 | ✅ Dev verified | [RESOLUTION.md](../feedbacks/feedback_12_08_task_169_roadside_modal_ux/RESOLUTION.md) |
 | 08/12/2026 | `feedbacks/feedback_12_08_interhub_inbound_hy` | Inter-Hub inbound, roadside pickup, expected inbound, and multi-Hub “Mới hoàn toàn” intake | Merged to Dev; local and Cloud E2E verified | ✅ Dev verified | [RESOLUTION.md](../feedbacks/feedback_12_08_interhub_inbound_hy/RESOLUTION.md) |
 | 07/12/2026 | `feedbacks/feedback_12_07_task_168_inbound_order_metrics` | Warehouse stock metrics must survive outbound draft ... | 6/6 | ✅ DONE (100%) | [RESOLUTION.md](../feedbacks/feedback_12_07_task_168_inbound_order_metrics/RESOLUTION.md) |
