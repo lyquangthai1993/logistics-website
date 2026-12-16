@@ -149,5 +149,8 @@ Backend PR #135, frontend PR #231, and root PR #167 merged to Dev. Railway backe
 - Hồi quy E2E mở rộng `task-179-warehouse-draft-report-parity.spec.ts`: xác nhận bốn mã không có trong `ALL`/`PENDING_INBOUND` của Hub 99; kiểm tra các đơn `INBOUND` thật tại HCM vẫn có thể được trả về.
 - Thực hiện tại `warehouse.service.ts` ở scope chung của danh sách và bộ đếm Hub-scoped, không thay đổi query báo cáo hay quyền truy cập.
 - [x] Local E2E trên dữ liệu PostgreSQL thật: bốn mã tồn tại trong nguồn, bị loại tại Hub 99; chuyến `INBOUND` thật HCM vẫn xuất hiện.
-- [ ] Railway Dev deploy và E2E xác nhận sau khi PR được merge.
-- [ ] Tạo PR promotion task-only lên `master`, merge theo yêu cầu và xác minh Production chỉ bằng các GET/UI read-only.
+- [x] Backend PR #138, frontend PR #234, root PR #170 merged Dev; Railway deployments reached `SUCCESS`, active cutover, and health passed.
+- [ ] Cloud Dev exact-code E2E: dừng ở source-data precondition vì bốn mã Production không tồn tại trong Dev; filter chưa được xác minh bằng các dòng đích trên Cloud Dev.
+- [x] Tạo draft promotion PRs task-only lên `master`: backend #139, frontend #235, root #171. Tất cả đang ở trạng thái nháp.
+- [x] Theo quyết định của user, không đồng bộ business data vào Cloud Dev.
+- [x] Giữ các PR `master` ở trạng thái nháp; chưa merge hoặc chạy Production verification.
