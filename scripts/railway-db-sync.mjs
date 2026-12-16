@@ -21,6 +21,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
+import http from "node:http";
 import https from "node:https";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -374,6 +375,17 @@ async function insertRowsInChunks(
 ) {
   if (!rows || rows.length === 0) return 0;
 
+  const columnTypeResult = await client.query(
+    `SELECT column_name, data_type
+       FROM information_schema.columns
+      WHERE table_schema = current_schema()
+        AND table_name = $1`,
+    [tableName],
+  );
+  const columnTypes = new Map(
+    columnTypeResult.rows.map((column) => [column.column_name, column.data_type]),
+  );
+
   const colNames = columns.map((c) => `"${c}"`).join(", ");
   let inserted = 0;
 
@@ -388,7 +400,12 @@ async function insertRowsInChunks(
         const paramIndex = rowIdx * columns.length + colIdx + 1;
         rowPlaceholders.push(`$${paramIndex}`);
         let val = row[col];
-        if (val !== null && typeof val === "object" && !(val instanceof Date)) {
+        if (
+          val !== null &&
+          typeof val === "object" &&
+          !(val instanceof Date) &&
+          columnTypes.get(col) !== "ARRAY"
+        ) {
           val = JSON.stringify(val);
         }
         values.push(val);
@@ -405,7 +422,8 @@ async function insertRowsInChunks(
 
 function checkHttpHealth(url) {
   return new Promise((resolve) => {
-    const req = https.get(url, { timeout: 10000 }, (res) => {
+    const transport = new URL(url).protocol === "https:" ? https : http;
+    const req = transport.get(url, { timeout: 10000 }, (res) => {
       let body = "";
       res.on("data", (d) => (body += d));
       res.on("end", () => resolve({ status: res.statusCode, body }));
@@ -442,7 +460,8 @@ async function main() {
   try {
     console.log("\n[1/5] 🔌 Kết nối cơ sở dữ liệu...");
     await prodClient.connect();
-    console.log("  ✅ Đã kết nối Production DB (caboose.proxy.rlwy.net:59375)");
+    const productionEndpoint = new URL(PROD_DB_URL);
+    console.log(`  ✅ Đã kết nối Production DB (${productionEndpoint.hostname}:${productionEndpoint.port})`);
 
     if (!isDumpOnly) {
       devClient = new Client({
@@ -450,7 +469,8 @@ async function main() {
         connectionTimeoutMillis: 10000,
       });
       await devClient.connect();
-      console.log("  ✅ Đã kết nối Dev DB (junction.proxy.rlwy.net:31094)");
+      const destinationEndpoint = new URL(DEV_DB_URL);
+      console.log(`  ✅ Đã kết nối DB đích (${destinationEndpoint.hostname}:${destinationEndpoint.port})`);
     }
 
     // Bước 2: Sao lưu Dev DB
