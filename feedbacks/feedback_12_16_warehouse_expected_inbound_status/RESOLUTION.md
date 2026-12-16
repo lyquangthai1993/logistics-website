@@ -41,3 +41,11 @@ After syncing current Production data into localhost, seven additional rows from
 ## Verification update — 2026-12-16
 
 The earlier note that E2E 119 failed is superseded by the final local run: `frontend/e2e/119-regional-dispatch-report.spec.ts` and `frontend/e2e/task-179-warehouse-draft-report-parity.spec.ts` both pass on the Production-synced local PostgreSQL dataset (2/2). The regional-dispatch spec now treats zero unassigned HCM orders as a valid data-dependent state while retaining the real-data non-empty order assertion. Both E2E auditor runs scored 50/50 with zero auto-fails. Frontend production build passed in the pre-push hook. Backend PR #135 and frontend PR #231 were merged to Dev; root PR and Cloud Dev verification remain pending.
+
+## Cloud Dev release verification — 2026-12-16
+
+- Root PR #167 merged after backend PR #135 and frontend PR #231.
+- Railway Dev backend deployment `fbcac31a02ac3c24344038791224ed951e71d699` and frontend deployment `85de6cea0fe4aa26ded6ec456b3f432c1ba12a0a` both reached `SUCCESS`; each latest deployment ID matched the active deployment ID.
+- Health checks: backend `/api/v1/health` returned HTTP 200; frontend returned HTTP 307 to `/auth/sign-in`.
+- Cloud Dev Playwright: `119-regional-dispatch-report.spec.ts` and `task-179-warehouse-draft-report-parity.spec.ts` **PASS (2/2)**.
+- Cloud screenshot: [screenshot_02_cloud_verified.png](./screenshot_02_cloud_verified.png). Local screenshot retained separately as [screenshot_01_local_verified.png](./screenshot_01_local_verified.png).

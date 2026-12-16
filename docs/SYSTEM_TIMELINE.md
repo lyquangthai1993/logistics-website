@@ -14,7 +14,7 @@
 
 | Mốc Thời Gian | Thư Mục Feedback | Tiêu Đề / Tính Năng Trọng Tâm | Tác Vụ | Trạng Thái | Bằng Chứng Nghiệm Thu |
 |---|---|---|---|---|---|
-| 16/12/2026 | `feedbacks/feedback_12_16_warehouse_expected_inbound_status` | Warehouse draft vs pending inbound classification and report parity | Local E2E 119/179 PASS; audits 50/50; Cloud Dev pending | Local verified, Cloud pending | [RESOLUTION.md](../feedbacks/feedback_12_16_warehouse_expected_inbound_status/RESOLUTION.md) |
+| 16/12/2026 | `feedbacks/feedback_12_16_warehouse_expected_inbound_status` | Warehouse draft vs pending inbound classification and report parity | Local and Cloud E2E 119/179 PASS; audits 50/50; deployment/cutover/health verified | ✅ Dev verified | [RESOLUTION.md](../feedbacks/feedback_12_16_warehouse_expected_inbound_status/RESOLUTION.md) |
 | 11/12/2026 | `feedbacks/feedback_12_10_task_177_warehouse_storage_fee` | Task 177 — Báo cáo phí lưu kho theo Hub | Dev release verified; overall QA incomplete | 🟡 Dev verified; acceptance matrix open | [RESOLUTION.md](../feedbacks/feedback_12_10_task_177_warehouse_storage_fee/RESOLUTION.md) |
 | 10/12/2026 | `feedbacks/feedback_12_10_task_172_sd2921_partial_inbound` | Task 172 — SD2921 partial warehouse receipt | 14/14 | ✅ DONE (100%) | [RESOLUTION.md](../feedbacks/feedback_12_10_task_172_sd2921_partial_inbound/RESOLUTION.md) |
 | 09/12/2026 | `feedbacks/feedback_12_09_task_171_superadmin_order_api` | SUPER_ADMIN intervention MVP: tra cứu và can thiệp đơn, chuyến, giao dịch tồn kho | Local Playwright 4/4 qua UI :4000 + fixture API :4012; auditor 50/50; backend :4001 health 200 nhưng chưa có synthetic fixture | 🟡 Local verified; chưa Cloud | [RESOLUTION.md](../feedbacks/feedback_12_09_task_171_superadmin_order_api/RESOLUTION.md) |
