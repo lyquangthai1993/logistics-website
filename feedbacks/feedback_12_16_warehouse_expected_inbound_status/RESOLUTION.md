@@ -62,3 +62,13 @@ Hub scope: Andromeda Hub - HCM (`hubId=1`), report date `2026-12-16`, snapshot `
 - **Four original examples:** `NMT2612-0110` and `PML2612-0094` are now `INBOUND` at HCM with ledger quantities 86 and 21; `PML2612-0095` has no HCM stock and an unreceived inbound trip, so it remains pending inbound. `DFT51-8863` is absent from Dev PostgreSQL, including soft-deleted rows.
 
 The database audit also exposed a false-positive E2E UI assertion: it had counted the summary/loading rows as an order row. Frontend PR #232 corrected this by waiting for loading to finish, comparing rendered order codes against the API, and asserting the explicit empty state when the real draft set is empty. The corrected E2E passed local and Cloud Dev; both impacted Dev specs passed 2/2 and the auditor scored 50/50.
+
+## Follow-up: hide pending transfer rows from Warehouse Orders
+
+The additional Production screenshot showed four Hưng Yên orders incorrectly surfaced as `PENDING_INBOUND`: `NMT2612-0250`, `NMT2612-0247`, `NMT2612-0254`, and `NMT2612-0249`. Production read-only checks linked each to a pending stop on a `TRANSFER` trip.
+
+The Hub-scoped `/warehouse/orders` query excludes rows whose pending stop belongs to a `TRANSFER`, while retaining orders with positive on-hand stock at the viewed Hub. Pending `INBOUND` trips remain eligible. The shared scope covers both rows and counters.
+
+Local verification passed: real PostgreSQL E2E 1/1, backend build, frontend production build, and E2E auditor 50/50. Backend PR #138, frontend PR #234, and root PR #170 merged to Dev. Railway Dev backend (`85f6739452c4f8e568236c1ba333126021eb5d3c`) and frontend (`95f91b1c591f766be5f713daee64a0d05cf529f9`) deployments were `SUCCESS` and active; backend health returned HTTP 200 and frontend returned HTTP 307.
+
+The exact-code Cloud Dev E2E did not pass: its read-only source lookup returned no `NMT2612-0250` rows because these Production orders are absent from the Dev database. The test stopped before asserting the Hub 99 filter. No Dev business orders, trips, or ledger rows were changed; the report snapshot refresh ran as part of the existing E2E. A separate business-data sync into Cloud Dev and the master merge remain pending the user's decision. No Production write or verification has been performed for this follow-up.
