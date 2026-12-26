@@ -57,6 +57,46 @@ Dumping a live production database while warehouse operators and drivers are act
 
 ## 2. CLI Execution Runbook
 
+### Mandatory Railway Environment Verification
+
+Before every dump or sync, use Railway CLI to resolve and verify the PostgreSQL service in **both** Railway environments: `production` as the source and `dev` as the destination. Do not treat a URL in `.env`, `backend/.env`, or a previous run as proof of environment identity.
+
+1. Resolve the Railway project ID and PostgreSQL service ID, then read variables with explicit `--project`, `--environment production`, and `--environment dev` scopes. Use the same PostgreSQL service in each environment.
+2. In each environment, read `DATABASE_URL`, `RAILWAY_TCP_PROXY_DOMAIN`, and `RAILWAY_TCP_PROXY_PORT`. Keep raw variable output in memory; never print, log, or paste `DATABASE_URL` because it contains credentials.
+3. Build the reachable connection URL for each environment by retaining the credentials and database from that environment's `DATABASE_URL`, and replacing its host and port with that environment's TCP proxy domain and port. Verify the database name and proxy endpoint belong to the intended environment. Do not rely on internal `*.railway.internal` hosts from a local machine.
+4. Compare the resolved source and destination endpoints. If either environment, service, database name, or endpoint is missing or ambiguous, stop before connecting to either database.
+5. Pass the two verified URLs only through process environment variables when launching the sync engine. The engine accepts `PROD_DATABASE_URL` and `DEV_DATABASE_URL`; do not put credentials in command-line arguments, shell history, or terminal output.
+
+Example PowerShell flow (replace the project/service identifiers with those resolved for this project):
+
+```powershell
+$projectId = "<RAILWAY_PROJECT_ID>"
+$service = "<POSTGRES_SERVICE_ID_OR_NAME>"
+$prod = railway variable list --project $projectId --environment production --service $service --json | ConvertFrom-Json
+$dev = railway variable list --project $projectId --environment dev --service $service --json | ConvertFrom-Json
+
+function Get-PublicDatabaseUrl($vars) {
+  if (-not $vars.DATABASE_URL -or -not $vars.RAILWAY_TCP_PROXY_DOMAIN -or -not $vars.RAILWAY_TCP_PROXY_PORT) {
+    throw "Railway database URL or TCP proxy settings are missing."
+  }
+  $uri = [System.UriBuilder]$vars.DATABASE_URL
+  $uri.Host = $vars.RAILWAY_TCP_PROXY_DOMAIN
+  $uri.Port = [int]$vars.RAILWAY_TCP_PROXY_PORT
+  return $uri.Uri.AbsoluteUri
+}
+
+$env:PROD_DATABASE_URL = Get-PublicDatabaseUrl $prod
+$env:DEV_DATABASE_URL = Get-PublicDatabaseUrl $dev
+try {
+  node scripts/railway-db-sync.mjs
+} finally {
+  Remove-Item Env:PROD_DATABASE_URL -ErrorAction SilentlyContinue
+  Remove-Item Env:DEV_DATABASE_URL -ErrorAction SilentlyContinue
+}
+```
+
+When using Railway CLI, follow the `use-railway` skill: set `RAILWAY_CALLER=skill:use-railway@1.7.0` and one stable `RAILWAY_AGENT_SESSION` for all CLI calls in this sync. Use explicit project, environment, and service scope. `railway variable list --json` contains secrets, so only report sanitized host, port, and database name.
+
 ### Primary Method: Node.js Zero-Lock Snapshot Engine (Zero Dependencies)
 
 The workspace provides [`scripts/railway-db-sync.mjs`](file:///d:/Projects/logistics-website/scripts/railway-db-sync.mjs), which executes completely without requiring external PostgreSQL CLI binaries (`pg_dump`/`psql`) on the host system:
@@ -94,11 +134,10 @@ flowchart TD
     P4 --> P5["Phase 5: Sequence Alignment & Parity Audit<br>(setval across 20 seqs, row count comparison, Dev Health HTTP 200)"]
 ```
 
-### Phase 1: Environment & Token Pre-flight Check
-1. The engine inspects credentials from `.env.railway` and `backend/.env`.
-2. Verifies network connectivity to Railway endpoints:
-   - **Production DB**: `caboose.proxy.rlwy.net:59375` (Database: `logistics_tms_core`)
-   - **Dev DB**: `junction.proxy.rlwy.net:31094` (Database: `logistics_tms_core`)
+### Phase 1: Railway Environment & Connection Pre-flight
+1. Resolve the PostgreSQL service and verify variables independently in Railway `production` and `dev` using the mandatory CLI procedure above.
+2. Construct public TCP proxy URLs from each environment's own `DATABASE_URL`, `RAILWAY_TCP_PROXY_DOMAIN`, and `RAILWAY_TCP_PROXY_PORT`; inject these as `PROD_DATABASE_URL` and `DEV_DATABASE_URL` for the sync process.
+3. Confirm sanitized source and destination host, port, and database name match the intended Railway environments before allowing the engine to connect. `.env.railway` may provide Railway CLI authentication, but a token or a connection URL from a local `.env` file does not establish which environment it targets.
 
 ### Phase 2: Dev Safety Rollback Snapshot
 Before any target data is touched on Dev:
